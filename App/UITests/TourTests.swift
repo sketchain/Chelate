@@ -1,0 +1,918 @@
+import XCTest
+
+// MARK: - All-controls tour
+//
+// Visits every page in demo mode and taps every visible, enabled control once, taking a
+// screenshot of each page viewport ("base") and after every tap ("after"). Alerts that open are
+// screenshotted, and every alert button is tried (the page is restored between buttons). Menus
+// and pickers that open are explored one item at a time. Sheets and pushed pages are only
+// screenshotted (their own pages are separate entries in the page list).
+//
+// Dark appearance runs the full tour; light only takes the base screenshots of every page.
+//
+// Screenshot names: T<page>-<page name>-<seq>-<control>[-<what>]-<dark|light>. A text log per
+// page ("tourlog-…") lists every control, what happened and how the page was restored, plus
+// controls that were skipped (disabled, over the per-page cap, or menu items over the cap).
+
+/// How to recognize that a navigation step arrived.
+enum TourMarker {
+    /// An element with this accessibility identifier is hittable.
+    case id(String)
+    /// A navigation bar with this title is hittable.
+    case nav(String)
+    /// Wizard step bar item `wizard-step-<n>` is the selected one.
+    case step(Int)
+    /// This identifier is gone (used for pages without a marker of their own, e.g. consoles).
+    case gone(String)
+    case all([TourMarker])
+}
+
+struct TourStep {
+    let label: String
+    let marker: TourMarker
+    let action: (TourTestCase) -> Void
+}
+
+struct TourPage {
+    let name: String
+    let steps: [TourStep]
+    var maxControls = 60
+    /// Extra gestures (long press, swipe actions) run after the tap tour, on the page at rest.
+    var extras: ((TourTestCase, TourPage) -> Void)?
+}
+
+/// One control found in a snapshot.
+struct TourControl {
+    let key: String
+    let slug: String
+    let type: XCUIElement.ElementType
+    let frame: CGRect
+    let enabled: Bool
+    let label: String
+}
+
+/// The parts of one accessibility snapshot the tour needs.
+struct TourScreen {
+    var controls: [TourControl] = []        // leaf controls in the content area
+    var allControls: [TourControl] = []     // leaf controls anywhere in the window
+    var alertButtons: [TourControl] = []
+    var alertTitle = ""
+    var hasKeyboard = false
+    var keyboardTop: CGFloat = .infinity
+    var frontNavTitle = ""
+    var frontNavFrame: CGRect = .zero
+    var window: CGRect = .zero
+    var fingerprint = ""
+    var hasAlert: Bool { !alertButtons.isEmpty || !alertTitle.isEmpty }
+}
+
+class TourTestCase: ScreenshotTestCase {
+    /// Full tour (taps) or base screenshots only.
+    var crawl: Bool { appearance == .dark }
+
+    private(set) var log: [String] = []
+    private var problems: [String] = []
+    private var pageIndex = 0
+    private var shotIndex = 0
+    private var scrolls = 0
+    private var currentPage: TourPage?
+    /// Front navigation bar of the page at rest (title, frame).
+    private var pageNavTitle = ""
+    private var pageNavFrame: CGRect = .zero
+
+    override func setUp() {
+        continueAfterFailure = true
+    }
+
+    // MARK: Running
+
+    func runTour(_ pages: [(Int, TourPage)]) {
+        XCUIDevice.shared.appearance = appearance
+        let started = Date()
+        for (index, page) in pages {
+            pageIndex = index
+            shotIndex = 0
+            scrolls = 0
+            currentPage = page
+            log = ["# \(page.name) (\(appearanceSuffix), \(crawl ? "full tour" : "base only"))"]
+            let pageStart = Date()
+            if reach(page) {
+                let rest = capture()
+                pageNavTitle = rest.frontNavTitle
+                pageNavFrame = rest.frontNavFrame
+                if crawl { explore(page) } else { baseShots(page) }
+            } else {
+                problems.append("\(page.name): page not reachable")
+                shot("unreachable")
+            }
+            log.append("page time \(Int(Date().timeIntervalSince(pageStart)))s")
+            let attachment = XCTAttachment(string: log.joined(separator: "\n"))
+            attachment.name = String(format: "tourlog-T%02d-%@-%@", index, page.name, appearanceSuffix)
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        app?.terminate()
+        XCUIDevice.shared.appearance = .light
+        let total = Int(Date().timeIntervalSince(started))
+        let summary = XCTAttachment(string: (["total \(total)s"] + problems).joined(separator: "\n"))
+        summary.name = "tourlog-summary-\(String(describing: type(of: self)))"
+        summary.lifetime = .keepAlways
+        add(summary)
+        if !problems.isEmpty {
+            XCTFail("tour problems:\n" + problems.joined(separator: "\n"))
+        }
+    }
+
+    func note(_ line: String) { log.append(line) }
+
+    func shot(_ what: String) {
+        shotIndex += 1
+        let page = currentPage?.name ?? "page"
+        let name = String(format: "T%02d-%@-%03d-%@-%@", pageIndex, page, shotIndex, what, appearanceSuffix)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    func pause(_ seconds: TimeInterval) {
+        Thread.sleep(forTimeInterval: seconds)
+    }
+
+    // MARK: Navigation
+
+    func freshLaunch() {
+        app?.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launch()
+        _ = element("home-title").waitForExistence(timeout: 15)
+        pause(1)
+    }
+
+    /// Fresh launch and every navigation step of the page.
+    @discardableResult
+    func reach(_ page: TourPage) -> Bool {
+        freshLaunch()
+        return replay(page, from: 0)
+    }
+
+    func replay(_ page: TourPage, from start: Int) -> Bool {
+        for index in start..<page.steps.count {
+            let step = page.steps[index]
+            step.action(self)
+            if !waitFor(step.marker, timeout: 12) {
+                note("  ! step \(index) \"\(step.label)\" did not arrive")
+                return false
+            }
+        }
+        pause(1.2)
+        return true
+    }
+
+    func waitFor(_ marker: TourMarker, timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if isAt(marker) { return true }
+            pause(0.4)
+        } while Date() < deadline
+        return false
+    }
+
+    func isAt(_ marker: TourMarker) -> Bool {
+        switch marker {
+        case .id(let id):
+            let target = element(id)
+            return target.exists && target.isHittable
+        case .nav(let title):
+            let bar = app.navigationBars[title]
+            return bar.exists && bar.isHittable
+        case .step(let index):
+            let item = element("wizard-step-\(index)")
+            return item.exists && item.isSelected && item.isHittable
+        case .gone(let id):
+            return !element(id).exists
+        case .all(let markers):
+            return markers.allSatisfy(isAt)
+        }
+    }
+
+    /// Back to the page at rest (nothing presented, same scroll position). Returns how.
+    @discardableResult
+    func restore(_ page: TourPage) -> String {
+        guard let last = page.steps.last?.marker else { return "none" }
+        var how: [String] = []
+        for attempt in 0..<5 {
+            let screen = capture()
+            if screen.hasAlert {
+                let cancel = screen.alertButtons.first { ["取消", "继续编辑", "好", "关闭", "Cancel", "OK", "不允许", "Don’t Allow"].contains($0.label) }
+                    ?? screen.alertButtons.last
+                if let cancel {
+                    tapAt(cancel)
+                    how.append("alert:\(cancel.label)")
+                    pause(0.6)
+                    continue
+                }
+            }
+            if screen.hasKeyboard {
+                dismissKeyboard()
+                how.append("keyboard")
+                continue
+            }
+            if isAt(last) {
+                return how.isEmpty ? "in place" : how.joined(separator: ",")
+            }
+            // A step further up the path is showing: replay the rest (then the scroll position).
+            if let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
+                if replay(page, from: reached + 1) {
+                    reapplyScrolls()
+                    how.append("replay from \(reached + 1)")
+                    if isAt(last) { return how.joined(separator: ",") }
+                }
+            }
+            let isSheet = screen.frontNavFrame.minY > pageNavFrame.minY + 20
+            let elsewhere = screen.frontNavTitle != pageNavTitle || isSheet
+            let back = app.navigationBars.buttons["BackButton"]
+            if elsewhere && isSheet {
+                if attempt < 2, let close = screen.allControls.first(where: { ["取消", "关闭", "完成", "Close", "Cancel", "Done"].contains($0.label) && screen.frontNavFrame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) {
+                    tapAt(close)
+                    how.append("close:\(close.label)")
+                } else {
+                    swipeSheetDown(screen)
+                    how.append("swipe down")
+                }
+            } else if elsewhere && back.exists && back.isHittable {
+                back.tap()
+                how.append("back")
+            } else if attempt % 2 == 0 {
+                neutralTap(screen)
+                how.append("neutral tap")
+            } else {
+                swipeSheetDown(screen)
+                how.append("swipe down")
+            }
+            pause(0.8)
+        }
+        how.append("relaunch")
+        if !reach(page) {
+            problems.append("\(page.name): lost the page and could not reach it again")
+            note("  ! could not reach the page again")
+        }
+        reapplyScrolls()
+        return how.joined(separator: ",")
+    }
+
+    func neutralTap(_ screen: TourScreen) {
+        let y = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.midY : screen.window.minY + 70
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.window.midX, dy: y)).tap()
+    }
+
+    func swipeSheetDown(_ screen: TourScreen) {
+        let top = max(screen.frontNavFrame.minY, screen.window.minY + 60)
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: screen.window.midX, dy: top + 8))
+        let end = origin.withOffset(CGVector(dx: screen.window.midX, dy: screen.window.maxY - 40))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    func dismissKeyboard() {
+        let keys = app.keyboards.buttons
+        for label in ["Return", "return", "完成", "Done", "前往", "Go", "搜索", "Search", "换行"] {
+            let key = keys[label]
+            if key.exists && key.isHittable {
+                key.tap()
+                pause(0.5)
+                if !app.keyboards.firstMatch.exists { return }
+            }
+        }
+        app.typeText("\n")
+        pause(0.5)
+        if app.keyboards.firstMatch.exists {
+            // Interactive dismissal: drag the content down a little.
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let frame = app.frame
+            origin.withOffset(CGVector(dx: frame.width * 0.25, dy: frame.height * 0.3))
+                .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: frame.width * 0.25, dy: frame.height * 0.6)), withVelocity: .default, thenHoldForDuration: 0.2)
+            pause(0.5)
+        }
+    }
+
+    // MARK: Snapshot
+
+    func capture() -> TourScreen {
+        var screen = TourScreen()
+        guard let root = try? app.snapshot() else { return screen }
+        screen.window = root.frame
+
+        var navBars: [XCUIElementSnapshot] = []
+        var chrome: [CGRect] = []
+        var overlays: [CGRect] = []
+        var leaves: [(XCUIElementSnapshot, Bool)] = []   // (element, inside alert)
+        var fingerprint: [String] = []
+
+        func isControl(_ type: XCUIElement.ElementType) -> Bool {
+            switch type {
+            case .button, .switch, .toggle, .textField, .secureTextField, .textView, .searchField,
+                 .slider, .stepper, .pickerWheel, .link, .menuItem, .menuButton, .popUpButton,
+                 .tab, .disclosureTriangle, .segmentedControl, .cell, .incrementArrow, .decrementArrow:
+                return true
+            default:
+                return false
+            }
+        }
+
+        // Returns whether the subtree holds a control.
+        @discardableResult
+        func walk(_ node: XCUIElementSnapshot, inAlert: Bool, inKeyboard: Bool) -> Bool {
+            let type = node.elementType
+            if type == .keyboard {
+                screen.hasKeyboard = true
+                screen.keyboardTop = min(screen.keyboardTop, node.frame.minY)
+                return false
+            }
+            if type == .navigationBar { navBars.append(node) }
+            if type == .toolbar || type == .tabBar { chrome.append(node.frame) }
+            if ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier) { overlays.append(node.frame) }
+            let alert = inAlert || type == .alert
+            if type == .alert && screen.alertTitle.isEmpty {
+                screen.alertTitle = node.label.isEmpty ? "alert" : node.label
+            }
+            var childHasControl = false
+            for child in node.children {
+                if walk(child, inAlert: alert, inKeyboard: inKeyboard) { childHasControl = true }
+            }
+            if type == .staticText, !node.label.isEmpty, fingerprint.count < 80 {
+                fingerprint.append("\(node.label)@\(Int(node.frame.minY))")
+            }
+            if isControl(type) {
+                if !childHasControl { leaves.append((node, alert)) }
+                return true
+            }
+            return childHasControl
+        }
+        walk(root, inAlert: false, inKeyboard: false)
+        screen.fingerprint = fingerprint.joined(separator: "|")
+
+        // Front navigation bar: the lowest one on screen (sheets sit below pushed pages).
+        if let front = navBars.filter({ $0.frame.width > 0 && $0.frame.height > 0 }).max(by: { $0.frame.minY < $1.frame.minY }) {
+            screen.frontNavFrame = front.frame
+            screen.frontNavTitle = front.identifier
+        }
+        let top = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.maxY : screen.window.minY + 54
+        var bottom = min(screen.window.maxY - 30, screen.keyboardTop)
+        for rect in chrome where rect.minY > screen.window.midY { bottom = min(bottom, rect.minY) }
+        let overlayTop = overlays.map(\.minY).min() ?? .infinity
+
+        // Duplicate keys get an ordinal in reading order.
+        let sorted = leaves.sorted { ($0.0.frame.minY, $0.0.frame.minX) < ($1.0.frame.minY, $1.0.frame.minX) }
+        var counts: [String: Int] = [:]
+        let windowArea = screen.window.width * screen.window.height
+        for (node, inAlert) in sorted {
+            let frame = node.frame
+            guard frame.width > 1, frame.height > 1, frame.intersects(screen.window) else { continue }
+            if node.identifier == "BackButton" { continue }
+            if frame.width * frame.height > windowArea * 0.5 { continue }
+            let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
+            let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(label)"
+            let ordinal = counts[base, default: 0]
+            counts[base] = ordinal + 1
+            let key = ordinal == 0 ? base : "\(base)#\(ordinal)"
+            let slugSource = !node.identifier.isEmpty ? node.identifier : (label.isEmpty ? Self.typeName(node.elementType) : label)
+            let control = TourControl(key: key, slug: Self.slug(slugSource) + (ordinal == 0 ? "" : "\(ordinal + 1)"),
+                                      type: node.elementType, frame: frame, enabled: node.isEnabled, label: label)
+            if inAlert {
+                if node.elementType == .button { screen.alertButtons.append(control) }
+                continue
+            }
+            screen.allControls.append(control)
+            let inFrontNav = screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
+            let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
+            let fits = frame.minY >= top - 2 && frame.maxY <= bottom + 2 && (isOverlay || frame.maxY <= overlayTop + 2)
+            let tall = frame.height > (bottom - top) * 0.8 && frame.midY > top && frame.midY < bottom
+            if inFrontNav || fits || tall {
+                screen.controls.append(control)
+            }
+        }
+        return screen
+    }
+
+    static func typeName(_ type: XCUIElement.ElementType) -> String {
+        switch type {
+        case .button: return "button"
+        case .switch: return "switch"
+        case .toggle: return "toggle"
+        case .textField: return "field"
+        case .secureTextField: return "secure"
+        case .textView: return "textview"
+        case .searchField: return "search"
+        case .slider: return "slider"
+        case .stepper: return "stepper"
+        case .pickerWheel: return "wheel"
+        case .link: return "link"
+        case .menuItem: return "menuitem"
+        case .menuButton: return "menubutton"
+        case .popUpButton: return "popup"
+        case .tab: return "tab"
+        case .cell: return "cell"
+        case .segmentedControl: return "segmented"
+        case .incrementArrow: return "inc"
+        case .decrementArrow: return "dec"
+        default: return "el\(type.rawValue)"
+        }
+    }
+
+    static func slug(_ text: String) -> String {
+        let cleaned = text.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) || $0 == "-" ? Character($0) : "_" }
+        var result = String(cleaned).replacingOccurrences(of: "__", with: "_")
+        result = result.trimmingCharacters(in: CharacterSet(charactersIn: "_"))
+        return String(result.prefix(28)).isEmpty ? "x" : String(result.prefix(28))
+    }
+
+    // MARK: Taps
+
+    func tapAt(_ control: TourControl) {
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        var point = CGPoint(x: control.frame.midX, y: control.frame.midY)
+        // SwiftUI toggles only flip when the switch itself is tapped.
+        if control.type == .switch || control.type == .toggle {
+            point.x = control.frame.maxX - 32
+        }
+        origin.withOffset(CGVector(dx: point.x, dy: point.y)).tap()
+    }
+
+    /// Scrolls the content down by about half a screen. Returns false at the bottom.
+    @discardableResult
+    func scrollDown(_ screen: TourScreen) -> Bool {
+        let top = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.maxY : screen.window.minY + 60
+        let bottom = min(screen.window.maxY - 60, screen.keyboardTop - 10)
+        let x = screen.window.minX + screen.window.width * 0.22
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let from = origin.withOffset(CGVector(dx: x, dy: bottom - (bottom - top) * 0.12))
+        let to = origin.withOffset(CGVector(dx: x, dy: top + (bottom - top) * 0.38))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
+        pause(0.6)
+        return capture().fingerprint != screen.fingerprint
+    }
+
+    func reapplyScrolls() {
+        guard scrolls > 0 else { return }
+        for _ in 0..<scrolls { scrollDown(capture()) }
+    }
+
+    // MARK: Base screenshots (light)
+
+    func baseShots(_ page: TourPage) {
+        shot("v0-base")
+        var screen = capture()
+        note("viewport 0: \(screen.controls.count) controls")
+        for viewport in 1...10 {
+            guard scrollDown(screen) else { break }
+            screen = capture()
+            shot("v\(viewport)-base")
+        }
+    }
+
+    // MARK: Full tour (dark)
+
+    func explore(_ page: TourPage) {
+        var done = Set<String>()
+        var seen: [String: TourControl] = [:]
+        var disabled = Set<String>()
+        var tapped = 0
+        var viewport = 0
+        shot("v0-base")
+        pageLoop: while true {
+            let screen = capture()
+            for control in screen.controls {
+                seen[control.key] = control
+                if !control.enabled { disabled.insert(control.key) }
+            }
+            if let control = screen.controls.first(where: { $0.enabled && !done.contains($0.key) }) {
+                done.insert(control.key)
+                if tapped >= page.maxControls {
+                    note("  cap of \(page.maxControls) controls reached")
+                    break pageLoop
+                }
+                tapped += 1
+                handle(control, screen: screen, page: page, done: &done)
+                continue
+            }
+            guard viewport < 14, scrollDown(screen) else { break }
+            viewport += 1
+            scrolls += 1
+            shot("v\(viewport)-base")
+            note("viewport \(viewport)")
+        }
+        if let extras = page.extras {
+            if scrolls > 0 {
+                // Extras work on the page at its top.
+                scrolls = 0
+                reach(page)
+            }
+            extras(self, page)
+        }
+        let skipped = seen.keys.filter { !done.contains($0) && !disabled.contains($0) }.sorted()
+        note("tapped \(tapped) controls; disabled: \(disabled.sorted().joined(separator: "; "))")
+        if !skipped.isEmpty { note("NOT COVERED: \(skipped.joined(separator: "; "))") }
+    }
+
+    func handle(_ control: TourControl, screen before: TourScreen, page: TourPage, done: inout Set<String>) {
+        let started = Date()
+        let beforeKeys = Set(before.allControls.map(\.key))
+        tapAt(control)
+        pause(0.9)
+        let after = capture()
+        var outcome = "no change"
+
+        if after.hasAlert {
+            let buttons = after.alertButtons
+            outcome = "alert \"\(after.alertTitle)\" [\(buttons.map(\.label).joined(separator: " | "))]"
+            shot("\(control.slug)-alert")
+            for (index, button) in buttons.enumerated() {
+                if index > 0 {
+                    restore(page)
+                    guard let again = capture().controls.first(where: { $0.key == control.key }) else {
+                        note("  ! could not reopen the alert for \(button.label)")
+                        break
+                    }
+                    tapAt(again)
+                    pause(0.9)
+                    guard let fresh = capture().alertButtons.first(where: { $0.label == button.label }) else {
+                        note("  ! alert did not reopen for \(button.label)")
+                        break
+                    }
+                    tapAt(fresh)
+                } else {
+                    tapAt(button)
+                }
+                pause(1.0)
+                shot("\(control.slug)-alert-\(Self.slug(button.label))")
+            }
+        } else if after.hasKeyboard && !before.hasKeyboard {
+            outcome = "keyboard"
+            shot("\(control.slug)-after")
+        } else {
+            shot("\(control.slug)-after")
+            let navChanged = after.frontNavTitle != before.frontNavTitle || abs(after.frontNavFrame.minY - before.frontNavFrame.minY) > 4
+            let fresh = after.allControls.filter { !beforeKeys.contains($0.key) && $0.enabled }
+            let last = page.steps.last!.marker
+            if navChanged {
+                outcome = "opened \"\(after.frontNavTitle)\""
+            } else if !fresh.isEmpty && !isAt(last) {
+                outcome = "popup [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
+                exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
+            } else if !fresh.isEmpty {
+                outcome = "revealed \(fresh.count) controls"
+            } else if after.fingerprint != before.fingerprint {
+                outcome = "changed"
+            }
+        }
+        let how = restore(page)
+        note(String(format: "%03d %@ → %@ · restore: %@ · %.1fs", shotIndex, control.key, outcome, how, Date().timeIntervalSince(started)))
+    }
+
+    /// Taps each item of a menu / picker that the control opened, reopening it in between.
+    func exploreMenu(_ control: TourControl, items: [TourControl], page: TourPage, done: inout Set<String>) {
+        for (index, item) in items.enumerated() {
+            if index > 0 {
+                restore(page)
+                guard let opener = capture().controls.first(where: { $0.key == control.key }) else {
+                    note("  ! menu opener \(control.key) gone")
+                    return
+                }
+                tapAt(opener)
+                pause(0.9)
+            }
+            guard let target = capture().allControls.first(where: { $0.key == item.key }) else {
+                note("  ! menu item \(item.label) not found")
+                continue
+            }
+            tapAt(target)
+            pause(1.0)
+            done.insert(item.key)
+            shot("\(control.slug)-opt-\(item.slug)")
+        }
+    }
+
+    // MARK: Helpers for steps and extras
+
+    func tapID(_ identifier: String) {
+        tapElement(element(identifier))
+    }
+
+    func tapButton(_ label: String) {
+        tapElement(app.buttons[label].firstMatch)
+    }
+
+    /// Taps an element, scrolling down to it first if needed (never fails the test).
+    func tapElement(_ target: XCUIElement) {
+        if bringIntoView(target) { target.tap() }
+    }
+
+    /// Scrolls down until the element is hittable. Returns false if it never shows up.
+    @discardableResult
+    func bringIntoView(_ target: XCUIElement) -> Bool {
+        if !target.waitForExistence(timeout: 6) {
+            for _ in 0..<6 where !target.exists {
+                scrollDown(capture())
+            }
+        }
+        guard target.exists else { return false }
+        var attempts = 0
+        while !target.isHittable && attempts < 6 {
+            scrollDown(capture())
+            attempts += 1
+        }
+        return target.exists && target.isHittable
+    }
+
+    func typeInto(secure label: String, _ text: String) {
+        let field = app.secureTextFields[label].firstMatch
+        guard field.waitForExistence(timeout: 6) else { return }
+        field.tap()
+        field.typeText(text)
+    }
+
+    /// Long-presses the first element with this identifier, screenshots the menu, taps each
+    /// destructive-looking item to show its alert, then cancels.
+    func longPressMenu(_ identifier: String, page: TourPage, items: [String]) {
+        for item in [""] + items {
+            let target = element(identifier)
+            guard bringIntoView(target) else { note("  ! extras: no \(identifier)"); return }
+            target.press(forDuration: 1.2)
+            pause(1.0)
+            if item.isEmpty {
+                shot("\(Self.slug(identifier))-longpress")
+                note("extras: long press \(identifier)")
+                restore(page)
+                continue
+            }
+            let button = app.buttons[item].firstMatch
+            if button.waitForExistence(timeout: 3) && button.isHittable {
+                button.tap()
+                pause(1.0)
+                shot("\(Self.slug(identifier))-menu-\(Self.slug(item))")
+                note("extras: long press \(identifier) → \(item)")
+            } else {
+                note("  ! extras: menu item \(item) missing")
+            }
+            restore(page)
+        }
+    }
+
+    /// Swipes the first element with this identifier to the left and taps each action.
+    func swipeActions(_ identifier: String, page: TourPage, items: [String]) {
+        for item in [""] + items {
+            let target = element(identifier)
+            guard bringIntoView(target) else { note("  ! extras: no \(identifier)"); return }
+            target.swipeLeft()
+            pause(0.8)
+            if item.isEmpty {
+                shot("\(Self.slug(identifier))-swipe")
+                note("extras: swipe \(identifier)")
+                restore(page)
+                if capture().allControls.contains(where: { items.contains($0.label) }) { neutralTap(capture()) }
+                continue
+            }
+            let button = app.buttons[item].firstMatch
+            if button.waitForExistence(timeout: 3) && button.isHittable {
+                button.tap()
+                pause(1.0)
+                shot("\(Self.slug(identifier))-swipe-\(Self.slug(item))")
+                note("extras: swipe \(identifier) → \(item)")
+            } else {
+                note("  ! extras: swipe action \(item) missing")
+            }
+            restore(page)
+        }
+    }
+}
+
+// MARK: - Pages
+
+enum TourPages {
+    static func step(_ label: String, _ marker: TourMarker, _ action: @escaping (TourTestCase) -> Void) -> TourStep {
+        TourStep(label: label, marker: marker, action: action)
+    }
+
+    // Common paths.
+    static let home = step("home", .id("home-title")) { _ in }
+    static let overview = step("overview", .id("node-pve")) { $0.tapButton("总览") }
+    static func node(_ name: String) -> TourStep { step("node \(name)", .all([.id("node-charts"), .nav(name)])) { $0.tapID("node-\(name)") } }
+    static func guest(_ vmid: Int) -> TourStep { step("guest \(vmid)", .id("guest-charts")) { $0.tapID("guest-\(vmid)") } }
+    static let settings = step("settings", .id("settings-auto-refresh")) { $0.tapID("home-settings") }
+    static let datacenter = step("datacenter", .id("datacenter-firewall")) { $0.tapID("home-datacenter") }
+
+    static func page(_ name: String, _ steps: [TourStep], max: Int = 60, extras: ((TourTestCase, TourPage) -> Void)? = nil) -> TourPage {
+        TourPage(name: name, steps: steps, maxControls: max, extras: extras)
+    }
+
+    static let homeAndSettings: [TourPage] = [
+        page("home", [home]),
+        page("settings", [home, settings]),
+        page("server-settings", [home, settings, step("server", .id("server-fingerprint")) { $0.tapID("settings-server-Homelab") }]),
+        page("server-edit", [home, settings, step("server", .id("server-fingerprint")) { $0.tapID("settings-server-Homelab") },
+                             step("edit", .nav("编辑服务器")) { $0.tapID("server-edit") }]),
+        page("add-server", [home, step("add", .nav("添加服务器")) { $0.tapID("home-add-server") }]),
+        page("about", [home, settings, step("about", .nav("关于")) { $0.tapButton("关于") }]),
+        page("widget-gallery", [home, settings, step("gallery", .id("widget-gallery")) { $0.tapID("settings-widget-gallery") }]),
+    ]
+
+    static let datacenterAndTasks: [TourPage] = [
+        page("datacenter", [home, datacenter]),
+        page("dc-firewall", [home, datacenter, step("firewall", .id("firewall-enable")) { $0.tapID("datacenter-firewall") }]),
+        page("server-tasks", [home, step("tasks", .id("task-row")) { $0.tapButton("任务") }]),
+        page("task-log", [home, step("tasks", .id("task-row")) { $0.tapButton("任务") },
+                          step("log", .nav("任务日志")) { $0.tapID("task-row") }]),
+    ]
+
+    static let overviewAndNodes: [TourPage] = [
+        page("overview", [home, overview], max: 40),
+        page("node-pve", [home, overview, node("pve")]),
+        page("node-pve2", [home, overview, node("pve2")]),
+        page("node-charts", [home, overview, node("pve"), step("charts", .id("chart-cpu")) { $0.tapID("node-charts") }]),
+        page("node-tasks", [home, overview, node("pve"), step("tasks", .id("task-row")) { $0.tapID("node-tasks") }]),
+    ]
+
+    static let nodeTools: [TourPage] = [
+        page("syslog", [home, overview, node("pve"), step("syslog", .id("syslog-list")) { $0.tapID("node-syslog") }]),
+        page("updates", [home, overview, node("pve"), step("updates", .id("apt-package")) { $0.tapID("node-updates") }]),
+        page("node-firewall", [home, overview, node("pve"), step("firewall", .id("firewall-enable")) { $0.tapButton("防火墙") }]),
+        page("node-shell", [home, overview, node("pve"), step("shell", .gone("node-charts")) { $0.tapButton("Shell") }], max: 25),
+    ]
+
+    static let guestVM: [TourPage] = [
+        page("guest-100", [home, overview, guest(100)], max: 70),
+        page("guest-100-charts", [home, overview, guest(100), step("charts", .id("chart-cpu")) { $0.tapID("guest-charts") }]),
+        page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
+        page("guest-100-config", [home, overview, guest(100), step("config", .nav("配置")) { $0.tapButton("配置") }]),
+        page("guest-100-snapshots", [home, overview, guest(100), step("snapshots", .nav("快照")) { $0.tapButton("快照") }]) { tour, page in
+            tour.swipeActions("snapshot-row", page: page, items: ["回滚", "删除"])
+            tour.longPressMenu("snapshot-row", page: page, items: ["回滚到此快照", "删除快照"])
+        },
+        page("guest-100-firewall", [home, overview, guest(100), step("firewall", .id("firewall-enable")) { $0.tapButton("防火墙") }]),
+        page("guest-100-tasks", [home, overview, guest(100), step("tasks", .gone("guest-charts")) { $0.tapButton("任务历史") }]),
+    ]
+
+    static let guestSheets: [TourPage] = [
+        page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now") }]),
+        page("restore", [home, overview, guest(100), step("restore", .id("restore-start")) { $0.tapID("backup-row") }]),
+        page("backups-menu", [home, overview, guest(100)], max: 0) { tour, page in
+            tour.longPressMenu("backup-row", page: page, items: ["删除"])
+        },
+        page("clone", [home, overview, guest(100), step("clone", .id("clone-start")) { $0.tapID("guest-clone") }]),
+        page("migrate", [home, overview, guest(100), step("migrate", .id("migrate-start")) { $0.tapID("guest-migrate") }]),
+        page("destroy", [home, overview, guest(201), step("destroy", .id("destroy-confirmation")) { $0.tapID("guest-destroy") }]),
+        page("notes-edit", [home, overview, guest(100), step("notes", .id("notes-editor")) { $0.tapID("notes-edit") }]),
+        page("hardware-cpu", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
+                              step("cpu", .nav("处理器")) { $0.tapID("hardware-edit-cpu") }]),
+        page("hardware-memory", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
+                                 step("memory", .nav("内存")) { $0.tapID("hardware-edit-memory") }]),
+        page("snapshot-create", [home, overview, guest(100), step("snapshots", .nav("快照")) { $0.tapButton("快照") },
+                                 step("create", .nav("创建快照")) { $0.tapButton("创建快照") }]),
+    ]
+
+    static let otherGuests: [TourPage] = [
+        page("guest-101", [home, overview, guest(101)], max: 45),
+        page("guest-200", [home, overview, guest(200)], max: 45),
+        page("guest-201", [home, overview, guest(201)], max: 45),
+        page("guest-9000", [home, overview, guest(9000)], max: 45),
+        page("guest-9001", [home, overview, guest(9001)], max: 45),
+        page("guest-200-hardware", [home, overview, guest(200), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
+        page("vnc-100", [home, overview, guest(100), step("vnc", .gone("guest-charts")) { $0.tapButton("图形控制台（VNC）") }], max: 20),
+        page("console-200", [home, overview, guest(200), step("console", .gone("guest-charts")) { $0.tapButton("控制台") }], max: 20),
+    ]
+
+    static let storage: [TourPage] = [
+        page("storage-local", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") }]),
+        page("storage-local-zfs", [home, overview, step("local-zfs", .nav("local-zfs")) { $0.tapID("storage-local-zfs") }]),
+        page("download-url", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
+                              step("download", .id("download-url-field")) { $0.tapID("storage-download-url") }]),
+        page("templates", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
+                           step("templates", .id("template-row")) { $0.tapID("storage-templates") }], max: 30) { tour, page in
+            tour.longPressMenu("template-row", page: page, items: [])
+        },
+    ]
+
+    // Wizards. `advanced` taps the 高级 toggle on the first step (it stays on for every step).
+    static func vmWizard(_ index: Int, advanced: Bool) -> TourPage {
+        var steps = [home, overview,
+                     step("open", .all([.id("wizard-form"), .step(0)])) { tour in
+                         tour.tapID("overview-menu")
+                         tour.pause(0.8)
+                         tour.tapButton("新建虚拟机")
+                     }]
+        if advanced {
+            steps.append(step("advanced", .all([.id("wizard-form"), .step(0)])) { $0.tapID("wizard-advanced") })
+        }
+        for target in stride(from: 1, through: index, by: 1) {
+            steps.append(step("step \(target)", .step(target)) { tour in
+                if target == 2 {
+                    // OS step needs a choice to continue.
+                    let noMedia = tour.app.buttons["不使用任何介质"].firstMatch
+                    if noMedia.exists && noMedia.isHittable { noMedia.tap() }
+                }
+                tour.tapID("wizard-next")
+            })
+        }
+        return page("vm-wizard-\(index)\(advanced ? "-adv" : "")", steps)
+    }
+
+    static func ctWizard(_ index: Int, advanced: Bool) -> TourPage {
+        var steps = [home, overview,
+                     step("open", .all([.id("wizard-form"), .step(0)])) { tour in
+                         tour.tapID("overview-menu")
+                         tour.pause(0.8)
+                         tour.tapButton("新建容器")
+                     }]
+        if advanced {
+            steps.append(step("advanced", .all([.id("wizard-form"), .step(0)])) { $0.tapID("wizard-advanced") })
+        }
+        for target in stride(from: 1, through: index, by: 1) {
+            steps.append(step("step \(target)", .step(target)) { tour in
+                if target == 1 {
+                    tour.typeInto(secure: "密码", "demo-password")
+                    tour.typeInto(secure: "确认密码", "demo-password")
+                    if tour.app.keyboards.firstMatch.exists { tour.dismissKeyboard() }
+                }
+                if target == 2 {
+                    let picker = tour.app.buttons["模板"].firstMatch
+                    if picker.waitForExistence(timeout: 5) {
+                        picker.tap()
+                        let item = tour.app.buttons["debian-13-standard_13.1-2_amd64.tar.zst"].firstMatch
+                        if item.waitForExistence(timeout: 5) { item.tap() }
+                        tour.pause(0.6)
+                    }
+                }
+                tour.tapID("wizard-next")
+            })
+        }
+        return page("ct-wizard-\(index)\(advanced ? "-adv" : "")", steps)
+    }
+
+    static let all: [TourPage] = homeAndSettings + datacenterAndTasks + overviewAndNodes + nodeTools + guestVM
+        + guestSheets + otherGuests + storage
+        + (0..<8).map { vmWizard($0, advanced: true) } + (0..<8).map { ctWizard($0, advanced: true) }
+
+    /// Light: every page plus the wizard steps without 高级.
+    static let lightExtra: [TourPage] = (0..<8).map { vmWizard($0, advanced: false) } + (0..<8).map { ctWizard($0, advanced: false) }
+
+    /// Pages numbered in `all` order (light-only pages continue the numbering).
+    static func numbered(_ pages: [TourPage]) -> [(Int, TourPage)] {
+        let everything = all + lightExtra
+        return pages.map { page in (everything.firstIndex { $0.name == page.name } ?? 99, page) }
+    }
+}
+
+// MARK: - Test classes (dark: full tour, split for parallel simulators; light: base shots)
+
+final class TourHomeSettings: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered(TourPages.homeAndSettings + TourPages.datacenterAndTasks)) }
+}
+
+final class TourOverviewNodes: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered(TourPages.overviewAndNodes + TourPages.nodeTools)) }
+}
+
+final class TourGuestVM: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered(TourPages.guestVM)) }
+}
+
+final class TourGuestSheets: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered(TourPages.guestSheets)) }
+}
+
+final class TourOtherGuestsStorage: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered(TourPages.otherGuests + TourPages.storage)) }
+}
+
+final class TourVMWizard: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) })) }
+}
+
+final class TourCTWizard: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func testTour() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: true) })) }
+}
+
+final class TourLightPages: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .light }
+    func testTour() {
+        runTour(TourPages.numbered(TourPages.homeAndSettings + TourPages.datacenterAndTasks + TourPages.overviewAndNodes
+            + TourPages.nodeTools + TourPages.guestVM + TourPages.guestSheets + TourPages.otherGuests + TourPages.storage))
+    }
+}
+
+final class TourLightWizards: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .light }
+    func testTour() {
+        runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) } + (0..<8).map { TourPages.ctWizard($0, advanced: true) }
+            + TourPages.lightExtra))
+    }
+}
