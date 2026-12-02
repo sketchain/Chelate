@@ -93,15 +93,15 @@ struct GuestBackupSection: View {
                 onTask(task)
             }
         }
-        .confirmationDialog(
+        .alert(
             "删除备份",
             isPresented: Binding(get: { deleteTarget != nil }, set: { if !$0 { deleteTarget = nil } }),
-            titleVisibility: .visible,
             presenting: deleteTarget
         ) { backup in
             if backup.isProtected {
                 Button("好") {}
             } else {
+                Button("取消", role: .cancel) {}
                 Button("删除", role: .destructive) { Task { await delete(backup) } }
             }
         } message: { backup in
@@ -597,7 +597,8 @@ struct RestoreView: View {
                     .accessibilityIdentifier("restore-start")
                 }
             }
-            .confirmationDialog("覆盖恢复", isPresented: $confirmOverwrite, titleVisibility: .visible) {
+            .alert("覆盖恢复", isPresented: $confirmOverwrite) {
+                Button("取消", role: .cancel) {}
                 Button("覆盖并恢复", role: .destructive) { Task { await restore() } }
             } message: {
                 Text("\(sourceName ?? String(sourceGuest?.vmid ?? 0)) 的当前数据将被备份覆盖，且无法撤销。")

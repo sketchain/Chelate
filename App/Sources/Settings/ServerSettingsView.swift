@@ -86,7 +86,8 @@ struct ServerSettingsView: View {
         .sheet(item: $editing) { config in
             ServerEditView(original: config, isNew: false)
         }
-        .confirmationDialog("忘记证书", isPresented: $confirmingForget, titleVisibility: .visible) {
+        .alert("忘记证书", isPresented: $confirmingForget) {
+            Button("取消", role: .cancel) {}
             Button("忘记证书", role: .destructive) {
                 model.forgetCertificate(server.id)
                 copied = false
@@ -94,7 +95,8 @@ struct ServerSettingsView: View {
         } message: {
             Text("下次连接“\(server.displayName)”时需要重新确认证书。")
         }
-        .confirmationDialog("删除服务器", isPresented: $confirmingDelete, titleVisibility: .visible) {
+        .alert("删除服务器", isPresented: $confirmingDelete) {
+            Button("取消", role: .cancel) {}
             Button("删除“\(server.displayName)”", role: .destructive) {
                 model.delete(server.id)
                 dismiss()

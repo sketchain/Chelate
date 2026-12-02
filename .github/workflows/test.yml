@@ -1,8 +1,12 @@
 name: Test widget variant
 
-# Unit tests + UI tests (screenshots) on the widget variant. Manual only: Actions → this
-# workflow → Run workflow, then pick the branch to test.
+# Unit tests + UI tests (screenshot walkthrough and the all-controls tour) on the widget variant.
+# Runs on every push to dev and claude/* branches, or by hand (Actions → this workflow → Run
+# workflow). Screenshots and a summary are pushed to the orphan branch `ci-shots`
+# (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
 on:
+  push:
+    branches: [dev, 'claude/**']
   workflow_dispatch:
 
 concurrency:
@@ -10,17 +14,39 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
+
+env:
+  BRANCH: ${{ github.ref_name }}
+  RUN_ID: ${{ github.run_id }}
+  RUN_NUMBER: ${{ github.run_number }}
+  RUN_ATTEMPT: ${{ github.run_attempt }}
+  GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
   test:
     name: Test widget variant (iOS)
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 170
+    outputs:
+      sha: ${{ steps.version.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+
+      - name: Compute version
+        id: version
+        run: |
+          echo "marketing=$(scripts/version.sh latest-released)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "build=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Mark run as started (ci-shots)
+        continue-on-error: true
+        env:
+          SHA: ${{ steps.version.outputs.sha }}
+        run: scripts/publish-ci-shots.sh start
 
       - name: Select latest Xcode
         run: |
@@ -30,14 +56,8 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Compute version
-        id: version
-        run: |
-          echo "marketing=$(scripts/version.sh latest-released)" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
-          echo "build=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
-
       - name: Test
+        id: test
         env:
           STEPS: test
           VARIANT: widget
@@ -45,11 +65,23 @@ jobs:
           BUILD_NUMBER: ${{ steps.version.outputs.build }}
           GIT_SHA: ${{ steps.version.outputs.sha }}
           CHANNEL: dev
-        run: scripts/ci-build.sh
+        run: |
+          mkdir -p build
+          scripts/ci-build.sh 2>&1 | tee build/xcodebuild.log
 
       - name: Export screenshots
         if: always()
-        run: scripts/export-screenshots.sh build/TestResults.xcresult build/screenshots "${{ steps.version.outputs.sha }}"
+        run: scripts/export-screenshots.sh build/TestResults.xcresult build/screenshots "${{ steps.version.outputs.sha }}" build/test-logs
+
+      - name: Publish results (ci-shots)
+        if: always()
+        env:
+          SHA: ${{ steps.version.outputs.sha }}
+          SHOTS_DIR: build/screenshots
+          LOGS_DIR: build/test-logs
+          RESULT_BUNDLE: build/TestResults.xcresult
+          BUILD_LOG: build/xcodebuild.log
+        run: scripts/publish-ci-shots.sh finish "${{ steps.test.outcome }}"
 
       - name: Upload screenshots
         if: always()
@@ -68,3 +100,21 @@ jobs:
           path: build/TestResults.xcresult
           if-no-files-found: ignore
           retention-days: 7
+
+  # If the macOS job died before publishing (timeout, cancel, crash), leave an error marker.
+  fallback:
+    name: Mark missing results
+    needs: test
+    if: always() && needs.test.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - name: Mark run as error if it published nothing
+        env:
+          SHA: ${{ needs.test.outputs.sha }}
+        run: |
+          [ -n "$SHA" ] || SHA="$(git rev-parse --short HEAD)"
+          SHA="$SHA" scripts/publish-ci-shots.sh fallback "${{ needs.test.result }}"

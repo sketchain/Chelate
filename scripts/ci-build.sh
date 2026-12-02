@@ -90,8 +90,10 @@ for runtime, devices in json.load(sys.stdin)["devices"].items():
             candidates.append((version, device["name"], device["udid"]))
 if not candidates:
     sys.exit("no iPhone simulator available")
-# Newest runtime first, then name order.
-candidates.sort(key=lambda c: (-c[0][0], -c[0][1], c[1]))
+# Newest runtime first; prefer the 6.3-inch Pro (same screen as the owner phone), then name order.
+preferred = ["iPhone 17 Pro", "iPhone 16 Pro", "iPhone 17", "iPhone 16"]
+rank = lambda name: preferred.index(name) if name in preferred else len(preferred)
+candidates.sort(key=lambda c: (-c[0][0], -c[0][1], rank(c[1]), c[1]))
 version, name, udid = candidates[0]
 print(f"Using {name} (iOS {version[0]}.{version[1]})", file=sys.stderr)
 print(udid)
