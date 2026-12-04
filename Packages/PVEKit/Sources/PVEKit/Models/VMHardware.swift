@@ -353,13 +353,7 @@ public struct NetDevice: Sendable, Hashable {
 
 /// `vga`: `type,memory=N,clipboard=vnc`.
 public struct DisplaySetting: Sendable, Hashable {
-    public static let types: [(String, String)] = [
-        ("std", "标准 VGA"), ("vmware", "VMware 兼容"),
-        ("qxl", "SPICE"), ("qxl2", "SPICE dual monitor"), ("qxl3", "SPICE three monitors"), ("qxl4", "SPICE four monitors"),
-        ("serial0", "串行终端 0"), ("serial1", "串行终端 1"),
-        ("serial2", "串行终端 2"), ("serial3", "串行终端 3"),
-        ("virtio", "VirtIO-GPU"), ("virtio-gl", "VirGL GPU"), ("none", "无"),
-    ]
+    public static var types: [(String, String)] { QemuWizardOptions.vga.filter { $0.0 != "__default__" } }
 
     var list: PropertyList
 

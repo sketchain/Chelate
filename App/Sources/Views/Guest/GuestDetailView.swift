@@ -43,9 +43,13 @@ struct GuestDetailView: View {
                 }
                 .accessibilityIdentifier("guest-charts")
                 NavigationLink(value: Route.hardware(guest)) {
-                    Label("硬件", systemImage: "cpu")
+                    Label(guest.type == .qemu ? "硬件" : "资源", systemImage: "cpu")
                 }
                 .accessibilityIdentifier("guest-hardware")
+                NavigationLink(value: Route.options(guest)) {
+                    Label("选项", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("guest-options")
                 NavigationLink(value: Route.firewall(.guest(guest))) {
                     Label("防火墙", systemImage: "flame")
                 }
