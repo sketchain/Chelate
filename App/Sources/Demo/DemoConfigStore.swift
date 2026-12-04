@@ -84,7 +84,7 @@ final class DemoConfigStore: @unchecked Sendable {
     }
 
     private func digest(_ type: String, _ vmid: Int) -> String {
-        String(format: "%016x", 0x0123_4567_89ab_cdef &+ (digests[id(type, vmid)] ?? 0))
+        String(format: "%016llx", 0x0123_4567_89ab_cdef &+ (digests[id(type, vmid)] ?? 0))
     }
 
     /// Keys a running guest applies at once (the rest becomes pending).
@@ -128,7 +128,8 @@ final class DemoConfigStore: @unchecked Sendable {
             for (name, raw) in form where !skip.contains(name) {
                 let value = allocate(type: type, vmid: vmid, key: name, value: raw, config: &config)
                 var entry = config[name] ?? Entry()
-                if running && !appliesAtOnce(type, name) && entry.value != nil {
+                // CD/DVD media changes apply at once.
+                if running && !appliesAtOnce(type, name) && !raw.contains("media=cdrom") && entry.value != nil {
                     entry.pending = value
                     entry.delete = false
                 } else {

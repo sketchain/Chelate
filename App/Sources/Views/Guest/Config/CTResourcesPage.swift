@@ -469,7 +469,7 @@ struct MountPointEditor: View {
                         Text(verbatim: mount.volume).lineLimit(1).truncationMode(.middle)
                     }
                 }
-                if case .edit = mode {} else {
+                if !isEdit {
                     Stepper(value: $mpid, in: 0...255) {
                         LabeledContent("挂载点 ID", value: "mp\(mpid)")
                     }
@@ -511,6 +511,7 @@ struct MountPointEditor: View {
     }
 
     private var isAttach: Bool { if case .attach = mode { return true } else { return false } }
+    private var isEdit: Bool { if case .edit = mode { return true } else { return false } }
 
     private func pathField(_ binding: Binding<String>) -> some View {
         LabeledContent("路径") {
