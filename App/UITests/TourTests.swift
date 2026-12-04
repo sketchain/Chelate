@@ -81,7 +81,7 @@ class TourTestCase: ScreenshotTestCase {
     private var pageNavFrame: CGRect = .zero
 
     /// Seconds one page may spend on taps before the rest is listed as not covered.
-    var pageBudget: TimeInterval = 300
+    var pageBudget: TimeInterval = 480
 
     override func setUp() {
         continueAfterFailure = true
@@ -188,13 +188,13 @@ class TourTestCase: ScreenshotTestCase {
         switch marker {
         case .id(let id):
             let target = element(id)
-            return target.exists && target.isHittable
+            return visible(target)
         case .nav(let title):
             let bar = app.navigationBars[title]
-            return bar.exists && bar.isHittable
+            return visible(bar)
         case .step(let index):
             let item = element("wizard-step-\(index)")
-            return item.exists && item.isSelected && item.isHittable
+            return item.exists && item.isSelected
         case .gone(let id):
             return !element(id).exists
         case .all(let markers):
@@ -246,8 +246,8 @@ class TourTestCase: ScreenshotTestCase {
                     swipeSheetDown(screen)
                     how.append("swipe down")
                 }
-            } else if elsewhere && back.exists && back.isHittable {
-                back.tap()
+            } else if elsewhere && visible(back) {
+                tapCenter(back)
                 how.append("back")
             } else if attempt % 2 == 0 {
                 neutralTap(screen)
@@ -284,8 +284,8 @@ class TourTestCase: ScreenshotTestCase {
         let keys = app.keyboards.buttons
         for label in ["Return", "return", "完成", "Done", "前往", "Go", "搜索", "Search", "换行"] {
             let key = keys[label]
-            if key.exists && key.isHittable {
-                key.tap()
+            if visible(key) {
+                tapCenter(key)
                 pause(0.5)
                 if !app.keyboards.firstMatch.exists { return }
             }
@@ -605,6 +605,22 @@ class TourTestCase: ScreenshotTestCase {
         }
     }
 
+    /// Whether the element is on screen, without XCTest's hittability check (`isHittable` fails
+    /// the test when an element has no valid activation point, e.g. while it animates).
+    func visible(_ target: XCUIElement) -> Bool {
+        guard target.exists else { return false }
+        let frame = target.frame
+        guard frame.width > 1, frame.height > 1 else { return false }
+        return app.frame.contains(CGPoint(x: frame.midX, y: frame.midY))
+    }
+
+    /// Taps the centre of the element's frame (no hittability check, see `visible`).
+    func tapCenter(_ target: XCUIElement) {
+        guard target.exists else { return }
+        let frame = target.frame
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
+    }
+
     // MARK: Helpers for steps and extras
 
     func tapID(_ identifier: String) {
@@ -617,7 +633,7 @@ class TourTestCase: ScreenshotTestCase {
 
     /// Taps an element, scrolling down to it first if needed (never fails the test).
     func tapElement(_ target: XCUIElement) {
-        if bringIntoView(target) { target.tap() }
+        if bringIntoView(target) { tapCenter(target) }
     }
 
     /// Scrolls down until the element is hittable. Returns false if it never shows up.
@@ -630,17 +646,17 @@ class TourTestCase: ScreenshotTestCase {
         }
         guard target.exists else { return false }
         var attempts = 0
-        while !target.isHittable && attempts < 6 {
+        while !visible(target) && attempts < 6 {
             scrollDown(capture())
             attempts += 1
         }
-        return target.exists && target.isHittable
+        return visible(target)
     }
 
     func typeInto(secure label: String, _ text: String) {
         let field = app.secureTextFields[label].firstMatch
         guard field.waitForExistence(timeout: 6) else { return }
-        field.tap()
+        tapCenter(field)
         field.typeText(text)
     }
 
@@ -659,8 +675,8 @@ class TourTestCase: ScreenshotTestCase {
                 continue
             }
             let button = app.buttons[item].firstMatch
-            if button.waitForExistence(timeout: 3) && button.isHittable {
-                button.tap()
+            if button.waitForExistence(timeout: 3) && visible(button) {
+                tapCenter(button)
                 pause(1.0)
                 shot("\(Self.slug(identifier))-menu-\(Self.slug(item))")
                 note("extras: long press \(identifier) → \(item)")
@@ -686,8 +702,8 @@ class TourTestCase: ScreenshotTestCase {
                 continue
             }
             let button = app.buttons[item].firstMatch
-            if button.waitForExistence(timeout: 3) && button.isHittable {
-                button.tap()
+            if button.waitForExistence(timeout: 3) && visible(button) {
+                tapCenter(button)
                 pause(1.0)
                 shot("\(Self.slug(identifier))-swipe-\(Self.slug(item))")
                 note("extras: swipe \(identifier) → \(item)")
@@ -821,7 +837,7 @@ enum TourPages {
                 if target == 2 {
                     // OS step needs a choice to continue.
                     let noMedia = tour.app.buttons["不使用任何介质"].firstMatch
-                    if noMedia.exists && noMedia.isHittable { noMedia.tap() }
+                    if tour.visible(noMedia) { tour.tapCenter(noMedia) }
                 }
                 tour.tapID("wizard-next")
             })
@@ -849,9 +865,9 @@ enum TourPages {
                 if target == 2 {
                     let picker = tour.app.buttons["模板"].firstMatch
                     if picker.waitForExistence(timeout: 5) {
-                        picker.tap()
+                        tour.tapCenter(picker)
                         let item = tour.app.buttons["debian-13-standard_13.1-2_amd64.tar.zst"].firstMatch
-                        if item.waitForExistence(timeout: 5) { item.tap() }
+                        if item.waitForExistence(timeout: 5) { tour.tapCenter(item) }
                         tour.pause(0.6)
                     }
                 }

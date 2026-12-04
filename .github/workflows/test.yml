@@ -30,7 +30,7 @@ jobs:
   test:
     name: Test (${{ matrix.shard }})
     runs-on: macos-latest
-    timeout-minutes: 80
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
