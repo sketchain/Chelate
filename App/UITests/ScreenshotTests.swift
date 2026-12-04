@@ -10,6 +10,9 @@ class ScreenshotTestCase: XCTestCase {
         let cancel = app.buttons["取消"].firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 5))
         cancel.tap()
+        // Wait for the sheet to go away: rows under a sheet read as disabled.
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: cancel)
+        _ = XCTWaiter.wait(for: [gone], timeout: 10)
         settle(1)
     }
 
@@ -40,7 +43,8 @@ class ScreenshotTestCase: XCTestCase {
 
     func launch(_ extra: [String] = [], openOverview: Bool = true) {
         app = XCUIApplication()
-        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"] + extra
+        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
+                              "-ChelateDemoTheme", appearance == .dark ? "dark" : "light"] + extra
         app.launch()
         if openOverview { openOverviewIfNeeded() }
     }

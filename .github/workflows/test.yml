@@ -65,6 +65,8 @@ jobs:
           BUILD_NUMBER: ${{ steps.version.outputs.build }}
           GIT_SHA: ${{ steps.version.outputs.sha }}
           CHANNEL: dev
+          # Parallel simulator clones on one hosted runner time out launching the app.
+          TEST_WORKERS: "1"
         run: |
           set -o pipefail
           mkdir -p build
