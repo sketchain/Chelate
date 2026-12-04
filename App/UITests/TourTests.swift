@@ -187,8 +187,9 @@ class TourTestCase: ScreenshotTestCase {
     func isAt(_ marker: TourMarker) -> Bool {
         switch marker {
         case .id(let id):
-            let target = element(id)
-            return visible(target)
+            // Present with a real frame is enough: a page's marker may sit below the fold
+            // (e.g. the guest page's charts), and pages left behind in a stack drop out of the tree.
+            return frameOf(element(id)) != nil
         case .nav(let title):
             let bar = app.navigationBars[title]
             return visible(bar)
