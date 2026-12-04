@@ -53,7 +53,6 @@ struct VMOptionsView: View {
         .sheet(item: $sheet, onDismiss: { model.showQueued() }) { sheet in
             if let state = model.state { editor(sheet, state: state) }
         }
-        .onChange(of: model.queued) { _, _ in if sheet == nil { model.showQueued() } }
         .sheet(item: $model.tracked) { task in
             TaskMonitorSheet(connection: model.connection, task: task) { Task { await model.load() } }
         }

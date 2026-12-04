@@ -77,7 +77,6 @@ struct VMHardwarePage: View {
         .sheet(item: $sheet, onDismiss: { model.showQueued() }) { sheet in
             if let state = model.state { editor(sheet, state: state) }
         }
-        .onChange(of: model.queued) { _, _ in if sheet == nil { model.showQueued() } }
         .sheet(item: $model.tracked) { task in
             TaskMonitorSheet(connection: model.connection, task: task) { Task { await model.load() } }
         }
@@ -229,7 +228,7 @@ struct VMHardwarePage: View {
                     var patch = model.patch()
                     patch.set(device.key, cd.string)
                     Task {
-                        if let failure = await model.apply(patch, privilege: .vmConfigCDROM, asTask: true) { model.message = failure }
+                        if let failure = await model.apply(patch, privilege: .vmConfigCDROM, asTask: true) { model.message = failure } else { model.showQueued() }
                     }
                 }
                 .accessibilityIdentifier("hardware-eject")
