@@ -206,8 +206,10 @@ struct CTCreateWizard: View {
         Section {
             SecureField("密码", text: $wizard.password)
                 .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password")
             SecureField("确认密码", text: $wizard.confirmPassword)
                 .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password-confirm")
         } header: {
             Text("密码")
         } footer: {

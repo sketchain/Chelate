@@ -445,6 +445,20 @@ class TourTestCase: ScreenshotTestCase {
         origin.withOffset(CGVector(dx: point.x, dy: point.y)).tap()
     }
 
+    /// Scrolls the content back up by about a third of a screen.
+    @discardableResult
+    func scrollUp(_ screen: TourScreen) -> Bool {
+        let top = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.maxY : screen.window.minY + 60
+        let bottom = min(screen.window.maxY - 60, screen.keyboardTop - 10)
+        let x = screen.window.minX + screen.window.width * 0.22
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let from = origin.withOffset(CGVector(dx: x, dy: top + (bottom - top) * 0.2))
+        let to = origin.withOffset(CGVector(dx: x, dy: top + (bottom - top) * 0.55))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
+        pause(0.6)
+        return capture().fingerprint != screen.fingerprint
+    }
+
     /// Scrolls the content down by about half a screen. Returns false at the bottom.
     @discardableResult
     func scrollDown(_ screen: TourScreen) -> Bool {
@@ -605,19 +619,24 @@ class TourTestCase: ScreenshotTestCase {
         }
     }
 
+    /// The element's frame, or nil when it is gone or has no size. Reads a snapshot, which can
+    /// fail without failing the test (reading `frame` of an element that just disappeared fails it).
+    func frameOf(_ target: XCUIElement) -> CGRect? {
+        guard target.exists, let snapshot = try? target.snapshot() else { return nil }
+        let frame = snapshot.frame
+        return frame.width > 1 && frame.height > 1 ? frame : nil
+    }
+
     /// Whether the element is on screen, without XCTest's hittability check (`isHittable` fails
     /// the test when an element has no valid activation point, e.g. while it animates).
     func visible(_ target: XCUIElement) -> Bool {
-        guard target.exists else { return false }
-        let frame = target.frame
-        guard frame.width > 1, frame.height > 1 else { return false }
+        guard let frame = frameOf(target) else { return false }
         return app.frame.contains(CGPoint(x: frame.midX, y: frame.midY))
     }
 
     /// Taps the centre of the element's frame (no hittability check, see `visible`).
     func tapCenter(_ target: XCUIElement) {
-        guard target.exists else { return }
-        let frame = target.frame
+        guard let frame = frameOf(target) else { return }
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
     }
 
@@ -631,12 +650,15 @@ class TourTestCase: ScreenshotTestCase {
         tapElement(app.buttons[label].firstMatch)
     }
 
-    /// Taps an element, scrolling down to it first if needed (never fails the test).
+    /// Taps an element, scrolling to it first if needed (never fails the test).
     func tapElement(_ target: XCUIElement) {
         if bringIntoView(target) { tapCenter(target) }
     }
 
-    /// Scrolls down until the element is hittable. Returns false if it never shows up.
+    /// Scrolls until the element's centre is clear of the navigation bar, the bottom bars and the
+    /// keyboard, so a tap at its centre lands on it and not on a bar it scrolled under. Elements of
+    /// the bars themselves don't move when scrolling and count as clear. Returns false if it never
+    /// shows up.
     @discardableResult
     func bringIntoView(_ target: XCUIElement) -> Bool {
         if !target.waitForExistence(timeout: 6) {
@@ -645,17 +667,23 @@ class TourTestCase: ScreenshotTestCase {
             }
         }
         guard target.exists else { return false }
-        var attempts = 0
-        while !visible(target) && attempts < 6 {
-            scrollDown(capture())
-            attempts += 1
+        for _ in 0..<7 {
+            let screen = capture()
+            guard let frame = frameOf(target) else { return false }
+            let top = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.maxY + 4 : screen.window.minY + 100
+            let bottom = min(screen.window.maxY - 100, screen.keyboardTop - 4)
+            let inside = frame.midX > screen.window.minX && frame.midX < screen.window.maxX
+            if inside && frame.midY >= top && frame.midY <= bottom { return true }
+            if frame.midY < top { scrollUp(screen) } else { scrollDown(screen) }
+            guard let moved = frameOf(target) else { return false }
+            if abs(moved.midY - frame.midY) < 1 { return visible(target) }
         }
-        return visible(target)
+        return false
     }
 
-    func typeInto(secure label: String, _ text: String) {
-        let field = app.secureTextFields[label].firstMatch
-        guard field.waitForExistence(timeout: 6) else { return }
+    func typeInto(id identifier: String, _ text: String) {
+        let field = element(identifier)
+        guard bringIntoView(field) else { return }
         tapCenter(field)
         field.typeText(text)
     }
@@ -858,8 +886,8 @@ enum TourPages {
         for target in stride(from: 1, through: index, by: 1) {
             steps.append(step("step \(target)", .step(target)) { tour in
                 if target == 1 {
-                    tour.typeInto(secure: "密码", "demo-password")
-                    tour.typeInto(secure: "确认密码", "demo-password")
+                    tour.typeInto(id: "ct-password", "demo-password")
+                    tour.typeInto(id: "ct-password-confirm", "demo-password")
                     if tour.app.keyboards.firstMatch.exists { tour.dismissKeyboard() }
                 }
                 if target == 2 {

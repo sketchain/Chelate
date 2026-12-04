@@ -64,6 +64,14 @@ class ScreenshotTestCase: XCTestCase {
         wait(for: [expectation], timeout: seconds + 5)
     }
 
+    /// A short drag on the content (up: content moves up, like swipeUp but about a quarter screen).
+    func dragContent(up: Bool) {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: up ? 0.62 : 0.38))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: up ? 0.38 : 0.62))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.3)
+        settle(0.5)
+    }
+
     func tap(_ identifier: String, scrolling: Bool = true) {
         let target = element(identifier)
         // Rows of long lists only exist once scrolled into view.
@@ -80,6 +88,16 @@ class ScreenshotTestCase: XCTestCase {
             while !target.isHittable && attempts < 6 {
                 app.swipeUp()
                 attempts += 1
+            }
+        }
+        // A row can count as hittable while its centre sits under the bottom toolbar or tab bar,
+        // and the tap then lands on the bar. Nudge it above the bars.
+        if scrolling {
+            var nudges = 0
+            while nudges < 3, let frame = try? target.snapshot().frame, frame.midY > app.frame.maxY - 100 {
+                dragContent(up: true)
+                guard let moved = try? target.snapshot().frame, abs(moved.midY - frame.midY) >= 1 else { break }
+                nudges += 1
             }
         }
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
@@ -295,11 +313,17 @@ class WizardScreenshots: ScreenshotTestCase {
             app.buttons["新建容器"].firstMatch.tap()
             XCTAssertTrue(element("wizard-step-0").waitForExistence(timeout: 10), "CT wizard did not open")
             settle(2)
-            let password = app.secureTextFields["密码"].firstMatch
+            let password = element("ct-password")
             XCTAssertTrue(password.waitForExistence(timeout: 5))
             password.tap()
             password.typeText("demo-password")
-            let confirm = app.secureTextFields["确认密码"].firstMatch
+            // The form may unload the row under the keyboard; scroll it back in.
+            let confirm = element("ct-password-confirm")
+            var nudges = 0
+            while !confirm.waitForExistence(timeout: 2) && nudges < 3 {
+                dragContent(up: true)
+                nudges += 1
+            }
             confirm.tap()
             confirm.typeText("demo-password")
             snapshot("14-ct-wizard-general")
