@@ -6,6 +6,13 @@ import XCTest
 /// The screens are split into small test classes, each with a light and a dark subclass, so CI
 /// can spread them over parallel simulator clones (`-parallel-testing-enabled`).
 class ScreenshotTestCase: XCTestCase {
+    func cancelSheet() {
+        let cancel = app.buttons["取消"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 5))
+        cancel.tap()
+        settle(1)
+    }
+
     var app: XCUIApplication!
 
     /// Overridden by the dark subclasses.
@@ -330,12 +337,6 @@ final class WizardScreenshotsDark: WizardScreenshots {
 }
 
 class GuestManagementScreenshots: ScreenshotTestCase {
-    func cancelSheet() {
-        let cancel = app.buttons["取消"].firstMatch
-        XCTAssertTrue(cancel.waitForExistence(timeout: 5))
-        cancel.tap()
-        settle(1)
-    }
 
     /// Backups, backup now, restore, clone, migrate, remove and the hardware page.
     func testGuestManagementScreenshots() {

@@ -66,6 +66,7 @@ jobs:
           GIT_SHA: ${{ steps.version.outputs.sha }}
           CHANNEL: dev
         run: |
+          set -o pipefail
           mkdir -p build
           scripts/ci-build.sh 2>&1 | tee build/xcodebuild.log
 
