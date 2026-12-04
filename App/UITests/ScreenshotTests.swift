@@ -87,8 +87,10 @@ class ScreenshotTestCase: XCTestCase {
         }
         XCTAssertTrue(target.waitForExistence(timeout: 15), "missing \(identifier)")
         if scrolling {
+            // isHittable can be true for a row whose centre is below the screen: go by the frame.
+            let screen = app.windows.firstMatch.frame
             var attempts = 0
-            while !target.isHittable && attempts < 6 {
+            while (!target.isHittable || target.frame.maxY > screen.maxY - 40) && attempts < 6 {
                 app.swipeUp()
                 attempts += 1
             }
