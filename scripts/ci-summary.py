@@ -103,6 +103,14 @@ def main():
             for message in case["failures"]:
                 md.append(f"  - `{message[:500]}`")
         md.append("")
+    expected = [c for c in (cases or []) if c["result"] == "Expected Failure"]
+    if expected:
+        md += ["## Reported problems (tour, not gating)", ""]
+        for case in expected:
+            md.append(f"- **{case['suite']}/{case['name']}** ({case['duration']})")
+            for message in case["failures"]:
+                md.append(f"  - `{message[:1500]}`")
+        md.append("")
     if cases:
         md += ["## All tests", "", "| suite | test | result | time |", "| --- | --- | --- | --- |"]
         md += [f"| {c['suite']} | {c['name']} | {c['result']} | {c['duration']} |" for c in cases]

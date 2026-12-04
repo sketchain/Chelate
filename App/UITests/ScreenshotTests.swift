@@ -102,7 +102,31 @@ class ScreenshotTestCase: XCTestCase {
         }
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "\(identifier) is disabled")
+        waitUntilStill(target)
         target.tap()
+    }
+
+    /// Waits until the element stops moving (lists shift while rows load or the home title is
+    /// measured, and a tap at a stale position lands on the row next to it).
+    func waitUntilStill(_ target: XCUIElement, timeout: TimeInterval = 5) {
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = try? target.snapshot().frame
+        while Date() < deadline {
+            settle(0.3)
+            let now = try? target.snapshot().frame
+            if let now, now == last { return }
+            last = now
+        }
+    }
+
+    /// Taps a control and waits for what it opens; taps again (up to three times) if a tap got
+    /// lost, e.g. on a row that moved while the page was still loading.
+    func tap(_ identifier: String, opening expected: @autoclosure () -> XCUIElement, _ message: String) {
+        for attempt in 0..<3 {
+            if attempt == 0 || element(identifier).exists { tap(identifier) }
+            if expected().waitForExistence(timeout: 8) { return }
+        }
+        XCTFail(message)
     }
 
     func goBack() {
@@ -313,19 +337,18 @@ class WizardScreenshots: ScreenshotTestCase {
             app.buttons["新建容器"].firstMatch.tap()
             XCTAssertTrue(element("wizard-step-0").waitForExistence(timeout: 10), "CT wizard did not open")
             settle(2)
-            let password = element("ct-password")
-            XCTAssertTrue(password.waitForExistence(timeout: 5))
-            password.tap()
-            password.typeText("demo-password")
-            // The form may unload the row under the keyboard; scroll it back in.
+            // Confirm first: with the keyboard up the list can unload the row under it, while the
+            // password row above the focused one stays in view.
             let confirm = element("ct-password-confirm")
-            var nudges = 0
-            while !confirm.waitForExistence(timeout: 2) && nudges < 3 {
-                dragContent(up: true)
-                nudges += 1
-            }
+            XCTAssertTrue(confirm.waitForExistence(timeout: 5), "missing ct-password-confirm")
+            waitUntilStill(confirm)
             confirm.tap()
             confirm.typeText("demo-password")
+            let password = element("ct-password")
+            XCTAssertTrue(password.waitForExistence(timeout: 5), "missing ct-password")
+            waitUntilStill(password)
+            password.tap()
+            password.typeText("demo-password")
             snapshot("14-ct-wizard-general")
             nextStep()
             let picker = app.buttons["模板"].firstMatch
@@ -367,8 +390,7 @@ class GuestManagementScreenshots: ScreenshotTestCase {
             launch()
             tap("guest-100")
             XCTAssertTrue(element("guest-charts").waitForExistence(timeout: 10))
-            tap("backup-row")
-            XCTAssertTrue(element("restore-start").waitForExistence(timeout: 10), "restore form did not open")
+            tap("backup-row", opening: element("restore-start"), "restore form did not open")
             settle(2)
             snapshot("17-restore")
             cancelSheet()
@@ -434,8 +456,9 @@ class NodeAndDatacenterScreenshots: ScreenshotTestCase {
             app.terminate()
 
             launch(openOverview: false)
-            tap("home-datacenter")
-            XCTAssertTrue(element("datacenter-firewall").waitForExistence(timeout: 15), "datacenter did not open")
+            XCTAssertTrue(element("home-title").waitForExistence(timeout: 15), "home did not load")
+            // The firewall row is the last one and can sit below the fold, so wait for the page title.
+            tap("home-datacenter", opening: app.navigationBars["数据中心"], "datacenter did not open")
             settle(2)
             snapshot("24-datacenter")
             tap("datacenter-firewall")
