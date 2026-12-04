@@ -106,6 +106,12 @@ public struct ConfigPatch: Sendable, Hashable {
 
     public mutating func set(_ key: String, _ value: Int?) { set(key, value.map(String.init)) }
 
+    /// Sets `key` to `value` even when it is empty (`boot=` with no boot device).
+    public mutating func setAllowingEmpty(_ key: String, _ value: String) {
+        values[key] = value
+        deletes.removeAll { $0 == key }
+    }
+
     /// Sets `1`/`0`, or deletes the key when the value is the schema default.
     public mutating func set(_ key: String, _ value: Bool, default defaultValue: Bool) {
         set(key, value == defaultValue ? nil : (value ? "1" : "0"))

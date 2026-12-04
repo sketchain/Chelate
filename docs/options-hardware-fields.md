@@ -20,7 +20,7 @@ git.proxmox.com 从沙箱直连 403，全部改用 GitHub 镜像；镜像与官�
 主要源文件（相对 `pve-manager/www/manager6/`）：
 
 - VM：`qemu/Options.js`、`qemu/HardwareView.js`、`qemu/MemoryEdit.js`、`qemu/ProcessorEdit.js`、`qemu/QemuBiosEdit.js`、`qemu/DisplayEdit.js`、`qemu/MachineEdit.js`、`qemu/ScsiHwEdit.js`、`qemu/HDEdit.js`、`qemu/CDEdit.js`、`qemu/NetworkEdit.js`、`qemu/HDEfi.js`、`qemu/HDTPM.js`、`qemu/USBEdit.js`、`qemu/PCIEdit.js`、`qemu/SerialEdit.js`、`qemu/AudioEdit.js`、`qemu/RNGEdit.js`、`qemu/VirtiofsEdit.js`、`qemu/CIDriveEdit.js`、`qemu/HDMove.js`、`qemu/HDResize.js`、`qemu/BootOrderEdit.js`、`qemu/AgentFeatureSelector.js`、`qemu/SpiceEnhancementSelector.js`、`qemu/Smbios1Edit.js`、`qemu/SevEdit.js`、`qemu/TdxEdit.js`、`qemu/OSTypeEdit.js`、`form/HotplugFeatureSelector.js`、`window/StartupEdit.js`
-- CT：`lxc/Options.js`、`lxc/FeaturesEdit.js`、`lxc/EnvEdit.js`、`lxc/Resources.js`、`lxc/MemoryEdit.js`、`lxc/CPUEdit.js`、`lxc/MPEdit.js`、`lxc/MPResize.js`、`lxc/DeviceEdit.js`、`lxc/Network.js`、`lxc/DNS.js`
+- CT：`lxc/Options.js`、`lxc/FeaturesEdit.js`、`lxc/EnvEdit.js`、`lxc/Resources.js`、`lxc/ResourceEdit.js`（内存与 CPU 编辑器都在这里）、`lxc/MPEdit.js`、`lxc/MPResize.js`、`lxc/DeviceEdit.js`、`lxc/Network.js`、`lxc/DNS.js`
 - 通用：`window/GuestDiskReassign.js`、`grid/PendingObjectGrid.js`、`Utils.js`、`Parser.js`；widget-toolkit `src/grid/ObjectGrid.js`、`src/window/Edit.js`、`src/Utils.js`、`src/Parser.js`
 - 后端：qemu-server `src/PVE/API2/Qemu.pm`（update_vm_api、move_disk、resize）、`src/PVE/QemuServer.pm`（vmconfig_hotplug_pending / vmconfig_apply_pending / vmconfig_update_disk / vmconfig_update_net / vmconfig_update_agent）；pve-container `src/PVE/API2/LXC/Config.pm`、`src/PVE/LXC/Config.pm`（update_pct_config、vmconfig_hotplug_pending）、`src/PVE/LXC.pm`（check_ct_modify_config_perm）、`src/PVE/API2/LXC.pm`（move_volume、resize）
 
@@ -48,7 +48,7 @@ GET /api2/json/nodes/{node}/lxc/{vmid}/pending
 | `pending` | 待生效的新值（可能缺省） |
 | `delete` | `1` = 待删除；`2` = 待强制删除（force）；缺省 = 无删除 |
 
-刷新周期：VM 选项 / 硬件 / CT 选项 / DNS 每 **5 s**；CT 资源每 **2 s**（`interval: 2000`）。CT 网络面板**不是** pending 网格（见 §6）。
+刷新周期：VM 选项 / 硬件 / CT 选项 / DNS 每 **5 s**；CT 资源每 **2 s**（`interval: 2000`）。CT 网络面板**不是** pending 网格（见 §5.7）。
 
 前端把数组转成 `{key: {value, pending, delete}}` 映射后渲染。
 
@@ -864,3 +864,469 @@ Add → CloudInit 设备（已有一个则禁用；需 VM.Config.CDROM + VM.Conf
 
 **还原**：§1.4。
 
+
+## 4 CT「选项」面板（lxc/Options.js）
+
+> 源码版本：pve-manager `e5ac6d6f3d47fa3d780a8ac7c1ef271e136078c3`（2026-11-26，"ui: storage: keep edit window within the viewport"），与 §0 一致。pve-container、proxmox-widget-toolkit、proxmox-i18n 同 §0。
+> §0 的源文件清单里写的 `lxc/MemoryEdit.js`、`lxc/CPUEdit.js` 实际不存在：`PVE.lxc.MemoryEdit`、`PVE.lxc.CPUEdit` 都在 `lxc/ResourceEdit.js` 里；另外本节还用到 `lxc/IdMapField.js`、`qemu/HDMove.js`（CT 共用）、`window/GuestDiskReassign.js`、`lxc/MPResize.js`。
+
+- 数据：`GET /nodes/{node}/lxc/{vmid}/pending`，每 5 s（§1.1）。
+- 编辑提交：`/nodes/{node}/lxc/{vmid}/config`，CT 只有 **PUT**（§1.6.2），带 digest（§1.5）。
+- 工具栏：编辑、还原（§1.4）。双击行等同编辑，但**双击绕过按钮的启用判断**（ObjectGrid `run_editor` 只看 rowdef 有没有 editor），见 §4.10、§4.12。
+- 行顺序即下表顺序。pending / delete 显示规则同 §1.3。
+
+### 4.0 行总表
+
+| key | header（英文 → zh_CN） | defaultValue | 显示格式 | 编辑器 | 前端权限（挂 editor 的条件） | 后端权限 |
+|---|---|---|---|---|---|---|
+| `onboot` | Start at boot → 开机自启动 | `''` | `format_boolean` → 是 / 否 | §4.1 | VM.Config.Options | VM.Config.Options |
+| `startup` | Start/Shutdown order → 启动/关机顺序 | `''` | `render_kvm_startup`（同 §2.3） | §4.2 | VM.Config.Options **且** `caps.nodes['Sys.Modify']` | **只要 VM.Config.Options**（与 VM 不同，见 §4.2） |
+| `ostype` | OS Type → OS 类型 | `Unknown` → 未知 | **原样**（`debian`、`ubuntu`…，无 renderer，不像 VM 那样翻成「Linux 6.x - 2.6 Kernel」） | 无，只读 | — | 不可删除 |
+| `arch` | Architecture → 架构 | `Unknown` → 未知 | 原样（`amd64` / `i386` / `arm64` / `armhf` / `riscv32` / `riscv64`） | 无，只读 | — | — |
+| `console` | `/dev/console`（不翻译） | `1` | `format_enabled_toggle` → 已启用 / 已禁用 | §4.3 | VM.Config.Options | VM.Config.Options |
+| `tty` | TTY count → TTY 计数 | `2` | 原样数字 | §4.4 | VM.Config.Options | VM.Config.Options |
+| `cmode` | Console mode → 控制台模式 | `'tty'` | **原样**（`tty` / `console` / `shell`），不是编辑器里的标签 | §4.5 | VM.Config.Options | VM.Config.Options |
+| `protection` | Protection → 保护 | `false` | 是 / 否 | §4.6 | VM.Config.Options | VM.Config.Options |
+| `unprivileged` | Unprivileged container → 无特权的容器 | `0` | 是 / 否 | 无，只读 | — | **任何人都不能改/删**（后端 `unable to modify read-only option`） |
+| `features` | Features → 功能 | `none` → 无 | **原样** property string（如 `nesting=1,keyctl=1`），未 htmlEncode | §4.7 | 编辑器总是挂着；按钮启用：root@pam，或（VM.Allocate 且无特权容器） | 见 §4.7 |
+| `hookscript` | Hookscript → 钩子脚本 | 无 → 仅设置后显示 | htmlEncode 原样（volid） | 无，只读 | — | **仅 root@pam** |
+| `entrypoint` | Entrypoint → 入口点 | `'/sbin/init'` | htmlEncode 原样 | §4.8 | VM.Config.Options | VM.Config.Options |
+| `env` | Environment → 环境变量 | `none` → 无 | 把 `\0` 换成空格后 htmlEncode，如 `A=1 B=2` | §4.9 | **总是挂着**（不判 caps） | VM.Config.Options |
+
+> CT 选项面板里**没有**：`timezone`（只在创建向导/API）、`debug`、`description`（摘要页）、`tags`（标题栏）、`template`、`lock`、`meta`。
+
+#### 4.0.1 CT 权限总表（后端 `PVE::LXC::check_ct_modify_config_perm`）
+
+`root@pam` 直接放行；其余用户按键检查（delete 和 revert 的键同样检查）：
+
+| 键 | 所需权限 |
+|---|---|
+| `cores`、`cpulimit`、`cpuunits` | VM.Config.CPU |
+| `memory`、`swap` | VM.Config.Memory |
+| `rootfs`、`mpN`、`unusedN` | VM.Config.Disk；非删除时：挂载点类型必须是 `volume`（bind / device 挂载**仅 root@pam**）；新建卷（`STORAGE:SIZE`）要 `Datastore.AllocateSpace` on `/storage/{sid}`，已有卷要能访问该卷 |
+| `netN` | VM.Config.Network + 新旧网桥/VNet 的 `SDN.Use`（同 §1.7） |
+| `hostname`、`nameserver`、`searchdomain` | **VM.Config.Network**（不是 Options） |
+| `devN` | **仅 root@pam**（新增、修改、删除都是） |
+| `features` | 特权容器：**仅 root@pam**；无特权容器：只改 `nesting` 要 VM.Allocate，改其他任一项 **仅 root@pam** |
+| `hookscript` | **仅 root@pam** |
+| `tags` | 标签权限（`assert_tag_permissions`） |
+| 其余（`onboot`、`startup`、`console`、`tty`、`cmode`、`protection`、`entrypoint`、`env`、`timezone`、`ostype`、`arch`、`description`…） | VM.Config.Options |
+
+后端额外硬限制（与权限无关）：
+
+- 不可删除：`memory`、`rootfs`、`ostype`（`unable to delete required option`）。
+- 不可修改/删除：`unprivileged`、`meta`。
+- `protection=1` 时：**修改** `rootfs` / `mpN`（包括只改 backup 这类选项）和**删除** `mpN` / `unusedN` 都被拒（`can't update CT {vmid} drive` / `can't remove CT {vmid} drive`）。
+- 运行中热应用出错时，**整个 PUT 失败、配置不写入**（API 里 `raise_param_exc($errors)` 在 write_config 之前）。这点和 VM 不同：VM 是失败项留 pending，其余照常写入。
+
+### 4.1 onboot（开机自启动）
+
+- 编辑器：复选框，`uncheckedValue: 0`，`defaultValue: 0`，**没有** `deleteDefaultValue`。
+- 提交：勾选 → `onboot=1`；不勾 → **`onboot=0`**（VM 是 `delete=onboot`，见 §2.2；两边行为不一致，iOS 两种都能被后端接受，建议 CT 跟随 WebUI 发 `onboot=0`）。
+- 运行中 FASTPLUG，立即生效。窗口标题「编辑: 开机自启动」。
+
+### 4.2 startup（启动/关机顺序）
+
+- 显示与编辑器同 §2.3（同一个 `pveWindowStartupEdit`，只是 onlineHelp 指向 `pct_startup_and_shutdown`）。
+- **权限不一致**：前端要 VM.Config.Options + 节点级 Sys.Modify 才挂编辑器；pve-container 后端对 `startup` 走默认分支，**只检查 VM.Config.Options**（qemu-server 才额外要 `/` 的 Sys.Modify）。iOS 若按后端判断，CT 可以放宽为只要 Options。
+- 运行中 FASTPLUG。
+
+### 4.3 console（/dev/console）
+
+- 编辑器：复选框，`defaultValue: 1`，`deleteDefaultValue: true`，`checked: true`，标签 `/dev/console`。
+- 提交：勾选 → `delete=console`；不勾 → `console=0`。
+- 运行中 → pending（下次启动生效）。
+
+### 4.4 tty（TTY 计数）
+
+- 编辑器：整数框，0–6，emptyText「默认」，`deleteEmpty`。
+- 提交：`tty=N`；清空 → `delete=tty`（回退显示默认 2）。后端同样 0–6。
+- 运行中 → pending。
+
+### 4.5 cmode（控制台模式）
+
+- 编辑器：下拉（`deleteEmpty`，初始 `__default__`）：
+
+| 值 | 下拉标签 | 提交 |
+|---|---|---|
+| `__default__` | 默认 (tty) | `delete=cmode` |
+| `tty` | `/dev/tty[X]` | `cmode=tty` |
+| `console` | `/dev/console` | `cmode=console` |
+| `shell` | `shell` | `cmode=shell` |
+
+- 注意：选「`/dev/tty[X]`」会显式写 `cmode=tty`，和默认值等价但配置里留了一项。
+- 行显示的是原始值，不是标签。运行中 → pending（影响下次打开控制台的方式）。
+
+### 4.6 protection（保护）
+
+- 编辑器：复选框，标签「已启用」，`defaultValue: 0`，`deleteDefaultValue: true`。
+- 提交：勾选 → `protection=1`；不勾 → `delete=protection`。运行中 FASTPLUG。
+- 生效后影响：不能删 CT、不能删/改挂载点、不能删 unused 卷、不能移动卷（§4.0.1、§5.5）。
+
+### 4.7 features（功能，lxc/FeaturesEdit.js）
+
+窗口 `PVE.lxc.FeaturesEdit`，`autoLoad: true`（打开即 `GET config`），宽 350，标题「编辑: 功能」。
+
+加载：从 config 读 `unprivileged`（缺省按 0 = 特权）放进 viewModel；解析 `features`，其中 `mount=` 按 `[; ]` 拆开，`nfs` / `cifs` 变成两个复选框，其余 fstype 暂存在 `mounts` 数组里原样保留。
+
+| 字段 | 标签（zh） | 可用条件 | 提交到 features 串 |
+|---|---|---|---|
+| `keyctl` | keyctl → po「按键」（**译错**，建议保留「keyctl」） | **仅无特权容器**；特权容器禁用，右侧 boxLabel「无特权」（po 把 "unprivileged only" 译成「无特权」，建议「仅无特权」） | `keyctl=1` |
+| `nesting` | Nesting → 嵌套 | 总是可用 | `nesting=1` |
+| `nfs` | NFS | **仅特权容器**；无特权禁用，boxLabel「仅特权」 | 并入 `mount=nfs` |
+| `cifs` | SMB/CIFS | **仅特权容器** | 并入 `mount=cifs` |
+| `fuse` | FUSE | 总是可用 | `fuse=1` |
+| `mknod` | Create Device Nodes → 创建设备节点 | 总是可用（后端描述：只对无特权容器有意义，需内核 ≥ 5.3） | `mknod=1` |
+
+- 未勾选的复选框不提交（Proxmox checkbox 无 uncheckedValue 时返回 null）；禁用的复选框也不提交。
+- `mount` = 已保留的其他 fstype + 勾选的 nfs/cifs，用 `;` 连接。
+- 结果串为空 → `delete=features`；否则 `features=<串>`（如 `features=fuse=1,mount=nfs;cifs,nesting=1`）。
+- **丢字段**：API 里还有 `force_rw_sys`，表单没有对应字段，**在 WebUI 里保存一次就会被删掉**；特权容器上已有的 `keyctl=1` 因复选框禁用也会被删掉。iOS 应解析整串、只改用户动过的键。
+- 后端校验：`mount` 正则 `[a-zA-Z0-9_; ]+`。
+- 权限（后端，§4.0.1）：特权容器只有 root@pam 能改；无特权容器非 root 只能改 `nesting`（要 VM.Allocate）。前端按钮在「root，或 VM.Allocate 且无特权」时可用，但对非 root 仍然显示全部复选框，勾 keyctl/fuse 等保存会 403（`changing feature flags (except nesting) is only allowed for root@pam`）。双击行绕过按钮判断，任何人都能打开窗口。
+- iOS 建议：非 root 只显示 nesting 一项可编辑，其他只读。
+- 运行中 → pending。
+
+### 4.8 entrypoint（入口点）
+
+- 编辑器：窗口标题「编辑: 入口点初始化命令」；单个文本框，emptyText `/sbin/init`，`deleteEmpty`；下方提示「更改入口点命令可能导致启动失败！」。
+- 提交：`entrypoint=<命令>`；清空 → `delete=entrypoint`。
+- 校验：前端无；后端正则 `[^\x00-\x08\x0a-\x1F\x7F]+`（除 Tab 外不能有控制字符）。
+- 运行中 → pending。
+
+### 4.9 env（环境变量，lxc/EnvEdit.js）
+
+窗口 `PVE.lxc.EnvEdit`，`autoLoad: true`，宽 720，标题「编辑: 环境变量」，**没有「重置」按钮**（`showReset: false`）。
+
+- 布局：表头「名称」「值」；每行 名称 `=` 值 + 删除（垃圾桶）按钮；底部「添加变量」。
+- 加载：`env` 按 `\0+` 拆分，每项 `split('=')` 取前两段。**Bug**：值里带 `=` 的变量（如 `OPTS=a=b`）加载后只剩 `OPTS=a`，保存即丢失后半段。iOS 应按第一个 `=` 切分。
+- 行校验：值非空时名称必填；名称为空的行提交时被丢弃。
+- 提交：所有非空 `name=value` 用 `\0` 连接 → `env=<串>`；全部删空 → `delete=env`。
+- 后端正则：`\w+=[^控制字符]*`，以 `\0` 分隔——**名称只能是字母数字下划线**，前端不校验，填 `MY-VAR` 会被后端拒。
+- 权限：前端总挂编辑器（不判 caps），后端要 VM.Config.Options。运行中 → pending。
+
+### 4.10 只读行（ostype / arch / unprivileged / hookscript）
+
+- 无编辑器，编辑按钮灰；`hookscript` 只在设置后出现，改动需 root@pam 走 API / CLI（`hookscript=<storage>:snippets/<file>`），运行中 FASTPLUG。
+- `ostype`、`arch` 后端其实可改（VM.Config.Options，`ostype` 不可删），只是 WebUI 不提供；改 ostype 会改变启动时的 setup 脚本，不建议在客户端开放。
+
+---
+
+## 5 CT「资源」面板（lxc/Resources.js）
+
+- 数据：`GET /nodes/{node}/lxc/{vmid}/pending`，**每 2 s**（§1.1）。
+- 编辑提交：PUT `/nodes/{node}/lxc/{vmid}/config`（§1.5），所有编辑窗都带 digest。
+- 排序：`group` → `order` → key 字母序。
+- 前端在打开面板时取一次 caps：`diskCap = VM.Config.Disk`；挂载点编辑器 `mpeditor` 只在有 Disk 权限时挂；设备编辑器只给 root@pam。
+
+### 5.0 行总表
+
+| group | key | header（zh） | defaultValue | 显示 | 编辑器 | 前端权限 |
+|---|---|---|---|---|---|---|
+| 1 | `memory` | Memory → 内存 | 512 | `format_size(value MiB)`，如「512.00 MiB」「2.00 GiB」 | §5.2 | VM.Config.Memory |
+| 2 | `swap` | Swap → Swap | 512 | 同上 | §5.2（同一个窗口） | VM.Config.Memory |
+| 3 | `cores` | Cores → 核心 | `''` | 有值显示数字，否则「无限制」；再追加 ` [cpulimit=N]`、` [cpuunits=N]`（取 current 值，有才加） | §5.3 | VM.Config.CPU |
+| 4 | `rootfs` | Root Disk → 根磁盘 | `none` → 无 | htmlEncode 原样，如 `local-lvm:vm-101-disk-0,size=8G` | §5.4.3 | VM.Config.Disk |
+| 5 | `mp0`…`mp255` | Mount Point (mpN) → 挂载点 (mpN) | 无（仅存在时显示） | 原样，如 `local-lvm:vm-101-disk-1,mp=/data,backup=1,size=32G` | §5.4.4 | VM.Config.Disk（非 root 且为 bind/device 挂载 → 不可编辑） |
+| 6 | `unused0`…`unused255` | Unused Disk N → 未使用的磁盘 N | 无 | 原样 volid | §5.4.5（按钮文字变「Attach」） | VM.Config.Disk |
+| 7 | `dev0`…`dev255` | Device (devN) → 设备 (devN) | 无 | 原样，如 `/dev/dri/renderD128,gid=104,mode=0660` | §5.6 | **仅 root@pam** |
+| — | `cpulimit`、`cpuunits`、`unprivileged` | — | | `visible: false`（参与 cores 行的显示 / 编辑器判断） | | |
+
+- `cores` 行不是 multiKey：还原按钮只发 `revert=cores`，`cpulimit` / `cpuunits` 的 pending 不会在 cores 行显示橙色（它们是隐藏行）。iOS 若想完整显示，需自行把三个键合并。
+- 行上的图标（memory/processor/hdd/pci）是 CSS 类，iOS 用 SF Symbols 对应即可。
+
+### 5.1 工具栏按钮与启用条件
+
+| 按钮（zh） | 启用条件 | 行为 |
+|---|---|---|
+| 新增（`Add`）→ 菜单 | 总是可点开 | 菜单两项见下 |
+| ├ 挂载点（`Mount Point`） | VM.Config.Disk | §5.4.2 |
+| └ 设备直通（`Device Passthrough`） | root@pam | §5.6 |
+| 编辑（`Edit`）/ `Attach` | 选中行有 editor；**不在 delete 状态**；非 root 选中 bind/device 类型的 `mpN` → 禁用 | unusedN 时文字变「Attach」（po「附件」是 **[fuzzy]** 且译错，界面显示英文 Attach，建议「附加」） |
+| 移除（`Remove`）/ 分离（`Detach`） | 选中 `rootfs` 以外的 `mpN` / `unusedN` / `devN`；有 VM.Config.Disk；**该行没有 pending / delete** | 在用盘（`mpN`）文字为「分离」，其余「移除」，见 §5.5.4 |
+| 卷操作（`Volume Action`）→ 菜单 | 选中 `rootfs` / `mpN` / `unusedN` 且有 VM.Config.Disk。**不判 pending**（VM 的磁盘操作会判） | 三项见下 |
+| ├ 移动存储（`Move Storage`） | 非 unusedN | §5.5.1 |
+| ├ 重新分配所有者（`Reassign Owner`） | 非 rootfs | §5.5.2 |
+| └ 调整大小（`Resize`） | 非 unusedN | §5.5.3 |
+| 还原（`Revert`） | 选中行有 pending / delete | §1.4 |
+
+- `devN` 行的「移除」按前端规则只要 VM.Config.Disk 就可点，但后端删除 devN **仅 root@pam**，非 root 会 403。iOS 应对 devN 统一按 root 判断。
+- 「卷操作」对 bind / device 挂载点也会亮，但后端移动/调整只支持 `volume` 类型（会报错）。iOS 建议对非 volume 挂载点禁用。
+
+### 5.2 内存 / Swap 编辑器（`PVE.lxc.MemoryEdit`，ResourceEdit.js）
+
+点内存行或 Swap 行打开的是**同一个窗口**，标题「编辑: 内存」，打开时 `GET config`。
+
+| 字段 | 标签 | 类型 | 约束 | 默认 |
+|---|---|---|---|---|
+| `memory` | 内存 (MiB) | 整数 | ≥ 16，步进 32，必填 | 512 |
+| `swap` | Swap (MiB) | 整数 | ≥ 0，步进 32，必填 | 512 |
+
+- 提交：两个字段都发（`memory=N&swap=N`），不会 delete。后端 memory ≥ 16，swap ≥ 0，无上限。
+- 运行中：cgroup 热应用，立即生效；若新的限制低于当前实际用量，cgroup 写入可能失败 → 整个请求失败（§4.0.1 末条）。
+
+### 5.3 CPU 编辑器（`PVE.lxc.CPUEdit`，ResourceEdit.js）
+
+标题「编辑: CPU」，打开时 `GET config`。viewModel 的 `cgroupMode` 取自资源树里该节点的 `cgroup-mode`（缺省 2）。
+
+| 字段 | 标签 | 位置 | 类型 / 约束 | emptyText | 提交规则 |
+|---|---|---|---|---|---|
+| `cores` | 核心 | 常规 | 整数 1–8192 | 无限制 | 空 → `delete=cores`（deleteEmpty） |
+| `cpulimit` | CPU 限制 | **高级** | 数字 ≥ 0，步进 1（可填小数，如 1.5），前端无上限 | 无限制 | 空或 `0` → `delete=cpulimit` |
+| `cpuunits` | CPU 权重（po 把 "CPU units" 译作「CPU 权重」） | **高级** | 整数，前端 8 – 10000（cgroup v1 时上限 500000） | 100（v1 为 1024） | 空或等于默认（100 / 1024）→ `delete=cpuunits` |
+
+- 后端范围：cores 1–8192；cpulimit 0–8192；cpuunits 0–500000（cgroup v2 下实际钳到 1–10000）。前端 cpuunits 下限 8 与后端 0 不一致。
+- 运行中：`cores` FASTPLUG（立即写配置，CPU 集合由 pvestatd 重新分配）；`cpulimit` / `cpuunits` cgroup 立即生效；删除也立即生效（§1.6.2）。
+
+### 5.4 挂载点编辑器（`PVE.lxc.MountPointEdit`，lxc/MPEdit.js）
+
+同一个 InputPanel 处理四种场景。窗口加载 `GET config`，把整份配置给面板（用来找空闲 mpN、读 `unprivileged`），编辑场景再解析 `confid` 对应的值；解析失败弹「Unable to parse mount point options」（未翻译）并关闭。
+
+#### 5.4.1 字段全集
+
+| 字段 | 标签（zh） | 位置 | 说明 |
+|---|---|---|---|
+| `mpid` | 挂载点ID | 常规 | 0–255；只在「新增」和「附加 unused」时显示；默认第一个空闲的 `mpN`；校验「Mount point is already in use.」（硬编码英文，建议「挂载点已被使用。」） |
+| `hdstorage` | 存储 | 常规 | 仅新增；`pveDiskStorageSelector`，content=`rootdir`，`autoSelect`，不显示格式下拉 |
+| `disksize` | 磁盘大小 (GiB) | 常规 | 仅新增；0.001–131072，默认 8 |
+| `file` | 磁盘映像 | 常规 | 编辑 / 附加时只读显示 volid（或 bind 路径），不提交 |
+| `mp` | 路径 | 常规 | rootfs 隐藏；必填；emptyText `/some/path`；前端不校验格式 |
+| `backup` | 备份（悬停提示「在备份作业中包括卷」） | 常规 | rootfs 隐藏；bind/device 挂载禁用；新增时默认勾 |
+| `quota` | 启用配额 | 高级 | 存储类型为 zfs / zfspool、无特权容器、bind 挂载时禁用（禁用时复位为不勾） |
+| `ro` | 只读 | 高级 | rootfs 隐藏 |
+| `mountoptions` | 挂载选项 | 高级 | 多选：`discard`、`lazytime`、`noatime`、`nodev`、`noexec`、`nosuid`；**rootfs 去掉 nodev、noexec** |
+| `acl` | ACLs | 高级 | 下拉：默认 / 已启用（`1`）/ 已禁用（`0`）；bind 挂载禁用 |
+| `replicate` | 跳过复制 | 高级 | **反向复选框**：勾选 = `replicate=0` |
+| `keepattrs` | 保留属性（提示「保留挂载点目录的所有权和权限」） | 高级 | rootfs 隐藏 |
+| `idmap` | ID 映射（`pveLxcIdMapField`） | 高级 | 见 §5.4.6 |
+
+**不在表单里的字段**：`size`（只读，改大小走 §5.5.3）、`shared`（仅 API / CLI，用于 bind 挂载标记共享）。编辑时它们从原值继承、原样写回（面板把解析结果整体保留，只覆盖表单里的键）。
+
+#### 5.4.2 新增挂载点（Add → 挂载点）
+
+- 标题「创建: 挂载点」（`isCreate`，非 isAdd）。显示：mpid、存储、磁盘大小、路径、备份（默认勾）+ 高级字段。
+- 提交：`mpN=<storage>:<sizeGiB>,mp=<路径>[,backup=1][,quota=1][,ro=1][,mountoptions=a;b][,acl=0|1][,replicate=0][,keepattrs=1][,idmap=...]`，例 `mp0=local-lvm:32,mp=/data,backup=1`。
+- 复选框不勾 = 不写该键（不是写 0）；acl 选「默认」= 不写。
+- 后端：`STORAGE:SIZE` 语法即分配新卷；目标存储必须允许 `rootdir` 内容（`storage 'X' does not allow content type 'rootdir'`）；CT 有复制任务时卷必须可复制（`cannot add non-replicatable volume to a replicated VM`），除非勾了跳过复制。
+- 运行中：新卷创建后**热挂载**（hotplug），立即生效；挂载失败会回滚并删除新卷。
+- 权限：VM.Config.Disk + 目标存储 Datastore.AllocateSpace。
+
+#### 5.4.3 编辑 rootfs
+
+- 标题「编辑: 挂载点 (rootfs)」。显示：磁盘映像（只读）、启用配额、挂载选项（无 nodev/noexec）、ACLs、跳过复制、ID 映射。
+- **不能**改路径、备份、只读、保留属性、大小、存储（存储走移动卷）。
+- 提交：`rootfs=<原 volid>,size=<原值>,...`。运行中：只改「跳过复制」（`replicate`）→ 立即生效；改了其他任一项 → 整条 pending。`protection=1` 时被拒。
+
+#### 5.4.4 编辑已有挂载点 mpN
+
+- 标题「编辑: 挂载点 (mpN)」。显示：磁盘映像（只读）、路径、备份 + 全部高级字段。
+- 非 root 对 bind / device 挂载点（`mp=/host/path` 形式）编辑按钮直接禁用，后端也拒（`mount point type bind is only allowed for root@pam`）。
+- 运行中：只改 `backup`、`replicate` → 立即生效；改了其他任一项（路径、ro、mountoptions、acl、quota、keepattrs、idmap…）→ **整条 pending**，下次启动生效。
+- `protection=1` 时任何修改都被拒（包括只改备份）。
+
+#### 5.4.5 附加未使用的卷（unusedN → Attach）
+
+- 标题「创建: 未使用的磁盘」。显示：mpid（默认第一个空闲 mpN）、磁盘映像（只读 volid）、路径、备份 + 高级字段；不显示存储/大小。
+- 提交：`mpN=<unused 的 volid>,mp=<路径>,...`。写入后后端在 write_config 时自动把仍被使用的 `unusedN` 条目删掉，无需另发 delete。
+- 运行中可直接热挂载（立即生效），不需要停机。
+
+#### 5.4.6 ID 映射（lxc/IdMapField.js）
+
+- 「ID 映射」行一个复选框「Passthrough」（po 的「ID Mapping」「Passthrough」都是 **[fuzzy]** 且译错，界面显示英文；建议「ID 映射」「直通」）。勾选 → `idmap=passthrough`（容器内 ID = 磁盘上 ID），隐藏下方表格。
+- 不勾时显示表格，列：ID Type（`u` / `g`）、Container ID、Host ID、Range Size（均 [fuzzy]，建议「类型 / 容器内 ID / 磁盘上 ID / 数量」）+ 删除；按钮「新增」「清除」。空表时显示「No ID maps configured」。
+- 只把四列都填了的行拼成 `u:容器ID:磁盘ID:数量;g:...`；全空 → 不写 idmap。
+- 后端正则 `passthrough` 或 `[ug]:\d+:\d+:[1-9]\d*(;...)*`，并做冲突校验（`validate_id_maps`）。**特权容器上 idmap 被忽略**（热挂载时只打 warning）。
+
+### 5.5 卷操作与移除
+
+#### 5.5.1 移动存储（Volume Action → 移动存储）
+
+窗口 `PVE.window.HDMove`（qemu/HDMove.js，CT 复用），标题「移动卷」，`method: 'POST'`，完成后弹任务查看器。
+
+- 字段：挂载点（只读，显示 `rootfs` / `mpN`）、目标存储（`DiskStorageSelector`，content=`rootdir`，不显示大小和格式）、删除源（默认不勾）。
+- 请求：`POST /nodes/{node}/lxc/{vmid}/move_volume`，`volume=<rootfs|mpN>`、`storage=<id>`、`delete=1`（勾选才发）；API 另有可选 `bwlimit`（KiB/s）、`digest`。返回 UPID。
+- **必须停机**：`cannot move volumes of a running container`（VM 可在线迁移，CT 不行）。
+- 其他拒绝：`protection=1`（`cannot move volumes of a protected container`）；unusedN（UI 已禁用）；有快照引用且勾删除源（`you can't move a volume with snapshots and delete the source`）。
+- 不勾删除源 → 旧卷变 `unusedN`。模板 CT 会移成 base 卷。
+- 权限：VM.Config.Disk + 目标存储 Datastore.AllocateSpace。
+
+#### 5.5.2 重新分配所有者（Volume Action → 重新分配所有者）
+
+窗口 `PVE.window.GuestDiskReassign`，标题「重新分配卷」，POST，带进度窗。rootfs 不可用。
+
+| 字段 | 标签 | 说明 |
+|---|---|---|
+| 源 | 源 | 只读 key |
+| `targetVmid` | 目标客户机 | 同节点、type=lxc、非模板、排除自身（前端从资源列表筛） |
+| `mpType` | 添加为 | 下拉「挂载点」/「未使用」；源是 unusedN 时固定为「未使用」 |
+| `mpId` | （ID） | 默认读目标 CT `GET .../lxc/{target}/config` 后选第一个空闲号；校验不占用 |
+
+- 请求：`POST /nodes/{node}/lxc/{vmid}/move_volume`，`volume=<key>`、`target-vmid=<id>`、`target-volume=<mpN|unusedN>`（WebUI 还多发了一个 `vmid`，无害）；可选 `target-digest`。
+- 后端限制：源或目标是 rootfs 不行；unused → mp 不行（`Moving an unused volume to a used one is not possible`）；两个 CT 必须同节点；模板不行；有快照引用不行；bind/device 不行；存储不支持 rename 不行；**源 CT 运行中只能移 unusedN**（`Cannot move in-use volume while the source CT is running - detach or shutdown first`）；目标 CT `protection=1` 不行；目标有复制任务且源存储不可复制不行。
+- 前端小 bug：`mpMaxCount` 引用了不存在的 `lxc_mp_counts.mps`，ID 上限校验失效（只剩占用校验）。
+
+#### 5.5.3 调整大小（Volume Action → 调整大小）
+
+窗口 `PVE.window.MPResize`，标题和按钮都是「调整磁盘大小」。
+
+- 字段：磁盘（只读 key）、增量大小 (GiB)：0–131072，3 位小数，默认 0。
+- 请求：`PUT /nodes/{node}/lxc/{vmid}/resize`，`disk=<rootfs|mpN>`、`size=+<n>G`；API 也接受绝对值；可选 `digest`。返回 UPID → 任务查看器。
+- 后端：不能缩小（`unable to shrink disk size`）；增量 0 报 `disk is already at specified size`（前端允许提交 0，iOS 应要求 > 0）；卷属于别的 CT 拒绝；要 VM.Config.Disk + 存储 Datastore.AllocateSpace。
+- **运行中可在线扩容**（loop 设备上的 ext4 会在线 resize2fs，ZFS 子卷改 quota），不需要停机。
+
+#### 5.5.4 移除 / 分离
+
+- 确认框：「确定要删除 {0} 吗？」/ 分离时「确定要分离 {0} 吗」，`{0}` 为带引号的行 header；unusedN 追加「这将永久删除所有数据。」。
+- 请求：`PUT /config` `delete=<key>`，**不带 digest**，同步。
+- 结果：
+
+| 行 | 停机时 | 运行中 |
+|---|---|---|
+| `mpN`（分离） | 立即分离，volume 类型变 `unusedN`；bind/device 直接消失 | **pending**（不热拔，下次停机时分离） |
+| `unusedN`（移除） | 立即销毁卷 | 立即销毁卷（若卷仍被引用则跳过） |
+| `devN`（移除） | 立即删除 | **pending** |
+
+- `protection=1` 时删除 `mpN` / `unusedN` 被拒。删 devN 仅 root@pam。
+
+### 5.6 设备直通（`PVE.lxc.DeviceEdit`，lxc/DeviceEdit.js，仅列字段）
+
+仅 root@pam。新增标题「新增: 设备」，编辑「编辑: 设备 (devN)」。
+
+| 字段 | 标签 | 位置 | 约束 |
+|---|---|---|---|
+| `devid` | — | 隐藏 | 新增时第一个空闲 devN（0–255） |
+| `path` | 设备路径 | 常规 | 必填，须以 `/dev/` 开头（「路径必须以 /dev/ 开头」），emptyText `/dev/xyz` |
+| `uid` | CT 中的 UID | 高级 | 整数 ≥ 0，emptyText 0 |
+| `gid` | CT 中的 GID | 高级 | 整数 ≥ 0，emptyText 0 |
+| `mode` | CT 中的访问模式 | 高级 | `^0[0-7]{3}$` 或空（「访问模式必须是八进制数」），emptyText 0660 |
+| `deny-write` | 只读 | 高级 | 复选框 |
+
+提交 `devN=<path>[,uid=N][,gid=N][,mode=0NNN][,deny-write=1]`。新增运行中热插；修改已有 devN → pending。
+
+### 5.7 CT「网络」面板（lxc/Network.js）
+
+**不是** pending 网格（§1.1 里写「见 §6」的引用应改为本节）：普通 GridPanel，数据来自 `GET /nodes/{node}/lxc/{vmid}/config`（无 `current=1`，即 pending 已叠加的值），**只在切到该页时加载一次，不定时刷新**；同时并行请求 `GET /nodes/{node}/lxc/{vmid}/interfaces`（仅运行中有数据，失败忽略）用来显示实时 IP。
+
+#### 5.7.1 列表列
+
+| 列（zh） | 字段 | 显示 |
+|---|---|---|
+| ID | `netN` | 按 ID 升序 |
+| 名称 | `name` | 运行中且按 MAC 匹配到实时接口时，用实时接口名覆盖 |
+| 桥接 | `bridge` | 原样 |
+| 防火墙 | `firewall` | 是 / 否 |
+| VLAN 标签 | `tag` | 原样，空即无 |
+| MAC 地址 | `hwaddr` | 原样 |
+| IP 地址 | `ip` / `ip6` | 未匹配实时接口：配置值，`dhcp` → `ip: dhcp`，`auto` → `ip6: auto`，静态值原样；匹配到实时接口：列出全部实时地址，每个后缀 `(static)`（与配置的 CIDR 完全一致）或 `(dynamic)`，多行 |
+| 网关 | `gw` / `gw6` | 两个都有时换行显示两行 |
+| MTU | `mtu` | 原样 |
+| 断开 | `link_down` | 是 / 否 |
+
+#### 5.7.2 按钮
+
+| 按钮 | 启用 | 行为 |
+|---|---|---|
+| 新增 | VM.Config.Network，且网卡数 < 32 | §5.7.3 新增模式 |
+| 移除 | 选中行且有 VM.Config.Network | 确认「确定要删除 'netN' 吗？」→ `PUT /config` `delete=netN&digest=<列表加载时的 digest>` |
+| 编辑 | 同上（双击同） | §5.7.3 编辑模式 |
+
+- 删除运行中立即生效（拔掉 veth）。没有还原按钮；网络改动几乎都能热应用，但若出现 pending，此页不会显示，只能在 API 里看到。
+
+#### 5.7.3 网卡编辑器（`PVE.lxc.NetworkEdit`）
+
+- 标题：新增「新增: 网络设备 (veth)」；编辑「编辑: 网络设备 (veth)」。
+- **不自己加载**：用列表页缓存的 config 填表，digest 也取自列表加载时的值。
+- 新增时 netN 分配：从 `net0` 到 `net31` 找第一个在缓存 config（含 pending）里不存在的号。
+
+| 字段 | 标签（zh） | 位置 | 类型 / 校验 | 默认 |
+|---|---|---|---|---|
+| `name` | 名称 | 常规 | 必填，emptyText `(e.g., eth0)`；与本 CT 其他 netN 的 name 不能重复（「interface name already in use」，硬编码英文）；后端正则 `[-_.\w\d]+` | 编辑：原值；新增：空 |
+| `hwaddr` | MAC 地址 | 常规 | `MacAddress` vtype `^([a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2}$`；可空，emptyText `auto` | 空 → 后端用数据中心 `mac_prefix` 随机生成 |
+| `bridge` | 桥接 | 常规 | `BridgeSelector`（节点网桥 + SDN VNet），必填 | — |
+| `tag` | VLAN 标签 | 常规 | 1–4094，emptyText「无 VLAN」 | 空 |
+| `firewall` | 防火墙 | 常规 | 复选框 | **新增时勾**；编辑取原值 |
+| `ipv4mode` | IPv4: 静态 / DHCP | 右栏 | 单选 | 原值为 `dhcp` 选 DHCP，否则静态 |
+| `ip` | IPv4/CIDR | 右栏 | `IPCIDRAddress`；DHCP 时禁用；emptyText「无」 | |
+| `gw` | 网关 (IPv4) | 右栏 | `IPAddress`；DHCP 时禁用 | |
+| `ipv6mode` | IPv6: 静态 / DHCP / SLAAC | 右栏 | 单选，SLAAC 值为 `auto` | |
+| `ip6` | IPv6/CIDR | 右栏 | `IP6CIDRAddress`；DHCP/SLAAC 时禁用 | |
+| `gw6` | 网关 (IPv6) | 右栏 | `IP6Address`；DHCP/SLAAC 时禁用 | |
+| `link_down` | 断开 | 高级 | 复选框 | |
+| `mtu` | MTU | 高级 | 前端 576–65535（后端 64–65535），emptyText「与网桥相同」 | |
+| `rate` | 速率限制 (MB/s) | 高级 | 数字 0–10240，emptyText `unlimited`（未翻译） | |
+| `host-managed` | 主机管理 | 高级 | 复选框 | |
+
+- 提交：模式非「静态」时 `ip=dhcp` / `ip6=dhcp|auto` 覆盖地址框；然后 `printLxcNetwork` 只输出非空的已知键，拼成 `netN=name=eth0,bridge=vmbr0,firewall=1,hwaddr=...,ip=dhcp,ip6=auto,tag=10`。复选框不勾 = 不写该键。`PUT /config` `netN=<串>&digest=<缓存 digest>`，同步。
+- **丢字段**：前端解析只认 `bridge/hwaddr/mtu/name/ip/ip6/gw/gw6/tag/rate/firewall/link_down/host-managed`，**`trunks` 在 WebUI 里编辑保存一次就会丢失**；`type=veth` 也不写回（后端默认 veth，无影响）。
+- **`manual` 无法编辑**：后端支持 `ip=manual` / `ip6=manual`，前端没有这个单选，加载后落到「静态」且 IP 框里是 `manual`，过不了 CIDR 校验，必须改成别的才能保存。iOS 建议加「手动」选项。
+- 后端额外校验：MTU 不能大于网桥 MTU（`MTU size 'X' is bigger than bridge MTU 'Y'`）；`host-managed=1` + `ip6=auto`（SLAAC）且未断开 → 拒绝（`SLAAC is not supported for host-managed network configuration.`）。
+- 运行中：`update_net` 热应用（改 bridge / tag / firewall / rate / ip / link_down 立即生效，改 name / hwaddr 会重建 veth），新增网卡热插。
+- 权限：VM.Config.Network + 新旧网桥的 SDN.Use。
+
+### 5.8 CT「DNS」面板（lxc/DNS.js）
+
+pending 网格，`GET .../lxc/{vmid}/pending` 每 5 s，切换到页面时额外立即刷新一次。工具栏：编辑、还原（§1.4）。
+
+| key | header（zh） | defaultValue | 显示 | 编辑器 | 权限 |
+|---|---|---|---|---|---|
+| `hostname` | Hostname → 主机名 | `required`，缺省显示资源树里的名字 | 原样 | §5.8.1 | VM.Config.Network |
+| `searchdomain` | DNS domain → DNS 域 | `''` | htmlEncode 原样；空 → 「使用主机设置」 | §5.8.2 | VM.Config.Network |
+| `nameserver` | DNS server → DNS 服务器 | `''` | htmlEncode 原样（空格分隔的列表）；空 → 「使用主机设置」 | §5.8.2 | VM.Config.Network |
+
+#### 5.8.1 主机名
+
+- 窗口「编辑: 主机名」，文本框 `vtype: 'DnsName'`（正则见 create-wizard-fields.md §1.4），可空，emptyText `CT{vmid}`。
+- 提交：`hostname=<值>`；**清空不会 delete，而是发 `hostname=CT{vmid}`**。后端格式 `dns-name`，最长 255。
+- 运行中 FASTPLUG：配置立即更新；容器内 `/etc/hostname` 等由启动时的 setup 写入（以实测为准）。
+
+#### 5.8.2 DNS 域 / DNS 服务器（`PVE.lxc.DNSEdit`）
+
+点这两行任一行打开**同一个窗口**，两个字段一起编辑。窗口标题写成了「编辑: 资源」（subject 误用 `Resources`，iOS 应改为「DNS」）。
+
+| 字段 | 标签 | 校验 | emptyText |
+|---|---|---|---|
+| `searchdomain` | DNS 域 | 前端无；后端 `dns-name-list` | 使用主机设置 |
+| `nameserver` | DNS 服务器 | `IP64AddressWithSuffixList`（IPv4/IPv6 列表，允许 `fe80::1%eth0` 这种带接口后缀的链路本地地址；输入掩码 `[A-Fa-f0-9,:.; ]`；提示「示例: 192.168.1.1,192.168.1.2」）；后端 `lxc-ip-with-ll-iface-list` | 使用主机设置 |
+
+- 提交：nameserver 按 `[ ,;]+` 拆分后用**空格**连接；两个字段各自为空 → 收集进 `delete=searchdomain,nameserver`。两个字段总是一起提交（没改的那个也会原值重发）。
+- 加载时代码试图把逗号/分号替换成空格，但 `String.replace` 的返回值被丢弃，实际无效（无害，提交时会规范化）。
+- 运行中 → pending（下次启动写入容器 resolv.conf）。
+
+---
+
+## 6 建议取舍（手机客户端）
+
+### 6.1 建议只读或不做的条目
+
+| 条目 | 建议 | 理由 |
+|---|---|---|
+| VM `hostpciN`（PCI 直通，§3.14） | 只读显示；不做新增/编辑 | 需要 root（裸地址）或资源映射 + Mapping.Use；字段多（mdev、rombar、romfile、x-vga、各种 ID），配错 VM 起不来；手机上选 IOMMU 组不现实 |
+| VM `usbN`（§3.13） | 只读 + 删除；新增只做「Spice 端口」和「映射设备」两种 | 按供应商/端口直通仅 root，且要读节点 USB 列表；映射设备普通用户也能用 |
+| CT `devN`（§5.6） | 只读 | 新增/修改/删除全部仅 root@pam；修改运行中 pending |
+| VM `virtiofsN`（§3.18） | 只读 | 依赖目录映射 + Mapping.Use，前端 Add 还要 Sys.Console；运行中 pending |
+| VM `hookscript`（§2.16）/ CT `hookscript`（§4.10） | 只读 | 两端 WebUI 都不提供编辑器，仅 root 可经 API 改；脚本内容在节点 snippets 存储里 |
+| VM `smbios1`（§2.10） | 只读 | 低频，base64 编码细节多；改错影响 guest 激活/授权 |
+| VM `amd-sev` / `intel-tdx`（§2.14、§2.15） | 只读 | 仅 root@pam；依赖宿主 CPU/固件支持，配错直接起不来 |
+| VM `spice_enhancements`（§2.12）、`affinity`（§3.3） | 只读 | 仅 root@pam |
+| VM `args`、CPU 自定义 flags | 不做 | 仅 root，且 WebUI 也不提供 |
+| VM `efidisk0` 证书注册（§3.11.4） | 不做或二次确认 | 会触发 Windows BitLocker 恢复密钥 |
+| VM `serialN`（§3.15）、`audio0`、`rng0` | 只读 + 删除，或整体不做 | 低频；真实设备串口仅 root，`/dev/hwrng` 要映射权限 |
+| CT `features`（§4.7） | 非 root 只开放 `nesting`；其余只读 | 后端只允许非 root 改无特权容器的 nesting；WebUI 会丢 `force_rw_sys` |
+| CT `idmap`（§5.4.6） | 只读 | 只对无特权容器生效、需理解宿主 subuid 范围，表格输入不适合手机 |
+| CT bind / device 挂载点 | 只读 | 仅 root；卷操作也不支持 |
+| CT `entrypoint` / `env` | 可做，但加警告 | 改错导致无法启动；env 名称须 `\w+` |
+| VM/CT 「重新分配所有者」 | 可选做 | 低频且限制多（同节点、非模板、无快照、源 CT 运行中只能移 unused） |
+
+### 6.2 与直觉不一致、实现时要特别处理的点
+
+1. **CT 移动卷必须停机**（§5.5.1），VM 移动磁盘可在线（§3.11.1）；CT 扩容则可在线（§5.5.3）。
+2. **CT 运行中热应用失败会让整个 PUT 失败、配置不写入**（§4.0.1）；VM 是失败项留 pending、其余照写（§1.6.1）。
+3. **protection 对 CT 挂载点也生效**：开启后连改挂载点的 backup 选项都被拒，删除 mpN / unusedN、移动卷都被拒（§4.0.1）。
+4. **权限前后端不一致**：CT `startup` 前端要 Sys.Modify、后端只要 Options（§4.2）；CT `hostname` / DNS 要的是 VM.Config.Network（§5.8）；CT `features` 前端按钮对非 root 放出全部复选框但后端只认 nesting（§4.7）；CT `devN` 删除按钮只判 Disk 权限，后端要 root（§5.1）；VM `vmstatestorage` 前端判 Options、后端要 Disk（§2.0）。iOS 一律按后端判断。
+5. **只读字段**：CT `unprivileged`、`ostype`（不可删）、`arch`，VM/CT `hookscript`，挂载点/磁盘的 `size`（只能「调整大小」只增不减），VM TPM 版本创建后不可改（§3.12）。
+6. **onboot 提交方式两边不同**：VM 不勾发 `delete=onboot`，CT 不勾发 `onboot=0`（§2.2、§4.1）。
+7. **WebUI 保存会丢配置**：CT 网卡的 `trunks`（§5.7.3）、CT features 的 `force_rw_sys`（§4.7）、CT env 值里 `=` 之后的部分（§4.9）、VM hotplug 里的 `cloudinit`（§2.7）。iOS 应「解析整串 → 只改动过的键 → 原样写回其余键」。
+8. **pending 与停机**：CT 运行中分离挂载点、修改已有挂载点（除 backup/replicate）、改 rootfs 选项、改 devN、改 nameserver/searchdomain/console/tty/cmode/features/entrypoint/env 都是 pending，需 PVE 层面停止再启动；VM 详见 §1.6.1。
+9. **CT 网络页不是 pending 网格、也不自动刷新**（§5.7），iOS 若统一用 pending 接口展示，netN 需自行解析。
+10. **CT 主机名清空不是删除**，而是写回 `CT{vmid}`（§5.8.1）；CT DNS 两个字段总是一起提交（§5.8.2）。
+11. **翻译坑**：`Attach`（「附件」fuzzy/错）、`keyctl`（「按键」错）、ID 映射相关全部 fuzzy、`unprivileged only`（「无特权」应为「仅无特权」）、DNS 编辑窗标题「编辑: 资源」。
