@@ -165,10 +165,11 @@ struct OptionsHardwareTests {
         var cd = CDDrive("local:iso/debian.iso,media=cdrom,size=600M")
         #expect(cd.media == .iso && cd.isoStorage == "local" && cd.isoName == "debian.iso")
         cd.media = .none
-        #expect(cd.string == "none,media=cdrom,size=600M")
+        #expect(cd.string == "none,media=cdrom")
         cd.media = .iso
         cd.isoVolume = "nas:iso/win.iso"
-        #expect(cd.string == "nas:iso/win.iso,media=cdrom,size=600M")
+        #expect(cd.string == "nas:iso/win.iso,media=cdrom")
+        #expect(CDDrive("local:iso/a.iso,media=cdrom,size=1G").string == "local:iso/a.iso,media=cdrom,size=1G")
         #expect(CDDrive(nil).string == "none,media=cdrom")
     }
 

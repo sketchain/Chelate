@@ -259,6 +259,8 @@ public struct CDDrive: Sendable, Hashable {
 
     public var string: String {
         var list = list
+        // The size belongs to the old medium (PVE fills it in for a new ISO).
+        if media != .iso || list.head != isoVolume { list["size"] = nil }
         switch media {
         case .iso: list.head = isoVolume
         case .cdrom: list.head = "cdrom"

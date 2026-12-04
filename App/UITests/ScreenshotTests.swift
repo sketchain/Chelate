@@ -462,6 +462,12 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
     /// Taps the switch of a toggle row (its right edge).
     private func flip(_ identifier: String) {
         let target = element(identifier)
+        // Rows scrolled out of a lazy list don't exist: look above, then below.
+        var attempts = 0
+        while !target.waitForExistence(timeout: 2) && attempts < 12 {
+            if attempts < 6 { app.swipeDown() } else { app.swipeUp() }
+            attempts += 1
+        }
         XCTAssertTrue(target.waitForExistence(timeout: 10), "missing \(identifier)")
         target.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
     }
@@ -495,7 +501,17 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
     }
 
     private func device(_ key: String, _ action: String) {
-        tap("device-\(key)")
+        rowMenu("device-\(key)", action)
+    }
+
+    /// Opens a row's menu and picks `action`.
+    private func rowMenu(_ identifier: String, _ action: String) {
+        tap(identifier)
+        // A tap while the list still scrolls doesn't open the menu.
+        if !app.buttons[action].firstMatch.waitForExistence(timeout: 4) {
+            settle(1)
+            element(identifier).tap()
+        }
         menuItem(action)
     }
 
@@ -650,20 +666,16 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
                 menuItem("编辑")
                 step("ct-res-rootfs-edit")
                 cancelSheet()
-                tap("volume-mp0")
-                menuItem("编辑")
+                rowMenu("volume-mp0", "编辑")
                 step("ct-res-mp-edit")
                 cancelSheet()
-                tap("volume-mp0")
-                menuItem("扩容")
+                rowMenu("volume-mp0", "扩容")
                 step("ct-res-mp-resize")
                 cancelSheet()
-                tap("volume-mp0")
-                menuItem("移动存储")
+                rowMenu("volume-mp0", "移动存储")
                 step("ct-res-mp-move")
                 cancelSheet()
-                tap("volume-unused0")
-                menuItem("附加")
+                rowMenu("volume-unused0", "附加")
                 step("ct-res-attach")
                 let attachPath = element("mount-path")
                 attachPath.tap()
@@ -671,8 +683,7 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
                 save()
                 step("ct-res-after-attach")
 
-                tap("net-net0")
-                menuItem("编辑")
+                rowMenu("net-net0", "编辑")
                 step("ct-res-net")
                 app.buttons["静态"].firstMatch.tap()
                 step("ct-res-net-static")
@@ -694,13 +705,11 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
                 save()
                 step("ct-res-after-add-net")
 
-                tap("volume-mp0")
-                menuItem("分离")
+                rowMenu("volume-mp0", "分离")
                 step("ct-res-detach-alert")
                 app.alerts.buttons["取消"].tap()
                 step("ct-res-detach-cancelled")
-                tap("volume-mp0")
-                menuItem("分离")
+                rowMenu("volume-mp0", "分离")
                 tap("resource-remove-confirm", scrolling: false)
                 settle(1.5)
                 step("ct-res-after-detach")
