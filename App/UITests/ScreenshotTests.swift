@@ -33,7 +33,7 @@ class ScreenshotTestCase: XCTestCase {
 
     func launch(_ extra: [String] = [], openOverview: Bool = true) {
         app = XCUIApplication()
-        app.launchArguments = ["-ChelateDemo"] + extra
+        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"] + extra
         app.launch()
         if openOverview { openOverviewIfNeeded() }
     }

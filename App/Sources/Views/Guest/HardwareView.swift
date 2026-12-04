@@ -400,7 +400,8 @@ struct DiskResizeView: View {
                         .disabled(resize == nil || saving)
                 }
             }
-            .confirmationDialog("确认扩容", isPresented: $confirming, titleVisibility: .visible) {
+            .alert("确认扩容", isPresented: $confirming) {
+                Button("取消", role: .cancel) {}
                 Button("扩容到 \(Format.bytes(resize?.newSize))") {
                     guard let resize else { return }
                     Task {

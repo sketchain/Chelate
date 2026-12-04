@@ -95,8 +95,11 @@ struct CTCreateWizard: View {
                         .accessibilityIdentifier("wizard-advanced")
                 }
             }
-            .confirmationDialog("放弃新建容器？", isPresented: $cancelConfirm, titleVisibility: .visible) {
+            .alert("放弃新建容器？", isPresented: $cancelConfirm) {
+                Button("继续编辑", role: .cancel) {}
                 Button("放弃", role: .destructive) { dismiss() }
+            } message: {
+                Text("已填写的内容不会保存。")
             }
             .fileImporter(isPresented: $importingKeys, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
                 loadKeyFiles(result)

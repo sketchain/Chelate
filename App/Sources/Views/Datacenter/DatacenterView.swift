@@ -244,7 +244,8 @@ struct FirewallView: View {
             await connection.loadPermissions(path: scope.aclPath)
             await load()
         }
-        .confirmationDialog("启用数据中心防火墙", isPresented: $confirmEnable, titleVisibility: .visible) {
+        .alert("启用数据中心防火墙", isPresented: $confirmEnable) {
+            Button("取消", role: .cancel) {}
             Button("仍然启用", role: .destructive) { Task { await setEnabled(true) } }
         } message: {
             Text("没有放行规则时，启用后可能把自己锁在外面（包括 PVE 网页和本 App）。请先确认已放行 8006 端口（WebUI / API）和 SSH。")
