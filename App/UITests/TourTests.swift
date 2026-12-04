@@ -282,6 +282,8 @@ class TourTestCase: ScreenshotTestCase {
     }
 
     func dismissKeyboard() {
+        // Typing with nothing focused fails the whole test, so only act on a keyboard that is up.
+        guard app.keyboards.firstMatch.exists else { return }
         let keys = app.keyboards.buttons
         for label in ["Return", "return", "完成", "Done", "前往", "Go", "搜索", "Search", "换行"] {
             let key = keys[label]
@@ -291,8 +293,10 @@ class TourTestCase: ScreenshotTestCase {
                 if !app.keyboards.firstMatch.exists { return }
             }
         }
-        app.typeText("\n")
-        pause(0.5)
+        if app.keyboards.firstMatch.exists, app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true")).firstMatch.exists {
+            app.typeText("\n")
+            pause(0.5)
+        }
         if app.keyboards.firstMatch.exists {
             // Interactive dismissal: drag the content down a little.
             let origin = app.coordinate(withNormalizedOffset: .zero)
