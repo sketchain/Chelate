@@ -4,23 +4,24 @@
 #
 #   scripts/publish-ci-shots.sh start               marks the run as running
 #   scripts/publish-ci-shots.sh finish <outcome>    screenshots + summary (outcome of the test step)
-#   scripts/publish-ci-shots.sh fallback <result>   only if the run never published a summary:
-#                                                   marks it as error (job crashed / timed out)
+#   scripts/publish-ci-shots.sh fallback <result>   for every shard in $SHARDS that never published a
+#                                                   summary: marks it as error (job crashed / timed out)
 #
 # Layout of the branch (always a single commit, force-pushed, so it never grows):
 #   INDEX.md                                  newest runs first
 #   latest/<branch>                           path of the newest run of that branch
-#   runs/<branch>/<sha>-r<run>-a<attempt>/
+#   runs/<branch>/<sha>-r<run>-a<attempt>/<shard>/   (one shard per CI job)
 #     STATUS                                  running | passed | failed | error
 #     summary.md / summary.json               per-test results, failure messages, log excerpts
 #     shots/*.jpg                             screenshots (JPEG, long side 1600 px)
 #     logs/*.txt                              text attachments of the UI tests (tour logs)
 #     xcodebuild-tail.log                     last lines of the xcodebuild output
 #
-# Keeps the newest 2 runs per branch and 8 runs overall.
+# Keeps the newest 2 runs per branch and 8 runs overall (a run keeps all its shards).
 #
 # Environment: GITHUB_TOKEN, GITHUB_REPOSITORY, BRANCH, SHA (short), RUN_ID, RUN_NUMBER,
-# RUN_ATTEMPT, and for finish: SHOTS_DIR, LOGS_DIR, RESULT_BUNDLE, BUILD_LOG.
+# RUN_ATTEMPT, SHARD (start / finish) or SHARDS (fallback, space separated), and for finish:
+# SHOTS_DIR, LOGS_DIR, RESULT_BUNDLE, BUILD_LOG.
 set -euo pipefail
 
 MODE="${1:?start|finish|fallback}"
@@ -30,6 +31,8 @@ OUTCOME="${2:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SAFE_BRANCH="$(echo "$BRANCH" | sed 's#/#__#g; s#[^A-Za-z0-9._-]#-#g')"
 RUN_DIR="runs/$SAFE_BRANCH/$SHA-r$RUN_NUMBER-a$RUN_ATTEMPT"
+SHARD="${SHARD:-all}"
+SHARD_DIR="$RUN_DIR/$SHARD"
 RUN_URL="https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
 NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -39,7 +42,7 @@ mkdir -p "$STAGE/run"
 case "$MODE" in
   start)
     echo running > "$STAGE/run/STATUS"
-    printf '# %s @ %s\n\nrunning since %s\n\n%s\n' "$BRANCH" "$SHA" "$NOW" "$RUN_URL" > "$STAGE/run/summary.md"
+    printf '# %s @ %s (%s)\n\nrunning since %s\n\n%s\n' "$BRANCH" "$SHA" "$SHARD" "$NOW" "$RUN_URL" > "$STAGE/run/summary.md"
     ;;
   finish)
     : "${SHOTS_DIR:?}" "${RESULT_BUNDLE:?}" "${BUILD_LOG:?}"
@@ -61,7 +64,7 @@ case "$MODE" in
     if [ -f "$BUILD_LOG" ]; then tail -n 400 "$BUILD_LOG" > "$STAGE/run/xcodebuild-tail.log"; fi
     python3 "$ROOT/scripts/ci-summary.py" \
       --result "$RESULT_BUNDLE" --log "$BUILD_LOG" --outcome "$OUTCOME" \
-      --branch "$BRANCH" --sha "$SHA" --url "$RUN_URL" \
+      --branch "$BRANCH" --sha "$SHA" --shard "$SHARD" --url "$RUN_URL" \
       --shots "$STAGE/run/shots" --logs "$STAGE/run/logs" --out "$STAGE/run"
     ;;
   fallback)
@@ -85,18 +88,23 @@ for attempt in 1 2 3 4 5 6; do
   fi
 
   if [ "$MODE" = fallback ]; then
-    if [ -f "$RUN_DIR/summary.json" ]; then
-      echo "run already published a summary, nothing to do"
+    missing=0
+    for shard in ${SHARDS:-all}; do
+      [ -f "$RUN_DIR/$shard/summary.json" ] && continue
+      missing=1
+      mkdir -p "$RUN_DIR/$shard"
+      echo error > "$RUN_DIR/$shard/STATUS"
+      printf '# %s @ %s (%s)\n\n**error**: the job ended (run result `%s`) without publishing results (crash, timeout, cancel, or the publish step failed).\n\n%s\n' \
+        "$BRANCH" "$SHA" "$shard" "$OUTCOME" "$RUN_URL" > "$RUN_DIR/$shard/summary.md"
+    done
+    if [ "$missing" = 0 ]; then
+      echo "every shard published a summary, nothing to do"
       exit 0
     fi
-    mkdir -p "$RUN_DIR"
-    echo error > "$RUN_DIR/STATUS"
-    printf '# %s @ %s\n\n**error**: the test job ended as `%s` without publishing results (crash, timeout, cancel, or the publish step failed).\n\n%s\n' \
-      "$BRANCH" "$SHA" "$OUTCOME" "$RUN_URL" > "$RUN_DIR/summary.md"
   else
-    rm -rf "$RUN_DIR"
-    mkdir -p "$(dirname "$RUN_DIR")"
-    cp -R "$STAGE/run" "$RUN_DIR"
+    rm -rf "$SHARD_DIR"
+    mkdir -p "$RUN_DIR"
+    cp -R "$STAGE/run" "$SHARD_DIR"
   fi
   echo "$NOW" > "$RUN_DIR/.time"
   mkdir -p latest
@@ -123,21 +131,24 @@ for branch in pathlib.Path("runs").glob("*"):
 lines = ["# ci-shots", "", "| time | branch | run | status |", "| --- | --- | --- | --- |"]
 for stamp, run in runs:
     if run.exists():
-        status = (run / "STATUS").read_text().strip() if (run / "STATUS").exists() else "?"
-        lines.append(f"| {stamp} | {run.parent.name.replace('__', '/')} | [{run.name}]({run}) | {status} |")
+        shards = sorted(d for d in run.iterdir() if d.is_dir())
+        status = ", ".join(
+            f"[{d.name}]({d}/summary.md) {(d / 'STATUS').read_text().strip() if (d / 'STATUS').exists() else '?'}"
+            for d in shards)
+        lines.append(f"| {stamp} | {run.parent.name.replace('__', '/')} | {run.name} | {status} |")
 pathlib.Path("INDEX.md").write_text("\n".join(lines) + "\n")
 PY
 
   git add -A
   tree="$(git write-tree)"
-  commit="$(git commit-tree "$tree" -m "ci-shots: $BRANCH $SHA run $RUN_NUMBER ($MODE ${OUTCOME:-})")"
+  commit="$(git commit-tree "$tree" -m "ci-shots: $BRANCH $SHA run $RUN_NUMBER $SHARD ($MODE ${OUTCOME:-})")"
   if [ -n "$base" ]; then
     lease="--force-with-lease=refs/heads/ci-shots:$base"
   else
     lease="--force-with-lease=refs/heads/ci-shots:"
   fi
   if git push -q "$lease" origin "$commit:refs/heads/ci-shots"; then
-    echo "published $RUN_DIR ($MODE)"
+    echo "published $SHARD_DIR ($MODE)"
     exit 0
   fi
   echo "push attempt $attempt failed, retrying"

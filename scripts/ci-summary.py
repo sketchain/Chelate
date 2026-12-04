@@ -65,7 +65,7 @@ def log_excerpts(log_path):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ("result", "log", "outcome", "branch", "sha", "url", "shots", "logs", "out"):
+    for name in ("result", "log", "outcome", "branch", "sha", "shard", "url", "shots", "logs", "out"):
         parser.add_argument(f"--{name}", default="")
     args = parser.parse_args()
     out = pathlib.Path(args.out)
@@ -84,14 +84,14 @@ def main():
         status = "passed"
 
     summary = {
-        "branch": args.branch, "sha": args.sha, "url": args.url, "status": status,
+        "branch": args.branch, "sha": args.sha, "shard": args.shard, "url": args.url, "status": status,
         "step_outcome": args.outcome, "error": error,
         "tests": cases or [], "screenshots": shots, "logs": logs, "log_excerpts": excerpts,
     }
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     (out / "STATUS").write_text(status + "\n")
 
-    md = [f"# {args.branch} @ {args.sha}: {status}", "", args.url, "",
+    md = [f"# {args.branch} @ {args.sha} ({args.shard}): {status}", "", args.url, "",
           f"test step: `{args.outcome}` · tests: {len(cases or [])} · failed: {len(failed)} · "
           f"screenshots: {len(shots)} · logs: {len(logs)}", ""]
     if error:

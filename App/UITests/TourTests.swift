@@ -80,8 +80,13 @@ class TourTestCase: ScreenshotTestCase {
     private var pageNavTitle = ""
     private var pageNavFrame: CGRect = .zero
 
+    /// Seconds one page may spend on taps before the rest is listed as not covered.
+    var pageBudget: TimeInterval = 300
+
     override func setUp() {
         continueAfterFailure = true
+        // Must stay under -maximum-test-execution-time-allowance in scripts/ci-build.sh.
+        executionTimeAllowance = 3000
     }
 
     // MARK: Running
@@ -480,8 +485,14 @@ class TourTestCase: ScreenshotTestCase {
         var disabled = Set<String>()
         var tapped = 0
         var viewport = 0
+        let deadline = Date().addingTimeInterval(pageBudget)
         shot("v0-base")
         pageLoop: while true {
+            if Date() > deadline {
+                note("  time budget of \(Int(pageBudget))s reached")
+                problems.append("\(page.name): time budget reached")
+                break pageLoop
+            }
             let screen = capture()
             for control in screen.controls {
                 seen[control.key] = control

@@ -2,8 +2,9 @@ name: Test widget variant
 
 # Unit tests + UI tests (screenshot walkthrough and the all-controls tour) on the widget variant.
 # Runs on every push to dev and claude/* branches, or by hand (Actions → this workflow → Run
-# workflow). Screenshots and a summary are pushed to the orphan branch `ci-shots`
-# (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
+# workflow). The UI tests are sharded over parallel jobs, one simulator each (parallel clones on
+# one hosted runner time out). Each shard pushes its screenshots and a summary to the orphan
+# branch `ci-shots` (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
 on:
   push:
     branches: [dev, 'claude/**']
@@ -22,12 +23,37 @@ env:
   RUN_NUMBER: ${{ github.run_number }}
   RUN_ATTEMPT: ${{ github.run_attempt }}
   GITHUB_TOKEN: ${{ github.token }}
+  # Keep in sync with the matrix below.
+  SHARDS: shots tour-1 tour-2 tour-3 tour-4
 
 jobs:
   test:
-    name: Test widget variant (iOS)
+    name: Test (${{ matrix.shard }})
     runs-on: macos-latest
-    timeout-minutes: 170
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: shots
+            select: >-
+              -skip-testing:ChelateUITests/TourHomeSettings -skip-testing:ChelateUITests/TourOverviewNodes
+              -skip-testing:ChelateUITests/TourGuestVM -skip-testing:ChelateUITests/TourGuestSheets
+              -skip-testing:ChelateUITests/TourOtherGuestsStorage -skip-testing:ChelateUITests/TourVMWizard
+              -skip-testing:ChelateUITests/TourCTWizard -skip-testing:ChelateUITests/TourLightPages
+              -skip-testing:ChelateUITests/TourLightWizards
+          - shard: tour-1
+            select: -only-testing:ChelateUITests/TourHomeSettings -only-testing:ChelateUITests/TourOverviewNodes
+          - shard: tour-2
+            select: -only-testing:ChelateUITests/TourGuestVM -only-testing:ChelateUITests/TourGuestSheets
+          - shard: tour-3
+            select: -only-testing:ChelateUITests/TourOtherGuestsStorage -only-testing:ChelateUITests/TourLightPages
+          - shard: tour-4
+            select: >-
+              -only-testing:ChelateUITests/TourVMWizard -only-testing:ChelateUITests/TourCTWizard
+              -only-testing:ChelateUITests/TourLightWizards
+    env:
+      SHARD: ${{ matrix.shard }}
     outputs:
       sha: ${{ steps.version.outputs.sha }}
     steps:
@@ -58,7 +84,9 @@ jobs:
 
       - name: Test
         id: test
+        shell: bash
         env:
+          TEST_SELECT: ${{ matrix.select }}
           STEPS: test
           VARIANT: widget
           MARKETING_VERSION: ${{ steps.version.outputs.marketing }}
@@ -66,6 +94,7 @@ jobs:
           GIT_SHA: ${{ steps.version.outputs.sha }}
           CHANNEL: dev
         run: |
+          set -o pipefail
           mkdir -p build
           scripts/ci-build.sh 2>&1 | tee build/xcodebuild.log
 
@@ -87,7 +116,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: Chelate-screenshots-${{ steps.version.outputs.sha }}
+          name: Chelate-screenshots-${{ steps.version.outputs.sha }}-${{ matrix.shard }}
           path: build/screenshots/*.png
           if-no-files-found: warn
           retention-days: 30
@@ -96,12 +125,12 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v6
         with:
-          name: TestResults-${{ github.run_number }}
+          name: TestResults-${{ github.run_number }}-${{ matrix.shard }}
           path: build/TestResults.xcresult
           if-no-files-found: ignore
           retention-days: 7
 
-  # If the macOS job died before publishing (timeout, cancel, crash), leave an error marker.
+  # If a macOS job died before publishing (timeout, cancel, crash), leave an error marker.
   fallback:
     name: Mark missing results
     needs: test
