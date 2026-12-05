@@ -180,7 +180,8 @@ class TourTestCase: ScreenshotTestCase {
     func freshLaunch() {
         app?.terminate()
         app = XCUIApplication()
-        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
+                              "-ChelateDemoTheme", appearance == .dark ? "dark" : "light"]
         app.launch()
         _ = element("home-title").waitForExistence(timeout: 15)
         dismissSystemBanners()
