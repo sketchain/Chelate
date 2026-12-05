@@ -79,12 +79,12 @@ struct GuestDetailView: View {
             await connection.loadPermissions(path: guest.aclPath)
             await autoRefresh(settings.autoRefresh) { await load() }
         }
-        .confirmationDialog(
+        .alert(
             pendingAction.map(Names.power) ?? "",
             isPresented: Binding(get: { pendingAction != nil }, set: { if !$0 { pendingAction = nil } }),
-            titleVisibility: .visible,
             presenting: pendingAction
         ) { action in
+            Button("取消", role: .cancel) {}
             Button(Names.power(action), role: .destructive) {
                 Task { await perform(action) }
             }
@@ -120,7 +120,8 @@ struct GuestDetailView: View {
                 }
             }
         }
-        .confirmationDialog("转换为模板", isPresented: $confirmTemplate, titleVisibility: .visible) {
+        .alert("转换为模板", isPresented: $confirmTemplate) {
+            Button("取消", role: .cancel) {}
             Button("转换为模板", role: .destructive) { Task { await convertToTemplate() } }
         } message: {
             Text("\(name) 将转换为模板，此操作不可逆：模板无法再启动，只能用来克隆。")

@@ -95,8 +95,11 @@ struct CTCreateWizard: View {
                         .accessibilityIdentifier("wizard-advanced")
                 }
             }
-            .confirmationDialog("放弃新建容器？", isPresented: $cancelConfirm, titleVisibility: .visible) {
+            .alert("放弃新建容器？", isPresented: $cancelConfirm) {
+                Button("继续编辑", role: .cancel) {}
                 Button("放弃", role: .destructive) { dismiss() }
+            } message: {
+                Text("已填写的内容不会保存。")
             }
             .fileImporter(isPresented: $importingKeys, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
                 loadKeyFiles(result)
@@ -202,9 +205,11 @@ struct CTCreateWizard: View {
         }
         Section {
             SecureField("密码", text: $wizard.password)
-                .textContentType(.newPassword)
+                .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password")
             SecureField("确认密码", text: $wizard.confirmPassword)
-                .textContentType(.newPassword)
+                .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password-confirm")
         } header: {
             Text("密码")
         } footer: {
@@ -242,6 +247,7 @@ struct CTCreateWizard: View {
                     Text(verbatim: item.fileName).tag(item.volid)
                 }
             }
+            .accessibilityIdentifier("ct-template")
             .task(id: "\(wizard.node)|\(wizard.templateStorage)") {
                 await data.loadVolumes(node: wizard.node, storage: wizard.templateStorage, content: "vztmpl")
             }
