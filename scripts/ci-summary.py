@@ -63,6 +63,39 @@ def log_excerpts(log_path):
     return keep[:120]
 
 
+def tour_coverage(logs_dir):
+    """Controls the dark (full) tour saw but tapped on no page of this shard, and page problems."""
+    logs = pathlib.Path(logs_dir) if logs_dir else None
+    if not logs or not logs.is_dir():
+        return None
+    tapped, disabled, missed, problems = set(), set(), {}, []
+    pages = 0
+    for path in sorted(logs.glob("tourlog-*.txt")):
+        text = path.read_text(errors="replace")
+        if path.name.startswith("tourlog-summary-"):
+            problems += [f"{path.stem.removeprefix('tourlog-summary-')}: {line}" for line in text.splitlines()[1:] if line.strip()]
+            continue
+        lines = text.splitlines()
+        if not lines or "full tour" not in lines[0]:
+            continue
+        pages += 1
+        page = lines[0].lstrip("# ").split(" (")[0]
+        for line in lines:
+            if match := re.match(r"^\d{3} (.+) → (?:opened |alert |keyboard|no change|changed|revealed |popup |menu )", line):
+                tapped.add(match.group(1))
+            elif match := re.match(r"^\s+opt (.+)$", line):
+                tapped.add(match.group(1).strip())
+            elif line.startswith("tapped ") and "disabled: " in line:
+                disabled.update(k for k in line.split("disabled: ", 1)[1].split("; ") if k)
+            elif line.startswith("NOT COVERED: "):
+                for key in line.removeprefix("NOT COVERED: ").split("; "):
+                    missed.setdefault(key, []).append(page)
+    if not pages and not problems:
+        return None
+    left = {k: v for k, v in missed.items() if k not in tapped and k not in disabled}
+    return {"pages": pages, "problems": problems, "not_covered": left}
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("result", "log", "outcome", "branch", "sha", "shard", "url", "shots", "logs", "out"):
@@ -74,6 +107,7 @@ def main():
     shots = sorted(p.name for p in pathlib.Path(args.shots).glob("*") if p.is_file()) if args.shots else []
     logs = sorted(p.name for p in pathlib.Path(args.logs).glob("*") if p.is_file()) if args.logs else []
     excerpts = log_excerpts(args.log)
+    coverage = tour_coverage(args.logs)
 
     failed = [c for c in (cases or []) if c["result"] not in ("Passed", "Skipped", "Expected Failure")]
     if cases is None:
@@ -87,6 +121,7 @@ def main():
         "branch": args.branch, "sha": args.sha, "shard": args.shard, "url": args.url, "status": status,
         "step_outcome": args.outcome, "error": error,
         "tests": cases or [], "screenshots": shots, "logs": logs, "log_excerpts": excerpts,
+        "tour_coverage": coverage,
     }
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     (out / "STATUS").write_text(status + "\n")
@@ -111,6 +146,17 @@ def main():
             for message in case["failures"]:
                 md.append(f"  - `{message[:1500]}`")
         md.append("")
+    if coverage:
+        left = coverage["not_covered"]
+        md += ["## Tour coverage", "",
+               f"full-tour pages: {coverage['pages']} · page problems: {len(coverage['problems'])} · "
+               f"controls not tapped on any page of this shard: {len(left)}", ""]
+        if coverage["problems"]:
+            md += ["Page problems:", ""] + [f"- {line}" for line in coverage["problems"]] + [""]
+        if left:
+            md += ["Not covered (control → pages where it was seen):", ""]
+            md += [f"- `{key}` → {', '.join(sorted(set(pages)))}" for key, pages in sorted(left.items())[:300]]
+            md.append("")
     if cases:
         md += ["## All tests", "", "| suite | test | result | time |", "| --- | --- | --- | --- |"]
         md += [f"| {c['suite']} | {c['name']} | {c['result']} | {c['duration']} |" for c in cases]

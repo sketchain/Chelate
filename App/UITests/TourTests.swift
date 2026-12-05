@@ -81,7 +81,7 @@ class TourTestCase: ScreenshotTestCase {
     private var pageNavFrame: CGRect = .zero
 
     /// Seconds one page may spend on taps before the rest is listed as not covered.
-    var pageBudget: TimeInterval = 480
+    var pageBudget: TimeInterval = 600
     /// Seconds the whole test may run before the remaining pages are skipped (listed as problems),
     /// so it ends well inside `executionTimeAllowance`.
     var testBudget: TimeInterval = 2400
@@ -136,7 +136,7 @@ class TourTestCase: ScreenshotTestCase {
         XCUIDevice.shared.appearance = .light
         let total = Int(Date().timeIntervalSince(started))
         let summary = XCTAttachment(string: (["total \(total)s"] + problems).joined(separator: "\n"))
-        summary.name = "tourlog-summary-\(String(describing: type(of: self)))"
+        summary.name = "tourlog-summary-\(String(describing: type(of: self)))-\(name.split(separator: " ").last?.dropLast() ?? "")"
         summary.lifetime = .keepAlways
         add(summary)
         if !problems.isEmpty {
@@ -210,8 +210,11 @@ class TourTestCase: ScreenshotTestCase {
             let bar = app.navigationBars[title]
             return visible(bar)
         case .step(let index):
-            let item = element("wizard-step-\(index)")
-            return item.exists && item.isSelected
+            // Exactly this step is the selected one (a stale selected trait on another step would
+            // otherwise make every step look current, and a tour that wandered off never returns).
+            let selected = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'wizard-step-' AND selected == true"))
+            let ids = selected.allElementsBoundByIndex.compactMap { try? $0.snapshot().identifier }
+            return ids == ["wizard-step-\(index)"]
         case .gone(let id):
             return !element(id).exists
         case .all(let markers):
@@ -602,7 +605,12 @@ class TourTestCase: ScreenshotTestCase {
             let navChanged = after.frontNavTitle != before.frontNavTitle || abs(after.frontNavFrame.minY - before.frontNavFrame.minY) > 4
             let fresh = after.allControls.filter { !beforeKeys.contains($0.key) && $0.enabled }
             let last = page.steps.last!.marker
-            if navChanged {
+            // A menu or picker list covers the bar: no title, new controls (not a page).
+            let menu = after.frontNavTitle.isEmpty && !fresh.isEmpty
+            if menu {
+                outcome = "menu [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
+                exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
+            } else if navChanged {
                 outcome = "opened \"\(after.frontNavTitle)\""
             } else if !fresh.isEmpty && !isAt(last) {
                 outcome = "popup [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
@@ -636,6 +644,7 @@ class TourTestCase: ScreenshotTestCase {
             tapAt(target)
             pause(1.0)
             done.insert(item.key)
+            note("  opt \(item.key)")
             shot("\(control.slug)-opt-\(item.slug)")
         }
     }
@@ -669,6 +678,19 @@ class TourTestCase: ScreenshotTestCase {
 
     func tapID(_ identifier: String) {
         tapElement(element(identifier))
+    }
+
+    /// Taps an element and waits for `marker`, tapping again (up to three times) when the tap got
+    /// lost, e.g. on a row that moved while its list was still loading or refreshing.
+    func tapID(_ identifier: String, until marker: TourMarker) {
+        for _ in 0..<3 {
+            let target = element(identifier)
+            if target.waitForExistence(timeout: 6) {
+                waitUntilStill(target)
+                tapElement(target)
+            }
+            if waitFor(marker, timeout: 6) { return }
+        }
     }
 
     func tapButton(_ label: String) {
@@ -812,7 +834,7 @@ enum TourPages {
         page("dc-firewall", [home, datacenter, step("firewall", .id("firewall-enable")) { $0.tapID("datacenter-firewall") }]),
         page("server-tasks", [home, step("tasks", .id("task-row")) { $0.tapButton("任务") }]),
         page("task-log", [home, step("tasks", .id("task-row")) { $0.tapButton("任务") },
-                          step("log", .nav("任务日志")) { $0.tapID("task-row") }]),
+                          step("log", .nav("任务日志")) { $0.tapID("task-row", until: .nav("任务日志")) }]),
     ]
 
     static let overviewAndNodes: [TourPage] = [
@@ -844,15 +866,15 @@ enum TourPages {
     ]
 
     static let guestSheets: [TourPage] = [
-        page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now") }]),
-        page("restore", [home, overview, guest(100), step("restore", .id("restore-start")) { $0.tapID("backup-row") }]),
+        page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now", until: .id("backup-start")) }]),
+        page("restore", [home, overview, guest(100), step("restore", .id("restore-start")) { $0.tapID("backup-row", until: .id("restore-start")) }]),
         page("backups-menu", [home, overview, guest(100)], max: 0) { tour, page in
             tour.longPressMenu("backup-row", page: page, items: ["删除"])
         },
         page("clone", [home, overview, guest(100), step("clone", .id("clone-start")) { $0.tapID("guest-clone") }]),
         page("migrate", [home, overview, guest(100), step("migrate", .id("migrate-start")) { $0.tapID("guest-migrate") }]),
         page("destroy", [home, overview, guest(201), step("destroy", .id("destroy-confirmation")) { $0.tapID("guest-destroy") }]),
-        page("notes-edit", [home, overview, guest(100), step("notes", .id("notes-editor")) { $0.tapID("notes-edit") }]),
+        page("notes-edit", [home, overview, guest(100), step("notes", .id("notes-editor")) { $0.tapID("notes-edit", until: .id("notes-editor")) }]),
         page("hardware-cpu", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
                               step("cpu", .nav("处理器")) { $0.tapID("hardware-edit-cpu") }]),
         page("hardware-memory", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
@@ -955,16 +977,26 @@ enum TourPages {
     }
 }
 
-// MARK: - Test classes (dark: full tour, split for parallel simulators; light: base shots)
+// MARK: - Test classes (dark: full tour; light: base shots)
+//
+// Each test method runs a few pages and must end well inside its time allowance (a test that hits
+// the allowance fails, and every page after the cut goes unvisited). The CI shards in
+// scripts/ci-plan.py group whole classes; the not-covered report there is per shard.
+
+private func slice(_ pages: [TourPage], _ range: Range<Int>) -> [(Int, TourPage)] {
+    TourPages.numbered(Array(pages[range.clamped(to: 0..<pages.count)]))
+}
 
 final class TourHomeSettings: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered(TourPages.homeAndSettings + TourPages.datacenterAndTasks)) }
+    func test1HomeSettings() { runTour(TourPages.numbered(TourPages.homeAndSettings)) }
+    func test2DatacenterTasks() { runTour(TourPages.numbered(TourPages.datacenterAndTasks)) }
 }
 
 final class TourOverviewNodes: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered(TourPages.overviewAndNodes + TourPages.nodeTools)) }
+    func test1Overview() { runTour(slice(TourPages.overviewAndNodes, 0..<3)) }
+    func test2NodesTools() { runTour(slice(TourPages.overviewAndNodes, 3..<99) + TourPages.numbered(TourPages.nodeTools)) }
 }
 
 final class TourGuestVM: TourTestCase {
@@ -974,36 +1006,45 @@ final class TourGuestVM: TourTestCase {
 
 final class TourGuestSheets: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered(TourPages.guestSheets)) }
+    func test1() { runTour(slice(TourPages.guestSheets, 0..<5)) }
+    func test2() { runTour(slice(TourPages.guestSheets, 5..<99)) }
 }
 
 final class TourOtherGuestsStorage: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered(TourPages.otherGuests + TourPages.storage)) }
+    func test1Guests() { runTour(slice(TourPages.otherGuests, 0..<5)) }
+    func test2Guests() { runTour(slice(TourPages.otherGuests, 5..<99)) }
+    func test3Storage() { runTour(TourPages.numbered(TourPages.storage)) }
 }
 
 final class TourVMWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) })) }
+    private var pages: [TourPage] { (0..<8).map { TourPages.vmWizard($0, advanced: true) } }
+    func test1Steps0to3() { runTour(slice(pages, 0..<4)) }
+    func test2Steps4to7() { runTour(slice(pages, 4..<8)) }
 }
 
 final class TourCTWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: true) })) }
+    private var pages: [TourPage] { (0..<8).map { TourPages.ctWizard($0, advanced: true) } }
+    func test1Steps0to3() { runTour(slice(pages, 0..<4)) }
+    func test2Steps4to7() { runTour(slice(pages, 4..<8)) }
 }
 
 final class TourLightPages: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .light }
-    func testTour() {
-        runTour(TourPages.numbered(TourPages.homeAndSettings + TourPages.datacenterAndTasks + TourPages.overviewAndNodes
-            + TourPages.nodeTools + TourPages.guestVM + TourPages.guestSheets + TourPages.otherGuests + TourPages.storage))
+    private var pages: [TourPage] {
+        TourPages.homeAndSettings + TourPages.datacenterAndTasks + TourPages.overviewAndNodes + TourPages.nodeTools
+            + TourPages.guestVM + TourPages.guestSheets + TourPages.otherGuests + TourPages.storage
     }
+    func test1() { runTour(slice(pages, 0..<23)) }
+    func test2() { runTour(slice(pages, 23..<99)) }
 }
 
 final class TourLightWizards: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .light }
-    func testTour() {
-        runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) } + (0..<8).map { TourPages.ctWizard($0, advanced: true) }
-            + TourPages.lightExtra))
+    func test1Advanced() {
+        runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) } + (0..<8).map { TourPages.ctWizard($0, advanced: true) }))
     }
+    func test2Basic() { runTour(TourPages.numbered(TourPages.lightExtra)) }
 }

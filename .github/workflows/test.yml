@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       shards:
-        description: 'Shards to run, space separated (empty = all): shots tour-1 tour-2 tour-3 tour-4 tour-5'
+        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-7 (see scripts/ci-plan.py)'
         required: false
         default: ''
       only:
@@ -57,7 +57,7 @@ jobs:
     name: Test (${{ matrix.shard }})
     needs: plan
     runs-on: macos-latest
-    timeout-minutes: 110
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
