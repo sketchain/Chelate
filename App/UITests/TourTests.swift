@@ -357,13 +357,14 @@ class TourTestCase: ScreenshotTestCase {
         return "\(parts[0])|\(parts[1])|\(name)"
     }
 
-    /// Tour order within a viewport: 0 the rest, 1 deletes and text fields (a keyboard that
-    /// stays up covers the controls below its field), 2 closes the page.
+    /// Tour order within a viewport: 0 the rest, 1 text fields (a keyboard that stays up covers
+    /// the controls below its field), 2 deletes (they take the row's fields with them), 3 closes
+    /// the page. A terminal's text view stays 0: its keys only show while it has the keyboard.
     static func rank(_ control: TourControl) -> Int {
-        if control.type == .button, ["完成", "取消", "关闭", "Done", "Cancel", "Close"].contains(control.label) { return 2 }
-        if [.textField, .secureTextField, .textView].contains(control.type) { return 1 }
+        if control.type == .button, ["完成", "取消", "关闭", "Done", "Cancel", "Close"].contains(control.label) { return 3 }
+        if [.textField, .secureTextField].contains(control.type) { return 1 }
         let id = control.key.split(separator: "|", omittingEmptySubsequences: false).dropFirst().first.map(String.init) ?? ""
-        if ["删除", "移除", "清除", "Delete", "Remove", "Clear"].contains(control.label) || id.contains("remove") || id.contains("delete") { return 1 }
+        if ["删除", "移除", "清除", "Delete", "Remove", "Clear"].contains(control.label) || id.contains("remove") || id.contains("delete") { return 2 }
         return 0
     }
 
@@ -726,7 +727,7 @@ class TourTestCase: ScreenshotTestCase {
             // come after the rest of their viewport: either takes the other controls away.
             let open = screen.controls.filter { $0.enabled && !done.contains($0.key) }
                 .enumerated().sorted { (Self.rank($0.element), $0.offset) < (Self.rank($1.element), $1.offset) }.map(\.element)
-            if let first = open.first, Self.rank(first) == 2, viewport < 14, scrollDown(screen) {
+            if let first = open.first, Self.rank(first) == 3, viewport < 14, scrollDown(screen) {
                 viewport += 1
                 scrolls += 1
                 shot("v\(viewport)-base")
@@ -862,7 +863,11 @@ class TourTestCase: ScreenshotTestCase {
                 outcome = "menu [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
                 // A picker shows its value ("压缩、ZSTD（快且好）"): picking another one changes the page.
                 openedMenu = fresh.contains { control.label.hasSuffix("、\($0.label)") }
-                exploreMenu(control, items: Array(fresh.prefix(12)), baseline: beforeKeys, isMenu: openedMenu, page: page, done: &done)
+                // Rows with the same menu (下载 / 复制链接 on every template): its options are toured once.
+                let items = openedMenu ? fresh : fresh.filter { !done.contains($0.key) }
+                if !items.isEmpty {
+                    exploreMenu(control, items: Array(items.prefix(12)), baseline: beforeKeys, isMenu: openedMenu, page: page, done: &done)
+                }
             } else if navChanged {
                 outcome = "opened \"\(after.frontNavTitle)\""
             } else if !fresh.isEmpty && !isAt(last) && !stepBar {
@@ -907,7 +912,15 @@ class TourTestCase: ScreenshotTestCase {
             shot("\(control.slug)-opt-\(item.slug)")
             guard isMenu, page.maxControls > 0 else { continue }
             menuState[menu] = item.label
-            for shown in capture().controls where !baseline.contains(shown.key) && seen[shown.key] == nil {
+            let now = capture().controls
+            let nowKeys = Set(now.map(\.key))
+            let gone = baseline.filter { !nowKeys.contains($0) }.compactMap { seen[$0] }
+            for shown in now where !baseline.contains(shown.key) && seen[shown.key] == nil {
+                // The same row relabelled by the choice (the disk scsi2 becoming ide0): already toured.
+                if gone.contains(where: { $0.type == shown.type && abs($0.frame.midY - shown.frame.midY) < 4 && abs($0.frame.minX - shown.frame.minX) < 4 }) {
+                    done.insert(shown.key)
+                    continue
+                }
                 // The opener (or another picker of the page) now showing a different value.
                 if shown.key != Self.menuKey(shown), seen.values.contains(where: { Self.menuKey($0) == Self.menuKey(shown) }) {
                     done.insert(shown.key)
@@ -1121,11 +1134,11 @@ enum TourPages {
         page("syslog", [home, overview, node("pve"), step("syslog", .id("syslog-list")) { $0.tapID("node-syslog") }]),
         page("updates", [home, overview, node("pve"), step("updates", .id("apt-package")) { $0.tapID("node-updates") }]),
         page("node-firewall", [home, overview, node("pve"), step("firewall", .id("firewall-enable")) { $0.tapButton("防火墙") }]),
-        page("node-shell", [home, overview, node("pve"), step("shell", .gone("node-charts")) { $0.tapButton("Shell") }], max: 25),
+        page("node-shell", [home, overview, node("pve"), step("shell", .gone("node-charts")) { $0.tapButton("Shell") }], max: 60),
     ]
 
     static let guestVM: [TourPage] = [
-        page("guest-100", [home, overview, guest(100)], max: 120),
+        page("guest-100", [home, overview, guest(100)], max: 120, budget: 900),
         page("guest-100-charts", [home, overview, guest(100), step("charts", .id("chart-cpu")) { $0.tapID("guest-charts") }]),
         page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-processor")) { $0.tapID("guest-hardware") }]),
         page("guest-100-config", [home, overview, guest(100), step("config", .nav("配置")) { $0.tapButton("配置") }]),
