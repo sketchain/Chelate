@@ -102,6 +102,11 @@ final class AppSettings {
             let name = "org.sketchain.chelate.demo-settings"
             UserDefaults().removePersistentDomain(forName: name)
             store = UserDefaults(suiteName: name) ?? .standard
+            // UI tests pass `-ChelateDemoTheme dark`, since the simulator's own appearance
+            // doesn't always reach parallel test clones.
+            if let theme = UserDefaults.standard.string(forKey: "ChelateDemoTheme") {
+                store.set(theme, forKey: Key.theme)
+            }
         } else {
             store = .standard
         }

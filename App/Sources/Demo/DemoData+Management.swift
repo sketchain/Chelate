@@ -45,6 +45,9 @@ extension DemoData {
             ["storage": "local-zfs", "type": "zfspool", "content": "images,rootdir", "active": 1, "enabled": 1, "shared": 0,
              "total": 1.72 * 1024 * gib, "used": 412 * gib, "avail": 1.3 * 1024 * gib,
              "formats": ["supported": ["raw", "subvol"], "default": "raw"]],
+            ["storage": "nas", "type": "nfs", "content": "images,rootdir,backup", "active": 1, "enabled": 1, "shared": 1,
+             "total": 7.2 * 1024 * gib, "used": 3.1 * 1024 * gib, "avail": 4.1 * 1024 * gib,
+             "formats": ["supported": ["raw", "qcow2", "vmdk"], "default": "qcow2"]],
         ]
         guard let content, !content.isEmpty else { return list }
         return list.filter { ($0["content"] as? String ?? "").split(separator: ",").contains { String($0) == content } }
