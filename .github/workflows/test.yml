@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       shards:
-        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-7 (see scripts/ci-plan.py)'
+        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-8 (see scripts/ci-plan.py)'
         required: false
         default: ''
       only:

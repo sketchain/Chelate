@@ -19,11 +19,12 @@ import re
 TOURS = {
     "tour-1": ["TourHomeSettings", "TourGuestSheets"],
     "tour-2": ["TourOverviewNodes"],
-    "tour-3": ["TourOtherGuestsStorage", "TourGuestVM"],
+    "tour-3": ["TourGuestVM", "TourStorage"],
     "tour-4": ["TourVMWizard"],
     "tour-5": ["TourCTWizard"],
     "tour-6": ["TourLightPages"],
     "tour-7": ["TourLightWizards"],
+    "tour-8": ["TourOtherGuests"],
 }
 SHARDS = {"shots": " ".join(f"-skip-testing:ChelateUITests/{t}" for tours in TOURS.values() for t in tours)}
 SHARDS.update({name: " ".join(f"-only-testing:ChelateUITests/{t}" for t in tours) for name, tours in TOURS.items()})

@@ -36,7 +36,7 @@ struct TourStep {
 struct TourPage {
     let name: String
     let steps: [TourStep]
-    var maxControls = 60
+    var maxControls = 100
     /// Extra gestures (long press, swipe actions) run after the tap tour, on the page at rest.
     var extras: ((TourTestCase, TourPage) -> Void)?
 }
@@ -117,7 +117,8 @@ class TourTestCase: ScreenshotTestCase {
             currentPage = page
             log = ["# \(page.name) (\(appearanceSuffix), \(crawl ? "full tour" : "base only"))"]
             let pageStart = Date()
-            if reach(page) {
+            // One retry: a launch can stall on a step now and then.
+            if reach(page) || reach(page) {
                 let rest = capture()
                 pageNavTitle = rest.frontNavTitle
                 pageNavFrame = rest.frontNavFrame
@@ -227,8 +228,12 @@ class TourTestCase: ScreenshotTestCase {
     func restore(_ page: TourPage) -> String {
         guard let last = page.steps.last?.marker else { return "none" }
         var how: [String] = []
-        for attempt in 0..<5 {
+        var keyboardTries = 0
+        for attempt in 0..<6 {
             let screen = capture()
+            // A sheet (or a menu) over the page: the page's marker is still in the tree below it.
+            let covered = !pageNavTitle.isEmpty
+                && (screen.frontNavTitle != pageNavTitle || screen.frontNavFrame.minY > pageNavFrame.minY + 20)
             if screen.hasAlert {
                 let cancel = screen.alertButtons.first { ["取消", "继续编辑", "好", "关闭", "Cancel", "OK", "不允许", "Don’t Allow"].contains($0.label) }
                     ?? screen.alertButtons.last
@@ -240,12 +245,29 @@ class TourTestCase: ScreenshotTestCase {
                 }
             }
             if screen.hasKeyboard {
+                // Some pages keep a keyboard up (a terminal, a multi-line field that takes Return):
+                // after two tries, a keyboard over the page at rest is fine.
+                if keyboardTries >= 2 && !covered && isAt(last) {
+                    how.append("keyboard stays")
+                    return how.joined(separator: ",")
+                }
+                keyboardTries += 1
                 dismissKeyboard()
                 how.append("keyboard")
                 continue
             }
-            if isAt(last) {
+            if isAt(last) && !covered {
                 return how.isEmpty ? "in place" : how.joined(separator: ",")
+            }
+            // A wizard on another step (its step bar was tapped): jump back with the step bar.
+            if !covered, let target = Self.wizardStep(last), !isAt(.step(target)) {
+                let button = element("wizard-step-\(target)")
+                if frameOf(button) != nil && button.isEnabled {
+                    tapCenter(button)
+                    pause(0.8)
+                    how.append("step bar")
+                    continue
+                }
             }
             // A step further up the path is showing: replay the rest (then the scroll position).
             if let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
@@ -266,6 +288,10 @@ class TourTestCase: ScreenshotTestCase {
                     swipeSheetDown(screen)
                     how.append("swipe down")
                 }
+            } else if screen.frontNavTitle.isEmpty && !pageNavTitle.isEmpty {
+                // A menu or picker list over the bar: tap outside it.
+                neutralTap(screen)
+                how.append("neutral tap")
             } else if elsewhere && visible(back) {
                 tapCenter(back)
                 how.append("back")
@@ -402,7 +428,7 @@ class TourTestCase: ScreenshotTestCase {
             if node.identifier == "BackButton" { continue }
             if frame.width * frame.height > windowArea * 0.5 { continue }
             let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
-            let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(label)"
+            let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(Self.keyLabel(label, identifier: node.identifier))"
             let ordinal = counts[base, default: 0]
             counts[base] = ordinal + 1
             let key = ordinal == 0 ? base : "\(base)#\(ordinal)"
@@ -423,6 +449,26 @@ class TourTestCase: ScreenshotTestCase {
             }
         }
         return screen
+    }
+
+    /// The label part of a control's key. Clock times (the demo data moves with the clock) and
+    /// stepper values change while the tour runs and must not make the same control look new.
+    static func keyLabel(_ label: String, identifier: String) -> String {
+        var text = label.replacingOccurrences(of: #"\d{1,2}:\d{2}(:\d{2})?"#, with: "hh:mm", options: .regularExpression)
+        if identifier == "Increment" || identifier == "Decrement" {
+            // "核心、6, 增量" → "核心, 增量"
+            text = text.replacingOccurrences(of: #"、[^,]*,"#, with: ",", options: .regularExpression)
+        }
+        return text
+    }
+
+    /// The wizard step a page rests on, if it is a wizard page.
+    static func wizardStep(_ marker: TourMarker) -> Int? {
+        switch marker {
+        case .step(let index): return index
+        case .all(let markers): return markers.lazy.compactMap(wizardStep).first
+        default: return nil
+        }
     }
 
     static func typeName(_ type: XCUIElement.ElementType) -> String {
@@ -523,6 +569,7 @@ class TourTestCase: ScreenshotTestCase {
         var disabled = Set<String>()
         var tapped = 0
         var viewport = 0
+        var secondPass = false
         let deadline = min(Date().addingTimeInterval(pageBudget), testEnd)
         shot("v0-base")
         pageLoop: while true {
@@ -532,7 +579,8 @@ class TourTestCase: ScreenshotTestCase {
                 break pageLoop
             }
             let screen = capture()
-            for control in screen.controls {
+            // A page with a cap of 0 only runs its extras; its controls are toured elsewhere.
+            for control in screen.controls where page.maxControls > 0 {
                 seen[control.key] = control
                 if !control.enabled { disabled.insert(control.key) }
             }
@@ -546,11 +594,25 @@ class TourTestCase: ScreenshotTestCase {
                 handle(control, screen: screen, page: page, done: &done)
                 continue
             }
-            guard viewport < 14, scrollDown(screen) else { break }
-            viewport += 1
-            scrolls += 1
-            shot("v\(viewport)-base")
-            note("viewport \(viewport)")
+            if viewport < 14, scrollDown(screen) {
+                viewport += 1
+                scrolls += 1
+                shot("v\(viewport)-base")
+                note("viewport \(viewport)")
+                continue
+            }
+            // A tap can change the page's state for good (a segmented control, a stepper) so that
+            // controls seen earlier are gone: one more pass from a fresh start of the page.
+            let missing = seen.keys.contains { !done.contains($0) && !disabled.contains($0) }
+            guard missing, !secondPass, Date() < deadline else { break }
+            secondPass = true
+            note("second pass (fresh start)")
+            scrolls = 0
+            viewport = 0
+            guard reach(page) else {
+                note("  ! could not reach the page again")
+                break
+            }
         }
         if let extras = page.extras {
             if scrolls > 0 {
@@ -606,13 +668,17 @@ class TourTestCase: ScreenshotTestCase {
             let fresh = after.allControls.filter { !beforeKeys.contains($0.key) && $0.enabled }
             let last = page.steps.last!.marker
             // A menu or picker list covers the bar: no title, new controls (not a page).
-            let menu = after.frontNavTitle.isEmpty && !fresh.isEmpty
-            if menu {
+            // The wizard's step bar and buttons move to another step (each step is a page of its own).
+            let stepBar = control.key.contains("|wizard-")
+            let menu = !stepBar && after.frontNavTitle.isEmpty && !fresh.isEmpty
+            if stepBar {
+                outcome = "wizard step changed"
+            } else if menu {
                 outcome = "menu [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
                 exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
             } else if navChanged {
                 outcome = "opened \"\(after.frontNavTitle)\""
-            } else if !fresh.isEmpty && !isAt(last) {
+            } else if !fresh.isEmpty && !isAt(last) && !stepBar {
                 outcome = "popup [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
                 exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
             } else if !fresh.isEmpty {
@@ -685,9 +751,10 @@ class TourTestCase: ScreenshotTestCase {
     func tapID(_ identifier: String, until marker: TourMarker) {
         for _ in 0..<3 {
             let target = element(identifier)
-            if target.waitForExistence(timeout: 6) {
+            // Scrolls to it first: rows of a lazy list below the fold are not in the tree yet.
+            if bringIntoView(target) {
                 waitUntilStill(target)
-                tapElement(target)
+                tapCenter(target)
             }
             if waitFor(marker, timeout: 6) { return }
         }
@@ -814,7 +881,7 @@ enum TourPages {
     // The firewall row is the last one and can sit below the fold (unloaded), so go by the title.
     static let datacenter = step("datacenter", .nav("数据中心")) { $0.tapID("home-datacenter") }
 
-    static func page(_ name: String, _ steps: [TourStep], max: Int = 60, extras: ((TourTestCase, TourPage) -> Void)? = nil) -> TourPage {
+    static func page(_ name: String, _ steps: [TourStep], max: Int = 100, extras: ((TourTestCase, TourPage) -> Void)? = nil) -> TourPage {
         TourPage(name: name, steps: steps, maxControls: max, extras: extras)
     }
 
@@ -838,7 +905,7 @@ enum TourPages {
     ]
 
     static let overviewAndNodes: [TourPage] = [
-        page("overview", [home, overview], max: 40),
+        page("overview", [home, overview], max: 100),
         page("node-pve", [home, overview, node("pve")]),
         page("node-pve2", [home, overview, node("pve2")]),
         page("node-charts", [home, overview, node("pve"), step("charts", .id("chart-cpu")) { $0.tapID("node-charts") }]),
@@ -853,7 +920,7 @@ enum TourPages {
     ]
 
     static let guestVM: [TourPage] = [
-        page("guest-100", [home, overview, guest(100)], max: 70),
+        page("guest-100", [home, overview, guest(100)], max: 120),
         page("guest-100-charts", [home, overview, guest(100), step("charts", .id("chart-cpu")) { $0.tapID("guest-charts") }]),
         page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
         page("guest-100-config", [home, overview, guest(100), step("config", .nav("配置")) { $0.tapButton("配置") }]),
@@ -869,7 +936,7 @@ enum TourPages {
         page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now", until: .id("backup-start")) }]),
         page("restore", [home, overview, guest(100), step("restore", .id("restore-start")) { $0.tapID("backup-row", until: .id("restore-start")) }]),
         page("backups-menu", [home, overview, guest(100)], max: 0) { tour, page in
-            tour.longPressMenu("backup-row", page: page, items: ["删除"])
+            tour.longPressMenu("backup-row", page: page, items: ["恢复…", "删除备份"])
         },
         page("clone", [home, overview, guest(100), step("clone", .id("clone-start")) { $0.tapID("guest-clone") }]),
         page("migrate", [home, overview, guest(100), step("migrate", .id("migrate-start")) { $0.tapID("guest-migrate") }]),
@@ -884,11 +951,11 @@ enum TourPages {
     ]
 
     static let otherGuests: [TourPage] = [
-        page("guest-101", [home, overview, guest(101)], max: 45),
-        page("guest-200", [home, overview, guest(200)], max: 45),
-        page("guest-201", [home, overview, guest(201)], max: 45),
-        page("guest-9000", [home, overview, guest(9000)], max: 45),
-        page("guest-9001", [home, overview, guest(9001)], max: 45),
+        page("guest-101", [home, overview, guest(101)], max: 90),
+        page("guest-200", [home, overview, guest(200)], max: 90),
+        page("guest-201", [home, overview, guest(201)], max: 90),
+        page("guest-9000", [home, overview, guest(9000)], max: 90),
+        page("guest-9001", [home, overview, guest(9001)], max: 90),
         page("guest-200-hardware", [home, overview, guest(200), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
         page("vnc-100", [home, overview, guest(100), step("vnc", .gone("guest-charts")) { $0.tapButton("图形控制台（VNC）") }], max: 20),
         page("console-200", [home, overview, guest(200), step("console", .gone("guest-charts")) { $0.tapButton("控制台") }], max: 20),
@@ -1001,7 +1068,8 @@ final class TourOverviewNodes: TourTestCase {
 
 final class TourGuestVM: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func testTour() { runTour(TourPages.numbered(TourPages.guestVM)) }
+    func test1Guest100() { runTour(slice(TourPages.guestVM, 0..<1)) }
+    func test2GuestPages() { runTour(slice(TourPages.guestVM, 1..<99)) }
 }
 
 final class TourGuestSheets: TourTestCase {
@@ -1010,11 +1078,18 @@ final class TourGuestSheets: TourTestCase {
     func test2() { runTour(slice(TourPages.guestSheets, 5..<99)) }
 }
 
-final class TourOtherGuestsStorage: TourTestCase {
+final class TourOtherGuests: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
-    func test1Guests() { runTour(slice(TourPages.otherGuests, 0..<5)) }
-    func test2Guests() { runTour(slice(TourPages.otherGuests, 5..<99)) }
-    func test3Storage() { runTour(TourPages.numbered(TourPages.storage)) }
+    func test1() { runTour(slice(TourPages.otherGuests, 0..<2)) }
+    func test2() { runTour(slice(TourPages.otherGuests, 2..<4)) }
+    func test3() { runTour(slice(TourPages.otherGuests, 4..<6)) }
+    func test4() { runTour(slice(TourPages.otherGuests, 6..<99)) }
+}
+
+final class TourStorage: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func test1() { runTour(slice(TourPages.storage, 0..<2)) }
+    func test2() { runTour(slice(TourPages.storage, 2..<99)) }
 }
 
 final class TourVMWizard: TourTestCase {
