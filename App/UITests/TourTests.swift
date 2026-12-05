@@ -85,6 +85,10 @@ class TourTestCase: ScreenshotTestCase {
     /// Seconds the whole test may run before the remaining pages are skipped (listed as problems),
     /// so it ends well inside `executionTimeAllowance`.
     var testBudget: TimeInterval = 2400
+    /// Hard stop for taps on the current page: a page that starts just under `testBudget` would
+    /// otherwise run on for up to `pageBudget` and hit `executionTimeAllowance` (the test then
+    /// fails as timed out instead of reporting the rest as not covered).
+    private var testEnd = Date.distantFuture
 
     override func setUp() {
         continueAfterFailure = true
@@ -101,6 +105,7 @@ class TourTestCase: ScreenshotTestCase {
         XCTExpectFailure("tour problems are reported, not gating", options: .nonStrict())
         XCUIDevice.shared.appearance = appearance
         let started = Date()
+        testEnd = started.addingTimeInterval(min(testBudget + pageBudget, executionTimeAllowance - 300))
         for (index, page) in pages {
             if Date().timeIntervalSince(started) > testBudget {
                 problems.append("\(page.name): skipped, test time budget reached")
@@ -515,7 +520,7 @@ class TourTestCase: ScreenshotTestCase {
         var disabled = Set<String>()
         var tapped = 0
         var viewport = 0
-        let deadline = Date().addingTimeInterval(pageBudget)
+        let deadline = min(Date().addingTimeInterval(pageBudget), testEnd)
         shot("v0-base")
         pageLoop: while true {
             if Date() > deadline {

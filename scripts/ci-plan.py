@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Picks the UI test shards for a run of .github/workflows/test.yml.
+
+Prints `matrix=<json>` and `shards=<names>` for $GITHUB_OUTPUT.
+
+Every shard runs by default (a full run takes about two hours). While fixing a few tests, run
+only what is needed, then do one full run before merging:
+  - Actions → "Test widget variant" → Run workflow, inputs `shards` (e.g. "tour-4") and/or
+    `only` (e.g. "ChelateUITests/TourCTWizard ChelateUITests/ScreenshotTests/testCTWizardScreenshots");
+  - or a line in the pushed head commit's message:
+        CI-Shards: tour-4
+        CI-Only: ChelateUITests/TourCTWizard
+`only` runs just the named tests, in one shard called "only".
+"""
+import json
+import os
+import re
+
+TOURS = {
+    "tour-1": ["TourHomeSettings", "TourOverviewNodes"],
+    "tour-2": ["TourGuestVM", "TourGuestSheets"],
+    "tour-3": ["TourOtherGuestsStorage", "TourLightPages"],
+    "tour-4": ["TourVMWizard", "TourCTWizard"],
+    "tour-5": ["TourLightWizards"],
+}
+SHARDS = {"shots": " ".join(f"-skip-testing:ChelateUITests/{t}" for tours in TOURS.values() for t in tours)}
+SHARDS.update({name: " ".join(f"-only-testing:ChelateUITests/{t}" for t in tours) for name, tours in TOURS.items()})
+
+
+def from_message(key):
+    match = re.search(rf"^{key}:\s*(.+)$", os.environ.get("MSG", ""), re.MULTILINE | re.IGNORECASE)
+    return match.group(1).strip() if match else ""
+
+
+def main():
+    shards = (os.environ.get("INPUT_SHARDS", "").strip() or from_message("CI-Shards")).replace(",", " ").split()
+    only = (os.environ.get("INPUT_ONLY", "").strip() or from_message("CI-Only")).replace(",", " ").split()
+
+    if only:
+        tests = [t if t.startswith("ChelateUITests/") or t.startswith("ChelateTests/") else f"ChelateUITests/{t}"
+                 for t in only]
+        include = [{"shard": "only", "select": " ".join(f"-only-testing:{t}" for t in tests)}]
+    else:
+        unknown = [s for s in shards if s not in SHARDS]
+        if unknown:
+            raise SystemExit(f"unknown shards {unknown}; known: {list(SHARDS)}")
+        include = [{"shard": name, "select": SHARDS[name]} for name in (shards or SHARDS)]
+
+    print("matrix=" + json.dumps({"include": include}))
+    print("shards=" + " ".join(entry["shard"] for entry in include))
+
+
+if __name__ == "__main__":
+    main()
