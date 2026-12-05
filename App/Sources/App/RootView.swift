@@ -270,7 +270,17 @@ struct ServerDetailStack: View {
         case .storage(let node, let storage):
             StorageDetailView(connection: connection, node: node, storage: storage)
         case .hardware(let guest):
-            HardwareView(connection: connection, guest: guest)
+            if guest.type == .qemu {
+                VMHardwarePage(connection: connection, guest: guest)
+            } else {
+                CTResourcesPage(connection: connection, guest: guest)
+            }
+        case .options(let guest):
+            if guest.type == .qemu {
+                VMOptionsView(connection: connection, guest: guest)
+            } else {
+                CTOptionsView(connection: connection, guest: guest)
+            }
         case .syslog(let node):
             SyslogView(connection: connection, node: node)
         case .aptUpdates(let node):

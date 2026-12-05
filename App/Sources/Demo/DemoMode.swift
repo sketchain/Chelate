@@ -20,6 +20,7 @@ enum DemoMode {
 final class DemoTransport: HTTPTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var startedTasks: [String: DemoData.StartedTask] = [:]
+    private let configs = DemoConfigStore()
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         guard let url = request.url else { throw PVEError.invalidEndpoint }
@@ -94,7 +95,7 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
                 return ok(status)
             }
             if let c = match("nodes/*/*/*/config", parts) {
-                return ok(DemoData.guestConfig(type: c[1], vmid: Int(c[2]) ?? 0))
+                return ok(configs.config(type: c[1], vmid: Int(c[2]) ?? 0))
             }
             if match("nodes/*/*/*/snapshot", parts) != nil { return ok(DemoData.snapshots()) }
             if let c = match("nodes/*/storage/*/status", parts) {
@@ -110,6 +111,18 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         }
 
         if method == "POST" {
+            if let c = match("nodes/*/*/*/config", parts) {
+                configs.update(type: c[1], vmid: Int(c[2]) ?? 0, form: query)
+                return ok(start(node: c[0], type: "qmconfig", id: c[2]))
+            }
+            if let c = match("nodes/*/qemu/*/move_disk", parts) {
+                configs.move(type: "qemu", vmid: Int(c[1]) ?? 0, key: query["disk"] ?? "", storage: query["storage"] ?? "", deleteSource: query["delete"] == "1")
+                return ok(start(node: c[0], type: "qmmove", id: c[1]))
+            }
+            if let c = match("nodes/*/lxc/*/move_volume", parts) {
+                configs.move(type: "lxc", vmid: Int(c[1]) ?? 0, key: query["volume"] ?? "", storage: query["storage"] ?? "", deleteSource: query["delete"] == "1")
+                return ok(start(node: c[0], type: "move_volume", id: c[1]))
+            }
             if let c = match("nodes/*/vzdump", parts) {
                 return ok(start(node: c[0], type: "vzdump", id: query["vmid"] ?? "100"))
             }
@@ -159,9 +172,14 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         }
         if method == "PUT" {
             if let c = match("nodes/*/*/*/resize", parts) {
+                configs.resize(type: c[1], vmid: Int(c[2]) ?? 0, disk: query["disk"] ?? "", size: query["size"] ?? "")
                 return ok(start(node: c[0], type: "resize", id: c[2]))
             }
-            // Config, notes and firewall changes are accepted and forgotten.
+            if let c = match("nodes/*/*/*/config", parts) {
+                configs.update(type: c[1], vmid: Int(c[2]) ?? 0, form: query)
+                return ok(NSNull())
+            }
+            // Notes and firewall changes are accepted and forgotten.
             return ok(NSNull())
         }
         return notFound
@@ -201,7 +219,8 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         if match("nodes/*/replication", parts) != nil { return ok(DemoData.replicationStatus()) }
         if match("nodes/*/firewall/options", parts) != nil { return ok(DemoData.firewallOptions(scope: "node")) }
         if match("nodes/*/firewall/rules", parts) != nil { return ok(DemoData.firewallRules(scope: "node")) }
-        if let c = match("nodes/*/*/*/pending", parts) { return ok(DemoData.pending(type: c[1], vmid: Int(c[2]) ?? 0)) }
+        if let c = match("nodes/*/*/*/pending", parts) { return ok(configs.pending(type: c[1], vmid: Int(c[2]) ?? 0)) }
+        if match("nodes/*/capabilities/qemu/machines", parts) != nil { return ok(DemoData.machineVersions()) }
         if match("nodes/*/*/*/firewall/options", parts) != nil { return ok(DemoData.firewallOptions(scope: "guest")) }
         if match("nodes/*/*/*/firewall/rules", parts) != nil { return ok(DemoData.firewallRules(scope: "guest")) }
         if let c = match("nodes/*/*/*/migrate", parts) { return ok(DemoData.migrationCheck(vmid: Int(c[2]) ?? 0)) }
