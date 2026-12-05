@@ -357,9 +357,11 @@ class TourTestCase: ScreenshotTestCase {
         return "\(parts[0])|\(parts[1])|\(name)"
     }
 
-    /// Tour order within a viewport: 0 the rest, 1 deletes, 2 closes the page.
+    /// Tour order within a viewport: 0 the rest, 1 deletes and text fields (a keyboard that
+    /// stays up covers the controls below its field), 2 closes the page.
     static func rank(_ control: TourControl) -> Int {
         if control.type == .button, ["完成", "取消", "关闭", "Done", "Cancel", "Close"].contains(control.label) { return 2 }
+        if [.textField, .secureTextField, .textView].contains(control.type) { return 1 }
         let id = control.key.split(separator: "|", omittingEmptySubsequences: false).dropFirst().first.map(String.init) ?? ""
         if ["删除", "移除", "清除", "Delete", "Remove", "Clear"].contains(control.label) || id.contains("remove") || id.contains("delete") { return 1 }
         return 0
