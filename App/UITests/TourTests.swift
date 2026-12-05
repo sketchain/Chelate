@@ -460,6 +460,7 @@ class TourTestCase: ScreenshotTestCase {
         var navBars: [XCUIElementSnapshot] = []
         var chrome: [CGRect] = []
         var overlays: [CGRect] = []
+        var searchBars: [CGRect] = []
         var leaves: [(XCUIElementSnapshot, Bool)] = []   // (element, inside alert)
         var fingerprint: [String] = []
 
@@ -485,6 +486,7 @@ class TourTestCase: ScreenshotTestCase {
             }
             if type == .navigationBar { navBars.append(node) }
             if type == .toolbar || type == .tabBar { chrome.append(node.frame) }
+            if type == .searchField { searchBars.append(node.frame) }
             if ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier) { overlays.append(node.frame) }
             let alert = inAlert || type == .alert
             if type == .alert && screen.alertTitle.isEmpty {
@@ -518,6 +520,10 @@ class TourTestCase: ScreenshotTestCase {
 
         // Duplicate keys get an ordinal in reading order.
         let sorted = leaves.sorted { ($0.0.frame.minY, $0.0.frame.minX) < ($1.0.frame.minY, $1.0.frame.minX) }
+        // The system edit menu over a focused field (paste, autofill, its page arrows) is not the app's.
+        let editMenuItems: Set<String> = ["粘贴", "自动填充", "拷贝", "剪切", "全选", "选择", "前进", "返回",
+                                          "Paste", "AutoFill", "Copy", "Cut", "Select All", "Select", "Forward", "Back"]
+        let editMenu = screen.hasKeyboard && leaves.contains { ["粘贴", "自动填充", "Paste", "AutoFill"].contains($0.0.label) }
         var counts: [String: Int] = [:]
         let windowArea = screen.window.width * screen.window.height
         for (node, inAlert) in sorted {
@@ -526,6 +532,7 @@ class TourTestCase: ScreenshotTestCase {
             if node.identifier == "BackButton" { continue }
             if frame.width * frame.height > windowArea * 0.5 { continue }
             let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
+            if editMenu, node.elementType == .button, node.identifier.isEmpty, editMenuItems.contains(label) { continue }
             // Candidates of the system Chinese keyboard ("一, 一二三的一", and punctuation such as
             // "！" whose label is its identifier) are not the app's.
             if node.elementType == .cell, !node.identifier.isEmpty,
@@ -549,7 +556,10 @@ class TourTestCase: ScreenshotTestCase {
             let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
             let fits = frame.minY >= top - 2 && frame.maxY <= bottom + 2 && (isOverlay || frame.maxY <= overlayTop + 2)
             let tall = frame.height > (bottom - top) * 0.8 && frame.midY > top && frame.midY < bottom
-            if inFrontNav || fits || tall {
+            // A row scrolled under a floating search bar: a tap there lands on the search field.
+            let underSearch = node.elementType != .searchField
+                && searchBars.contains { $0.width > 0 && $0.insetBy(dx: 0, dy: 2).intersects(frame) && !$0.contains(frame) }
+            if (inFrontNav || fits || tall) && !underSearch {
                 screen.controls.append(control)
             }
         }
@@ -839,7 +849,9 @@ class TourTestCase: ScreenshotTestCase {
             // Only right by the field: focusing it can also scroll other rows into view.
             let fieldY = after.controls.first(where: { $0.key == control.key })?.frame.midY ?? control.frame.midY
             let suggestions = after.controls.filter {
-                !beforeKeys.contains($0.key) && $0.enabled && $0.type == .button && Self.rank($0) == 0
+                // New with the focus, or already showing (a keyboard kept up earlier) but not tapped yet.
+                (!beforeKeys.contains($0.key) || !done.contains($0.key)) && $0.key != control.key
+                    && $0.enabled && $0.type == .button && Self.rank($0) == 0
                     && !$0.key.contains("Overflow") && !$0.label.contains("、") && abs($0.frame.midY - fieldY) < 160
             }
             if !suggestions.isEmpty {
@@ -971,9 +983,12 @@ class TourTestCase: ScreenshotTestCase {
             // Scrolls to it first: rows of a lazy list below the fold are not in the tree yet.
             if bringIntoView(target) {
                 waitUntilStill(target)
+                // A button that waits on loaded data (e.g. permissions) ignores taps until enabled.
+                let enabled = NSPredicate(format: "isEnabled == true")
+                _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: enabled, object: target)], timeout: 8)
                 tapCenter(target)
             }
-            if waitFor(marker, timeout: 6) { return }
+            if waitFor(marker, timeout: 8) { return }
         }
     }
 
