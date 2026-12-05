@@ -1,0 +1,33 @@
+# guest-100 (dark, full tour)
+002 cell|| → no change · restore: in place · 2.4s
+003 cell||#1 → no change · restore: in place · 2.8s
+004 cell||#2 → no change · restore: in place · 7.2s
+005 cell||#3 → no change · restore: in place · 9.5s
+006 cell||#4 → no change · restore: in place · 7.4s
+007 cell||#5 → no change · restore: in place · 3.3s
+008 cell||#6 → no change · restore: in place · 3.8s
+009 cell||#7 → no change · restore: in place · 6.2s
+010 cell||#8 → no change · restore: in place · 4.1s
+013 button||关机 → alert "关机" [取消 | 关机] · restore: swipe down · 21.9s
+016 button||重启 → alert "重启" [取消 | 重启] · restore: swipe down · 24.2s
+019 button||强制停止 → alert "强制停止" [取消 | 强制停止] · restore: swipe down · 24.1s
+022 button||暂停 → alert "暂停" [取消 | 暂停] · restore: swipe down · 17.2s
+viewport 1
+024 button|guest-charts|监控图表 → opened "监控" · restore: back · 12.1s
+025 button|guest-hardware|硬件 → opened "硬件" · restore: back · 92.9s
+026 button||防火墙 → opened "100 防火墙" · restore: back · 10.4s
+027 button||配置 → opened "配置" · restore: back · 18.3s
+028 button||快照 → opened "快照" · restore: back · 13.0s
+029 button||任务历史 → opened "任务 · 100" · restore: back · 8.7s
+viewport 2
+031 button||图形控制台（VNC） → opened "控制台 · 100" · restore: back · 22.8s
+032 button|backup-now|立即备份 → no change · restore: in place · 6.8s
+033 button|backup-row|2026/12/04 hh:mm、2.00 GiB · local → opened "恢复备份" · restore: back · 14.5s
+034 button|backup-row|2026/11/27 hh:mm、1.90 GiB · local → opened "恢复备份" · restore: back · 17.0s
+viewport 3
+036 button|notes-edit|编辑 → no change · restore: neutral tap,swipe down,neutral tap,relaunch · 55.9s
+037 button|guest-clone|克隆 → opened "克隆 debian-web" · restore: back,swipe down,neutral tap,swipe down,relaunch · 72.6s
+viewport 4
+039 button|guest-migrate|迁移 → opened "迁移 debian-web" · restore: back,swipe down,neutral tap,swipe down,relaunch · 63.5s
+tapped 26 controls; disabled: button|guest-destroy|删除; button|guest-template|转换为模板
+page time 615s

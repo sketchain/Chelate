@@ -1,0 +1,3 @@
+# guest-100-hardware (light, base only)
+viewport 0: 12 controls
+page time 52s

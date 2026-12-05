@@ -1,0 +1,38 @@
+# settings (dark, full tour)
+002 cell|| → no change · restore: in place · 2.1s
+003 button|settings-server-Homelab|Homelab、已信任证书 → opened "Homelab" · restore: back · 4.9s
+004 button||添加服务器 → opened "添加服务器" · restore: back · 6.9s
+005 cell||#1 → no change · restore: in place · 2.3s
+  opt button||5 秒
+  ! menu opener button|settings-auto-refresh|自动刷新、10 秒 gone
+007 button|settings-auto-refresh|自动刷新、10 秒 → menu [5 秒 | 10 秒 | 30 秒 | 60 秒 | 关闭] · restore: in place · 8.6s
+  opt button||5 秒
+  opt button||10 秒
+  ! menu opener button|settings-auto-refresh|自动刷新、5 秒 gone
+010 button|settings-auto-refresh|自动刷新、5 秒 → menu [5 秒 | 10 秒 | 30 秒 | 60 秒 | 关闭] · restore: in place · 14.0s
+  opt button||时
+  opt button||天
+  ! menu opener button||图表默认时间范围、时 gone
+013 button||图表默认时间范围、时 → menu [时 | 天 | 周 | 月 | 年] · restore: in place · 13.7s
+  opt button||时
+  ! menu opener button||图表默认时间范围、天 gone
+015 button||图表默认时间范围、天 → menu [时 | 天 | 周 | 月 | 年] · restore: in place · 7.0s
+016 cell||#2 → no change · restore: in place · 2.1s
+  opt button||跟随系统
+  opt button||浅色
+  ! menu opener button||主题、跟随系统 gone
+019 button||主题、跟随系统 → menu [跟随系统 | 浅色 | 深色] · restore: in place · 13.7s
+  opt button||跟随系统
+  ! menu opener button||主题、浅色 gone
+021 button||主题、浅色 → menu [跟随系统 | 浅色 | 深色] · restore: in place · 7.7s
+022 button||强调色、橙 → no change · restore: in place · 3.4s
+023 button||强调色、蓝 → no change · restore: in place · 2.4s
+024 button||强调色、绿 → no change · restore: in place · 2.2s
+025 button||强调色、紫 → no change · restore: in place · 2.1s
+026 button||强调色、粉 → no change · restore: in place · 2.1s
+027 cell||#3 → no change · restore: in place · 2.1s
+028 switch|| → no change · restore: in place · 4.2s
+029 switch||#1 → no change · restore: in place · 3.0s
+030 cell||#4 → no change · restore: in place · 2.7s
+tapped 20 controls; disabled: 
+page time 124s

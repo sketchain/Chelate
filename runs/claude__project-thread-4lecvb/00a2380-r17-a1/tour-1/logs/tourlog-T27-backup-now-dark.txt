@@ -1,0 +1,48 @@
+# backup-now (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: replay from 3 · 17.9s
+  ! step 3 "backup now" did not arrive
+003 button|backup-start|备份 → opened "任务进度" · restore: swipe down,replay from 3 · 163.3s
+  opt button||local
+005 button||存储、local → menu [local] · restore: in place · 8.8s
+  opt button||快照
+  opt button||挂起
+  ! menu opener button||模式、快照 gone
+008 button||模式、快照 → menu [快照 | 挂起 | 停机] · restore: in place · 14.7s
+  opt button||快照
+  ! menu opener button||模式、挂起 gone
+010 button||模式、挂起 → menu [快照 | 挂起 | 停机] · restore: in place · 7.4s
+011 switch|| → no change · restore: in place · 3.5s
+  opt button||无
+  ! menu opener button||压缩、ZSTD（快且好） gone
+013 button||压缩、ZSTD（快且好） → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 7.5s
+  opt button||无
+  opt button||LZO（快）
+  ! menu opener button||压缩、无 gone
+016 button||压缩、无 → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 16.5s
+  opt button||无
+  ! menu opener button||压缩、LZO（快） gone
+018 button||压缩、LZO（快） → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 9.2s
+  opt button||使用全局设置
+  opt button||使用 sendmail（旧版）
+  ! menu opener button||通知、使用全局设置 gone
+021 button||通知、使用全局设置 → menu [使用全局设置 | 使用 sendmail（旧版） | 无] · restore: in place · 16.4s
+  opt button||使用全局设置
+  ! menu opener button||通知、使用 sendmail（旧版） gone
+023 button||通知、使用 sendmail（旧版） → menu [使用全局设置 | 使用 sendmail（旧版） | 无] · restore: in place · 8.2s
+024 switch||#1 → revealed 4 controls · restore: in place · 4.9s
+025 cell|| → no change · restore: in place · 3.2s
+026 cell||#1 → no change · restore: in place · 2.8s
+027 cell||#2 → no change · restore: in place · 2.7s
+028 cell||#3 → no change · restore: in place · 2.6s
+029 cell||#4 → no change · restore: in place · 2.6s
+030 field|| → keyboard · restore: keyboard,keyboard,keyboard stays · 30.7s
+viewport 1
+viewport 2
+033 cell||#5 → no change · restore: keyboard,keyboard,keyboard stays · 25.5s
+viewport 3
+viewport 4
+viewport 5
+second pass (fresh start)
+tapped 19 controls; disabled: 
+NOT COVERED: field||无
+page time 563s

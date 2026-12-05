@@ -1,0 +1,34 @@
+# clone (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: back,replay from 2 · 50.1s
+003 button|clone-start|克隆 → opened "任务进度" · restore: swipe down,back,replay from 2 · 56.9s
+  opt button||pve
+  opt button||pve2
+006 button||目标节点、pve → menu [pve | pve2] · restore: in place · 15.9s
+  opt button||pve
+  ! menu opener button||目标节点、pve2 gone
+008 button||目标节点、pve2 → menu [pve | pve2] · restore: in place · 7.7s
+009 field||VM ID → keyboard · restore: keyboard · 6.9s
+010 field||名称 → keyboard · restore: keyboard · 5.7s
+  opt button||无
+  opt button||lab
+  ! menu opener button||资源池、无 gone
+013 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 16.1s
+  opt button||无
+  ! menu opener button||资源池、lab gone
+015 button||资源池、lab → menu [无 | lab | prod] · restore: in place · 8.5s
+016 cell|| → no change · restore: in place · 2.5s
+  opt button||当前状态
+  opt button||before-upgrade
+  ! menu opener button||快照、当前状态 gone
+019 button||快照、当前状态 → menu [当前状态 | before-upgrade | base] · restore: in place · 15.8s
+  opt button||当前状态
+  ! menu opener button||快照、before-upgrade gone
+021 button||快照、before-upgrade → menu [当前状态 | before-upgrade | base] · restore: in place · 8.4s
+  opt button||与源相同
+  opt button||local-zfs
+024 button||目标存储、与源相同 → menu [与源相同 | local-zfs] · restore: in place · 15.2s
+  opt button||与源相同
+  ! menu opener button||目标存储、local-zfs gone
+026 button||目标存储、local-zfs → menu [与源相同 | local-zfs] · restore: in place · 9.0s
+tapped 13 controls; disabled: 
+page time 280s

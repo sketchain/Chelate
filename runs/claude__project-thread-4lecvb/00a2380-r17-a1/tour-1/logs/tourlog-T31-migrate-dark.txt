@@ -1,0 +1,17 @@
+# migrate (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: back,replay from 2 · 53.4s
+003 button|migrate-start|迁移 → opened "任务进度" · restore: swipe down,back,replay from 2 · 57.9s
+004 cell|| → no change · restore: in place · 2.5s
+005 cell||#1 → no change · restore: in place · 2.2s
+  opt button||pve2
+007 button||目标节点、pve2 → menu [pve2] · restore: in place · 6.9s
+  opt button||当前布局
+  opt button||local-zfs
+010 button||目标存储、当前布局 → menu [当前布局 | local-zfs] · restore: in place · 16.4s
+  opt button||当前布局
+  ! menu opener button||目标存储、local-zfs gone
+012 button||目标存储、local-zfs → menu [当前布局 | local-zfs] · restore: in place · 7.9s
+013 cell||#2 → no change · restore: in place · 2.3s
+014 cell||#3 → no change · restore: in place · 2.2s
+tapped 9 controls; disabled: 
+page time 215s

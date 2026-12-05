@@ -1,0 +1,40 @@
+# vm-wizard-1-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 40.5s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.9s
+006 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 8.0s
+007 button|wizard-step-1|2、操作系统 → wizard step changed · restore: in place · 2.4s
+008 cell|| → no change · restore: in place · 2.4s
+009 button||使用 CD/DVD 光盘镜像文件（ISO） → no change · restore: in place · 2.7s
+010 button||使用物理 CD/DVD 驱动器 → changed · restore: in place · 2.6s
+011 button||不使用任何介质 → no change · restore: in place · 2.7s
+012 cell||#1 → no change · restore: in place · 3.0s
+  opt button||Linux
+  opt button||Microsoft Windows
+  ! menu opener button||类型、Linux gone
+015 button||类型、Linux → menu [Linux | Microsoft Windows | Solaris Kernel | 其他] · restore: in place · 14.8s
+  opt button||Linux
+  ! menu opener button||类型、Microsoft Windows gone
+017 button||类型、Microsoft Windows → menu [Linux | Microsoft Windows | Solaris Kernel | 其他] · restore: in place · 7.6s
+  opt button||Linux 7.x - 2.6 Kernel
+  opt button||Linux 2.4 Kernel
+020 button||版本、Linux 7.x - 2.6 Kernel → menu [Linux 7.x - 2.6 Kernel | Linux 2.4 Kernel] · restore: in place · 14.0s
+  opt button||Linux 7.x - 2.6 Kernel
+  ! menu opener button||版本、Linux 2.4 Kernel gone
+022 button||版本、Linux 2.4 Kernel → menu [Linux 7.x - 2.6 Kernel | Linux 2.4 Kernel] · restore: in place · 7.6s
+023 button|wizard-back|上一步 → wizard step changed · restore: step bar · 7.4s
+024 button|wizard-next|下一步 → wizard step changed · restore: step bar · 6.5s
+025 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 11.2s
+second pass (fresh start)
+  opt button||local
+027 button||存储、local → menu [local] · restore: in place · 6.8s
+  opt button||请选择
+  opt button||debian-13.2.0-amd64-netinst.iso
+  ! menu opener button||ISO 镜像、请选择 gone
+030 button||ISO 镜像、请选择 → menu [请选择 | debian-13.2.0-amd64-netinst.iso | ubuntu-26.04-live-server-amd64.iso | virtio-win-0.1.285.iso | Win11_25H2_Chinese_Simplified_x64_and_some_long_suffix.iso] · restore: in place · 13.8s
+  opt button||请选择
+  ! menu opener button||ISO 镜像、debian-13.2.0-amd64-netinst.iso gone
+032 button||ISO 镜像、debian-13.2.0-amd64-netinst.iso → menu [请选择 | debian-13.2.0-amd64-netinst.iso | ubuntu-26.04-live-server-amd64.iso | virtio-win-0.1.285.iso | Win11_25H2_Chinese_Simplified_x64_and_some_long_suffix.iso] · restore: in place · 7.6s
+033 cell||#2 → no change · restore: in place · 2.1s
+tapped 20 controls; disabled: button|wizard-next|下一步; button|wizard-step-2|3、系统; button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU
+NOT COVERED: button||版本、Microsoft Windows 11/2022/2025; switch||
+page time 253s

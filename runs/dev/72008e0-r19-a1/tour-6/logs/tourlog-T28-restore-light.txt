@@ -1,0 +1,4 @@
+# restore (light, base only)
+  ! step 3 "restore" did not arrive
+  ! step 3 "restore" did not arrive
+page time 110s

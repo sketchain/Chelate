@@ -1,0 +1,23 @@
+# ct-wizard-7-adv (dark, full tour)
+004 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 107.9s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.0s
+006 button|wizard-step-3|CPU → wizard step changed · restore: step bar,step bar · 8.6s
+007 button|wizard-step-4|内存 → wizard step changed · restore: step bar,step bar · 8.3s
+008 button|wizard-step-5|网络 → wizard step changed · restore: step bar · 5.1s
+009 button|wizard-step-6|DNS → wizard step changed · restore: step bar · 4.9s
+010 button|wizard-step-7|8、确认 → wizard step changed · restore: in place · 2.2s
+011 button|confirm-group-常规|常规、修改 → wizard step changed · restore: step bar,step bar,step bar · 10.9s
+012 cell|| → no change · restore: in place · 2.2s
+013 cell||#1 → no change · restore: in place · 2.2s
+014 cell||#2 → no change · restore: in place · 2.3s
+015 cell||#3 → no change · restore: in place · 2.3s
+016 cell||#4 → no change · restore: in place · 2.3s
+017 button|confirm-group-模板|模板、修改 → wizard step changed · restore: step bar,step bar,step bar · 12.1s
+018 cell||#5 → no change · restore: in place · 2.3s
+019 button|confirm-group-磁盘|磁盘、修改 → wizard step changed · restore: step bar,step bar,step bar · 11.4s
+020 switch|| → no change · restore: in place · 3.4s
+021 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.1s
+  ! step 2 "open" did not arrive
+022 button|wizard-create|创建 → wizard step changed · restore: replay failed,relaunch · 130.4s
+tapped 19 controls; disabled: 
+page time 435s

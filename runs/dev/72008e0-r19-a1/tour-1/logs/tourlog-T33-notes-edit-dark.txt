@@ -1,0 +1,7 @@
+# notes-edit (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: back,replay from 2 · 78.5s
+003 textview|notes-editor| → keyboard · restore: keyboard,keyboard,keyboard stays · 34.6s
+004 button||保存 → opened "debian-web" · restore: back,replay from 2 · 77.6s
+005 cell|| → no change · restore: in place · 4.1s
+tapped 4 controls; disabled: button||保存
+page time 270s

@@ -1,0 +1,93 @@
+Application, 0x115a457c0, pid: 14400, label: 'Chelate' <App element pid: 14400>
+  Window (Main), 0x115a45a40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4339697664.4>
+    Other, 0x115a45b80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354692096.5>
+      Other, 0x115a45cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4355425536.6>
+        Other, 0x115a45e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4339696640.7>
+          Other, 0x115a45f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354026880.8>
+            Other, 0x115a46080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354684032.9>
+              Other, 0x115a461c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354684480.10>
+                Other, 0x115a46300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4355432576.12>
+                  Other, 0x115a46440, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4340666304.14>
+                    Other, 0x115a46580, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4340667648.15>
+                      Other, 0x115a466c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4340758976.17>
+                        Other, 0x115a46800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4340025984.19>
+                          Other, 0x115a46940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354027776.20>
+                            CollectionView, 0x115a46a80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4353966080.21>
+                              Other, 0x115a46bc0, {{-16.0, -1672.0}, {434.0, 1800.3}} <AX element pid: 14400, elementOrHash.elementID: 4368740864.22>
+                              Cell, 0x115a46d00, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339621376.23>
+                                Other, 0x115a46e40, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368730624.36>
+                                  Other, 0x115a46f80, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340031360.51>
+                                    Other, 0x115a470c0, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354028224.64>
+                                Other, 0x115a47200, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340850560.37>
+                                  Other, 0x115a47340, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339646464.52>
+                                    Other, 0x115a47480, {{16.0, 76.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354029568.65>
+                                      StaticText, 0x115a475c0, {{16.0, 76.0}, {370.0, 52.3}}, identifier: 'home-title', label: 'Chelate' <AX element pid: 14400, elementOrHash.elementID: 4354029120.72>
+                                        StaticText, 0x115a47700, {{32.0, 81.8}, {168.3, 40.7}}, label: 'Chelate2−' <AX element pid: 14400, elementOrHash.elementID: 4354028672.79>
+                              Other, 0x115a47840, {{-16.0, 132.7}, {434.0, 215.0}} <AX element pid: 14400, elementOrHash.elementID: 4368741376.24>
+                              Cell, 0x115a47980, {{16.0, 132.7}, {370.0, 40.3}} <AX element pid: 14400, elementOrHash.elementID: 4840407040.25>
+                                Other, 0x115a47ac0, {{16.0, 132.7}, {370.0, 40.3}} <AX element pid: 14400, elementOrHash.elementID: 4368740352.38>
+                                Other, 0x115a47c00, {{16.0, 132.7}, {370.0, 40.3}} <AX element pid: 14400, elementOrHash.elementID: 4340905088.39>
+                                  Other, 0x115a47d40, {{16.0, 132.7}, {370.0, 40.3}} <AX element pid: 14400, elementOrHash.elementID: 4339655680.53>
+                                    Other, 0x115a47e80, {{16.0, 132.7}, {370.0, 40.3}} <AX element pid: 14400, elementOrHash.elementID: 4354030464.66>
+                                      StaticText, 0x115a48000, {{16.0, 132.7}, {370.0, 40.3}}, label: 'Homelab' <AX element pid: 14400, elementOrHash.elementID: 4354030016.73>
+                              Cell, 0x115a48140, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339622656.26>
+                                Other, 0x115a48280, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368732160.40>
+                                  Other, 0x115a483c0, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340854144.54>
+                                Other, 0x115a48500, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340851008.41>
+                                  Other, 0x115a48640, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339648000.55>
+                                    Other, 0x115a48780, {{16.0, 173.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340846080.67>
+                                      Button, 0x115a488c0, {{16.0, 173.0}, {370.0, 52.3}}, label: '总览' <AX element pid: 14400, elementOrHash.elementID: 4340537472.74>
+                                        Image, 0x115a48a00, {{34.0, 189.3}, {19.7, 19.7}}, identifier: 'square.grid.2x2', label: '网格视图' <AX element pid: 14400, elementOrHash.elementID: 4354030912.80>
+                                        StaticText, 0x115a48b40, {{34.0, 189.0}, {72.0, 20.3}}, label: '总览' <AX element pid: 14400, elementOrHash.elementID: 4354673280.81>
+                                        Image, 0x115a48c80, {{360.7, 193.3}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 14400, elementOrHash.elementID: 4340633984.82>
+                              Cell, 0x115a48dc0, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339623936.27>
+                                Other, 0x115a48f00, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368734208.42>
+                                  Other, 0x115a49040, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340857280.56>
+                                Other, 0x115a49180, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340855488.43>
+                                  Other, 0x115a492c0, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339649536.57>
+                                    Other, 0x115a49400, {{16.0, 225.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354082560.68>
+                                      Button, 0x115a49540, {{16.0, 225.3}, {370.0, 52.3}}, label: '任务' <AX element pid: 14400, elementOrHash.elementID: 4354082112.75>
+                                        Image, 0x115a49680, {{31.3, 241.7}, {25.3, 19.7}}, identifier: 'list.bullet.rectangle', label: 'list.bullet.rectangle' <AX element pid: 14400, elementOrHash.elementID: 4354080768.83>
+                                        StaticText, 0x115a497c0, {{31.3, 241.3}, {74.7, 20.3}}, label: '任务' <AX element pid: 14400, elementOrHash.elementID: 4354081216.84>
+                                        Image, 0x115a49900, {{360.7, 245.7}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 14400, elementOrHash.elementID: 4354081664.85>
+                              Other, 0x115a49a40, {{72.0, 224.3}, {298.0, 1.0}} <AX element pid: 14400, elementOrHash.elementID: 4368741888.28>
+                              Cell, 0x115a49b80, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339625216.29>
+                                Other, 0x115a49cc0, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368735744.44>
+                                  Other, 0x115a49e00, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340892992.58>
+                                Other, 0x115a49f40, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340892096.45>
+                                  Other, 0x115a4a080, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339651072.59>
+                                    Other, 0x115a4a1c0, {{16.0, 277.7}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354085696.69>
+                                      Button, 0x115a4a300, {{16.0, 277.7}, {370.0, 52.3}}, identifier: 'home-datacenter', label: '数据中心' <AX element pid: 14400, elementOrHash.elementID: 4354084800.76>
+                                        Image, 0x115a4a440, {{34.0, 291.3}, {20.3, 25.0}}, identifier: 'building.2', label: '商务' <AX element pid: 14400, elementOrHash.elementID: 4354083456.86>
+                                        StaticText, 0x115a4a580, {{34.0, 291.3}, {105.7, 25.0}}, label: '数据中心' <AX element pid: 14400, elementOrHash.elementID: 4354083904.87>
+                                        Image, 0x115a4a6c0, {{360.7, 298.0}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 14400, elementOrHash.elementID: 4354084352.88>
+                              Other, 0x115a4a800, {{72.0, 276.7}, {298.0, 1.0}} <AX element pid: 14400, elementOrHash.elementID: 4368742400.30>
+                              Other, 0x115a4a940, {{-16.0, 347.3}, {434.0, 1890.3}} <AX element pid: 14400, elementOrHash.elementID: 4368742912.31>
+                              Cell, 0x115a4aa80, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339626496.32>
+                                Other, 0x115a4abc0, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368737280.46>
+                                  Other, 0x115a4ad00, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340897920.60>
+                                Other, 0x115a4ae40, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340895680.47>
+                                  Other, 0x115a4af80, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339652608.61>
+                                    Other, 0x115a4b0c0, {{16.0, 365.0}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354088384.70>
+                                      Button, 0x115a4b200, {{16.0, 365.0}, {370.0, 52.3}}, identifier: 'home-add-server', label: '添加服务器' <AX element pid: 14400, elementOrHash.elementID: 4354087936.77>
+                                        Image, 0x115a4b340, {{33.3, 380.3}, {21.7, 21.7}}, identifier: 'plus.circle', label: '添加' <AX element pid: 14400, elementOrHash.elementID: 4354086144.89>
+                                        StaticText, 0x115a4b480, {{33.3, 380.3}, {123.0, 21.7}}, label: '添加服务器' <AX element pid: 14400, elementOrHash.elementID: 4354087040.90>
+                              Cell, 0x115a4b5c0, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339627776.33>
+                                Other, 0x115a4b700, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4368738304.48>
+                                  Other, 0x115a4b840, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340902848.62>
+                                Other, 0x115a4b980, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4340898816.49>
+                                  Other, 0x115a4bac0, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4339654144.63>
+                                    Other, 0x115a4bc00, {{16.0, 417.3}, {370.0, 52.3}} <AX element pid: 14400, elementOrHash.elementID: 4354091072.71>
+                                      Button, 0x115a4bd40, {{16.0, 417.3}, {370.0, 52.3}}, identifier: 'home-settings', label: '设置' <AX element pid: 14400, elementOrHash.elementID: 4354090624.78>
+                                        Image, 0x115a4be80, {{32.7, 432.3}, {23.0, 22.7}}, identifier: 'gearshape', label: 'gearshape' <AX element pid: 14400, elementOrHash.elementID: 4354088832.91>
+                                        StaticText, 0x115a50000, {{32.7, 432.3}, {73.3, 22.7}}, label: '设置' <AX element pid: 14400, elementOrHash.elementID: 4354089728.92>
+                                        Image, 0x115a50140, {{360.7, 437.7}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 14400, elementOrHash.elementID: 4354090176.93>
+                              Other, 0x115a50280, {{72.0, 416.3}, {298.0, 1.0}} <AX element pid: 14400, elementOrHash.elementID: 4368743424.34>
+                              Other, 0x115a503c0, {{369.0, 62.0}, {30.0, 750.0}}, label: '垂直滚动条, 1页', value: 0% <AX element pid: 14400, elementOrHash.elementID: 4367023104.35>
+                                Other, 0x115a50500, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 14400, elementOrHash.elementID: 4340846976.50>
+                              Other, 0x115a50640, {{369.0, 62.0}, {30.0, 750.0}}, label: '垂直滚动条, 1页', value: 0% <AX element pid: 14400, elementOrHash.elementID: 4367023104.35>
+                                Other, 0x115a50780, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 14400, elementOrHash.elementID: 4340846976.50>
+                    Other, 0x115a508c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4367016960.16>
+                      Other, 0x115a50a00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4367019008.18>
+              Other, 0x115a50b40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354684928.11>
+                Other, 0x115a50c80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14400, elementOrHash.elementID: 4354685376.13>

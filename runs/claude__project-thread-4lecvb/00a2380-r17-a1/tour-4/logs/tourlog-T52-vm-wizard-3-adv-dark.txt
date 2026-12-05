@@ -1,0 +1,60 @@
+# vm-wizard-3-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.9s
+005 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 55.9s
+006 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 5.0s
+007 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 5.3s
+008 button|wizard-step-3|4、磁盘 → wizard step changed · restore: in place · 2.2s
+009 cell|| → no change · restore: in place · 2.2s
+010 button||scsi0 → no change · restore: in place · 2.2s
+011 button|wizard-add-disk|添加 → wizard step changed · restore: in place · 2.2s
+012 button||scsi1 → no change · restore: in place · 2.2s
+013 button||导入 → revealed 3 controls · restore: in place · 2.4s
+014 button||scsi2 → no change · restore: in place · 2.2s
+015 cell||#1 → no change · restore: in place · 2.2s
+016 button|wizard-remove-disk|删除 → wizard step changed · restore: in place · 2.1s
+017 button||磁盘 → no change · restore: in place · 3.0s
+018 button||带宽 → revealed 5 controls · restore: in place · 3.7s
+019 field||读取限制 (MB/s) → keyboard · restore: keyboard · 5.1s
+020 field||写入限制 (MB/s) → keyboard · restore: keyboard · 5.4s
+021 field||读取限制 (ops/s) → keyboard · restore: keyboard · 5.3s
+022 field||写入限制 (ops/s) → keyboard · restore: keyboard · 5.3s
+023 field||最大突发读取 (MB) → keyboard · restore: keyboard · 5.3s
+024 field||最大突发写入 (MB) → keyboard · restore: keyboard · 5.3s
+025 field||最大突发读取 (ops) → keyboard · restore: keyboard · 5.4s
+026 field||最大突发写入 (ops) → keyboard · restore: keyboard · 5.5s
+027 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.1s
+028 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.2s
+029 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 5.3s
+viewport 1
+second pass (fresh start)
+  opt button||IDE
+  ! menu opener button||总线、SCSI gone
+032 button||总线、SCSI → menu [IDE | SATA | VirtIO Block | SCSI] · restore: in place · 7.3s
+033 button||ide0 → no change · restore: in place · 2.2s
+  opt button||IDE
+  opt button||SATA
+  ! menu opener button||总线、IDE gone
+036 button||总线、IDE → menu [IDE | SATA | VirtIO Block | SCSI] · restore: in place · 14.1s
+037 button||sata0 → no change · restore: in place · 2.2s
+  opt button||IDE
+  ! menu opener button||总线、SATA gone
+039 button||总线、SATA → menu [IDE | SATA | VirtIO Block | SCSI] · restore: in place · 7.3s
+040 button|Decrement|设备, 减量 → no change · restore: in place · 2.2s
+041 button|Increment|设备, 增量 → revealed 1 controls · restore: in place · 2.3s
+042 button||ide1 → no change · restore: in place · 2.2s
+  opt button||local-zfs
+044 button||存储、local-zfs → menu [local-zfs] · restore: in place · 6.9s
+045 cell||#2 → no change · restore: in place · 2.2s
+046 field||磁盘大小 (GiB) → keyboard · restore: keyboard · 5.2s
+  opt button||默认（无缓存）
+  opt button||Direct sync
+  ! menu opener button||缓存、默认（无缓存） gone
+049 button||缓存、默认（无缓存） → menu [默认（无缓存） | Direct sync | Write through | Write back | Write back（不安全） | 无缓存] · restore: in place · 14.2s
+  opt button||默认（无缓存）
+  ! menu opener button||缓存、Direct sync gone
+051 button||缓存、Direct sync → menu [默认（无缓存） | Direct sync | Write through | Write back | Write back（不安全） | 无缓存] · restore: in place · 7.4s
+052 switch|| → no change · restore: in place · 3.5s
+viewport 1
+tapped 40 controls; disabled: button|wizard-next|下一步; button|wizard-step-4|5、CPU; button|wizard-step-5|6、内存; button|wizard-step-6|7、网络; switch||#1
+NOT COVERED: button||导入存储、请选择; button||选择镜像、请选择; cell||#3
+page time 361s

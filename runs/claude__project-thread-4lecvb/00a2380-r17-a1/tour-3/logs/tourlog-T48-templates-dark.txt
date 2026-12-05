@@ -1,0 +1,43 @@
+# templates (dark, full tour)
+002 button||关闭 → opened "local" · restore: replay from 3 · 11.2s
+003 search||搜索模板 → keyboard · restore: keyboard,keyboard,keyboard stays · 22.1s
+  opt button||全部
+  opt button||系统
+  ! menu opener button||分类、全部 gone
+006 button||分类、全部 → menu [全部 | 系统 | 邮件 | TurnKey Linux] · restore: keyboard,keyboard,keyboard stays · 77.8s
+  opt button||全部
+  ! menu opener button||分类、系统 gone
+008 button||分类、系统 → menu [全部 | 系统 | 邮件 | TurnKey Linux] · restore: keyboard,keyboard,keyboard stays · 61.1s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+011 button|template-row|Alpine Linux 3.22 (default)、20250617 · amd64 · 系统、已下载 → menu [下载到 local | 复制下载链接] · restore: in place · 62.9s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+014 button|template-row|Alpine Linux 3.22 (default)、20250617 · arm64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 67.9s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+017 button|template-row|Arch Linux (base)、20250705-1 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 61.2s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+020 button|template-row|Debian 12 (standard)、12.12-1 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 57.5s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+023 button|template-row|Debian 13 (standard)、13.1-2 · amd64 · 系统、已下载 → menu [下载到 local | 复制下载链接] · restore: in place · 59.2s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+026 button|template-row|Debian 13 (standard)、13.1-2 · arm64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 62.4s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+029 button|template-row|Fedora 42 (default)、20250428 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 52.4s
+viewport 1
+  time budget of 600s reached
+extras: long press template-row
+tapped 11 controls; disabled: 
+page time 701s

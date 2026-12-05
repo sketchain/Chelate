@@ -1,0 +1,32 @@
+# vm-wizard-1-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 58.0s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.8s
+006 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 7.0s
+007 button|wizard-step-1|2、操作系统 → wizard step changed · restore: in place · 3.4s
+008 cell|| → no change · restore: in place · 3.3s
+009 button||使用 CD/DVD 光盘镜像文件（ISO） → no change · restore: in place · 3.3s
+010 button||使用物理 CD/DVD 驱动器 → changed · restore: in place · 3.6s
+011 button||不使用任何介质 → no change · restore: in place · 3.7s
+012 cell||#1 → no change · restore: in place · 2.8s
+  opt button||Linux
+  opt button||Microsoft Windows
+  ! menu opener button||类型、Linux gone
+015 button||类型、Linux → menu [Linux | Microsoft Windows | Solaris Kernel | 其他] · restore: in place · 20.4s
+  opt button||Microsoft Windows 11/2022/2025
+  opt button||Microsoft Windows 10/2016/2019
+  ! menu opener button||版本、Microsoft Windows 11/2022/2025 gone
+018 button||版本、Microsoft Windows 11/2022/2025 → menu [Microsoft Windows 11/2022/2025 | Microsoft Windows 10/2016/2019 | Microsoft Windows 8.x/2012/2012r2 | Microsoft Windows 7/2008r2 | Microsoft Windows Vista/2008 | Microsoft Windows XP/2003 | Microsoft Windows 2000] · restore: in place · 20.1s
+019 switch|| → revealed 3 controls · restore: in place · 10.6s
+  opt button||local
+021 button||存储、local → menu [local] · restore: in place · 13.9s
+  opt button||请选择
+  opt button||debian-13.2.0-amd64-netinst.iso
+  ! menu opener button||ISO 镜像、请选择 gone
+024 button||ISO 镜像、请选择 → menu [请选择 | debian-13.2.0-amd64-netinst.iso | ubuntu-26.04-live-server-amd64.iso | virtio-win-0.1.285.iso | Win11_25H2_Chinese_Simplified_x64_and_some_long_suffix.iso] · restore: in place · 21.9s
+025 button|wizard-back|上一步 → wizard step changed · restore: step bar · 8.7s
+026 button|wizard-next|下一步 → wizard step changed · restore: step bar · 9.0s
+027 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 8.2s
+second pass (fresh start)
+028 cell||#2 → no change · restore: in place · 2.9s
+tapped 18 controls; disabled: button|wizard-next|下一步; button|wizard-step-2|3、系统; button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU
+page time 350s

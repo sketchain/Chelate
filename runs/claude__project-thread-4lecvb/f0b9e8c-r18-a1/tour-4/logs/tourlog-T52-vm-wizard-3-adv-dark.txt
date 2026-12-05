@@ -1,0 +1,42 @@
+# vm-wizard-3-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.2s
+005 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 60.7s
+006 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 5.6s
+007 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 5.4s
+008 button|wizard-step-3|4、磁盘 → wizard step changed · restore: in place · 2.6s
+009 cell|| → no change · restore: in place · 2.5s
+010 button||scsi0 → no change · restore: in place · 2.6s
+011 button|wizard-add-disk|添加 → revealed 1 controls · restore: in place · 2.9s
+012 button||scsi1 → no change · restore: in place · 2.5s
+013 button||导入 → revealed 3 controls · restore: in place · 2.9s
+014 button||scsi2 → no change · restore: in place · 2.5s
+  opt button||请选择
+  opt button||local
+017 button||导入存储、请选择 → menu [请选择 | local] · restore: in place · 16.0s
+  opt button||请选择
+  opt button||debian-13-genericcloud-amd64.qcow2
+020 button||选择镜像、请选择 → menu [请选择 | debian-13-genericcloud-amd64.qcow2] · restore: in place · 14.9s
+021 cell||#1 → no change · restore: in place · 2.4s
+022 button|wizard-remove-disk|删除 → revealed 1 controls · restore: in place · 2.6s
+  opt button||local-zfs
+024 button||存储、local-zfs → menu [local-zfs] · restore: in place · 7.3s
+025 button||磁盘 → no change · restore: in place · 3.2s
+026 button||带宽 → revealed 5 controls · restore: in place · 3.7s
+027 field||读取限制 (MB/s) → keyboard · restore: keyboard · 7.1s
+028 field||写入限制 (MB/s) → keyboard · restore: keyboard · 6.2s
+029 field||读取限制 (ops/s) → keyboard · restore: keyboard · 5.7s
+030 field||写入限制 (ops/s) → keyboard · restore: keyboard · 6.1s
+031 field||最大突发读取 (MB) → keyboard · restore: keyboard · 5.9s
+032 field||最大突发写入 (MB) → keyboard · restore: keyboard · 6.1s
+033 field||最大突发读取 (ops) → keyboard · restore: keyboard · 5.7s
+034 field||最大突发写入 (ops) → keyboard · restore: keyboard · 5.8s
+035 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.7s
+036 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.6s
+037 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 5.9s
+viewport 1
+second pass (fresh start)
+  ! step 2 "open" did not arrive
+  ! could not reach the page again
+tapped 29 controls; disabled: button|wizard-next|下一步; button|wizard-step-4|5、CPU; button|wizard-step-5|6、内存; button|wizard-step-6|7、网络
+NOT COVERED: button|Decrement|设备, 减量; button|Increment|设备, 增量; button||总线、SCSI; cell||#2; cell||#3
+page time 320s

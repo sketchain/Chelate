@@ -1,0 +1,22 @@
+# download-url (dark, full tour)
+002 button||取消 → opened "local" · restore: replay from 3 · 11.1s
+  ! step 3 "download" did not arrive
+003 button||下载 → opened "任务进度" · restore: replay failed,relaunch · 51.6s
+004 button||ISO 镜像 → no change · restore: in place · 3.8s
+005 button||CT 模板 → changed · restore: in place · 4.1s
+006 cell|| → no change · restore: in place · 3.1s
+007 cell||#1 → no change · restore: in place · 2.8s
+008 field|download-url-field| → keyboard · restore: keyboard,keyboard,keyboard stays · 23.2s
+009 switch|| → no change · restore: keyboard stays · 4.5s
+010 cell||#2 → no change · restore: keyboard stays · 3.1s
+011 field|download-filename-field|文件名 → no change · restore: keyboard stays · 3.0s
+viewport 1
+013 cell||#3 → no change · restore: keyboard stays · 3.3s
+014 cell||#4 → no change · restore: keyboard stays · 3.7s
+015 cell||#5 → no change · restore: keyboard stays · 4.1s
+016 button||校验算法、不校验 → no change · restore: keyboard stays · 3.5s
+viewport 2
+second pass (fresh start)
+018 cell||#6 → no change · restore: in place · 3.0s
+tapped 15 controls; disabled: button||下载
+page time 191s

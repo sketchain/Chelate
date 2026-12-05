@@ -1,0 +1,26 @@
+# ct-wizard-5-adv (dark, full tour)
+004 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 132.4s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.0s
+006 button|wizard-step-3|CPU → wizard step changed · restore: step bar · 5.3s
+007 button|wizard-step-4|内存 → wizard step changed · restore: step bar · 5.2s
+008 button|wizard-step-5|6、网络 → wizard step changed · restore: in place · 2.2s
+009 field||名称 → keyboard · restore: keyboard · 5.2s
+010 field||MAC 地址 → keyboard · restore: keyboard · 5.3s
+  opt button||vmbr0
+  opt button||vmbr1
+013 button||桥接、vmbr0 → menu [vmbr0 | vmbr1] · restore: in place · 14.7s
+014 field||VLAN 标签 → keyboard · restore: keyboard · 5.7s
+015 switch|| → no change · restore: in place · 3.6s
+016 cell|| → no change · restore: in place · 2.3s
+017 button||静态 → no change · restore: in place · 3.1s
+018 button||DHCP → no change · restore: in place · 3.4s
+019 cell||#1 → no change · restore: in place · 2.3s
+020 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.6s
+021 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.9s
+022 button|wizard-step-6|DNS → wizard step changed · restore: step bar · 6.2s
+viewport 1
+024 button||静态#1 → no change · restore: in place · 3.4s
+025 button||DHCP#1 → no change · restore: in place · 3.4s
+026 button||SLAAC → no change · restore: in place · 3.5s
+tapped 20 controls; disabled: button|wizard-step-6|7、DNS; button|wizard-step-7|8、确认; field||IPv4/CIDR; field||IPv6/CIDR; field||网关 (IPv4); field||网关 (IPv6)
+page time 324s

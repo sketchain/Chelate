@@ -1,0 +1,26 @@
+# guest-9001 (dark, full tour)
+002 cell|| → no change · restore: in place · 2.3s
+003 cell||#1 → no change · restore: in place · 2.4s
+004 cell||#2 → no change · restore: in place · 2.7s
+005 cell||#3 → no change · restore: in place · 2.4s
+006 cell||#4 → no change · restore: in place · 2.4s
+007 cell||#5 → no change · restore: in place · 2.4s
+008 cell||#6 → no change · restore: in place · 2.6s
+009 button||启动 → opened "任务进度" · restore: swipe down · 10.5s
+010 cell||#7 → no change · restore: in place · 2.3s
+011 button|guest-charts|监控图表 → opened "监控" · restore: back · 6.0s
+012 button|guest-hardware|资源 → opened "资源" · restore: back · 7.1s
+013 button|guest-options|选项 → opened "选项" · restore: back · 7.8s
+014 button||防火墙 → opened "9001 防火墙" · restore: back · 7.1s
+viewport 1
+016 button||配置 → opened "配置" · restore: back · 8.2s
+017 button||快照 → opened "快照" · restore: back · 7.8s
+018 button||任务历史 → opened "任务 · 9001" · restore: back · 7.8s
+019 button|backup-now|立即备份 → no change · restore: in place · 4.3s
+020 button|notes-edit|编辑 → no change · restore: in place · 4.0s
+viewport 2
+022 button|guest-clone|克隆 → opened "克隆 tpl-alpine" · restore: back · 11.4s
+023 button|guest-migrate|迁移 → opened "迁移 tpl-alpine" · restore: back · 10.2s
+024 button|guest-destroy|删除 → opened "删除 tpl-alpine" · restore: back · 9.2s
+tapped 21 controls; disabled: 
+page time 157s

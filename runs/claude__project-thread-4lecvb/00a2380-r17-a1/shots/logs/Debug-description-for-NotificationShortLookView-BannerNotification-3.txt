@@ -1,0 +1,19 @@
+Attributes: BannerNotification, 0x115b64a00, {{8.0, 58.7}, {386.0, 78.7}}, identifier: 'NotificationShortLookView', label: 'SETTINGS, now, Ready for Apple Intelligence, Time to experience the new personal intelligence system.'
+Element subtree:
+ →BannerNotification, 0x115b64a00, {{8.0, 58.7}, {386.0, 78.7}}, identifier: 'NotificationShortLookView', label: 'SETTINGS, now, Ready for Apple Intelligence, Time to experience the new personal intelligence system.'
+Path to element:
+ →BannerNotification, 0x115b64a00, {{8.0, 58.7}, {386.0, 78.7}}, identifier: 'NotificationShortLookView', label: 'SETTINGS, now, Ready for Apple Intelligence, Time to experience the new personal intelligence system.'
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x115c18280, pid: 7776, label: ' '
+  }
+  ↪︎Find: Descendants matching type BannerNotification
+    Output: {
+      BannerNotification, 0x115c16080, {{8.0, 58.7}, {386.0, 78.7}}
+      BannerNotification, 0x115c16440, {{8.0, 58.7}, {386.0, 78.7}}, identifier: 'NotificationShortLookView', label: 'SETTINGS, now, Ready for Apple Intelligence, Time to experience the new personal intelligence system.'
+    }
+    ↪︎Find: Identity Binding
+      Output: {
+        BannerNotification, 0x115b6f700, {{8.0, 58.7}, {386.0, 78.7}}, identifier: 'NotificationShortLookView', label: 'SETTINGS, now, Ready for Apple Intelligence, Time to experience the new personal intelligence system.'
+      }

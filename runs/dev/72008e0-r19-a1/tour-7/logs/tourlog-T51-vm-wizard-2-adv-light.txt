@@ -1,0 +1,3 @@
+# vm-wizard-2-adv (light, base only)
+viewport 0: 17 controls
+page time 90s

@@ -1,0 +1,33 @@
+# backup-now (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: replay from 3 · 15.4s
+  ! step 3 "backup now" did not arrive
+003 button|backup-start|备份 → opened "任务进度" · restore: replay failed,relaunch · 247.9s
+  opt button||local
+005 button||存储、local → menu [local] · restore: in place · 9.5s
+  opt button||快照
+  opt button||挂起
+  ! menu opener button||模式、快照 gone
+008 button||模式、快照 → menu [快照 | 挂起 | 停机] · restore: in place · 18.2s
+009 switch|| → no change · restore: in place · 4.3s
+  opt button||无
+  ! menu opener button||压缩、ZSTD（快且好） gone
+011 button||压缩、ZSTD（快且好） → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 9.3s
+  opt button||使用全局设置
+  opt button||使用 sendmail（旧版）
+  ! menu opener button||通知、使用全局设置 gone
+014 button||通知、使用全局设置 → menu [使用全局设置 | 使用 sendmail（旧版） | 无] · restore: in place · 18.8s
+015 field||无 → keyboard · restore: keyboard · 23.2s
+016 switch||#1 → revealed 3 controls · restore: in place · 4.6s
+017 cell||#2 → no change · restore: in place · 2.5s
+018 cell||#3 → no change · restore: in place · 3.4s
+019 cell||#4 → no change · restore: in place · 3.2s
+020 cell|| → no change · restore: in place · 3.5s
+021 cell||#1 → no change · restore: in place · 2.8s
+viewport 1
+023 field|| → keyboard · restore: keyboard,keyboard,keyboard stays · 32.5s
+viewport 2
+viewport 3
+pass under button||压缩 = 无, button||存储 = local, button||模式 = 挂起, button||通知 = 使用 sendmail（旧版）
+tapped 15 controls; disabled: 
+NOT COVERED: cell||#5
+page time 629s

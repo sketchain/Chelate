@@ -1,0 +1,46 @@
+# vm-wizard-7-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 83.2s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.8s
+006 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar,step bar · 8.0s
+007 button|wizard-step-4|CPU → wizard step changed · restore: step bar,step bar · 7.9s
+008 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 4.9s
+009 button|wizard-step-6|网络 → wizard step changed · restore: step bar · 4.9s
+010 button|wizard-step-7|8、确认 → wizard step changed · restore: in place · 2.2s
+  opt button|wizard-step-0|1、常规
+  opt button|wizard-step-1|操作系统
+  opt button|wizard-step-2|系统
+  opt button||节点、pve
+  opt field||VM ID
+  opt field||名称
+  opt button||资源池、无
+  opt button|wizard-next|下一步
+019 button|confirm-group-常规|常规、修改 → popup [1、常规 | 操作系统 | 系统 | 节点、pve | VM ID | 名称 | 资源池、无 | 下一步] · restore: step bar,step bar,step bar · 197.5s
+020 cell|| → no change · restore: in place · 2.1s
+021 cell||#1 → no change · restore: in place · 2.1s
+  opt button|wizard-step-0|常规
+  opt button|wizard-step-1|2、操作系统
+  opt button|wizard-step-2|系统
+  opt button||使用 CD/DVD 光盘镜像文件（ISO）
+  opt button||使用物理 CD/DVD 驱动器
+  opt button||不使用任何介质
+  opt button||类型、Linux
+  ! menu item 版本、Linux 7.x - 2.6 Kernel not found
+  opt button|wizard-next|下一步
+030 button|confirm-group-操作系统|操作系统、修改 → popup [常规 | 2、操作系统 | 系统 | 使用 CD/DVD 光盘镜像文件（ISO） | 使用物理 CD/DVD 驱动器 | 不使用任何介质 | 类型、Linux | 版本、Linux 7.x - 2.6 Kernel | 下一步] · restore: step bar,step bar,step bar · 154.0s
+031 cell||#2 → no change · restore: in place · 2.2s
+032 cell||#3 → no change · restore: in place · 2.2s
+033 cell||#4 → no change · restore: in place · 2.1s
+  opt button|wizard-step-0|常规
+  opt button|wizard-step-1|操作系统
+  opt button|wizard-step-2|3、系统
+  opt button||显卡、默认
+  opt button||机型、默认 (i440fx)
+  opt button||SCSI 控制器、VirtIO SCSI single
+  opt button||BIOS、默认 (SeaBIOS)
+  opt switch||#1
+  opt button|wizard-next|下一步
+043 button|confirm-group-系统|系统、修改 → popup [常规 | 操作系统 | 3、系统 | 显卡、默认 | 机型、默认 (i440fx) | SCSI 控制器、VirtIO SCSI single | BIOS、默认 (SeaBIOS) |  | 下一步] · restore: step bar,step bar · 231.3s
+  time budget of 600s reached
+tapped 15 controls; disabled: 
+NOT COVERED: button|confirm-group-磁盘|磁盘、修改; button|wizard-back|上一步; button|wizard-create|创建; cell||#5; switch||
+page time 790s

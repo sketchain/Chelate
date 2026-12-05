@@ -1,0 +1,36 @@
+# guest-200 (dark, full tour)
+002 cell|| → no change · restore: in place · 3.3s
+003 cell||#1 → no change · restore: in place · 2.8s
+004 cell||#2 → no change · restore: in place · 3.6s
+005 cell||#3 → no change · restore: in place · 3.5s
+006 cell||#4 → no change · restore: in place · 3.2s
+007 cell||#5 → no change · restore: in place · 3.1s
+008 cell||#6 → no change · restore: in place · 2.9s
+009 cell||#7 → no change · restore: in place · 3.1s
+010 cell||#8 → no change · restore: in place · 3.9s
+013 button||关机 → alert "关机" [取消 | 关机] · restore: swipe down · 17.7s
+016 button||重启 → alert "重启" [取消 | 重启] · restore: swipe down · 21.1s
+019 button||强制停止 → alert "强制停止" [取消 | 强制停止] · restore: swipe down · 18.0s
+020 cell||#9 → no change · restore: in place · 3.1s
+viewport 1
+022 button|guest-charts|监控图表 → opened "监控" · restore: back · 7.7s
+023 button|guest-hardware|硬件 → opened "硬件" · restore: back · 7.2s
+024 button||防火墙 → opened "200 防火墙" · restore: back · 6.8s
+025 button||配置 → opened "配置" · restore: back · 8.2s
+026 button||快照 → opened "快照" · restore: back · 8.6s
+027 button||任务历史 → opened "任务 · 200" · restore: back · 7.1s
+viewport 2
+029 button||控制台 → opened "控制台 · 200" · restore: back · 19.6s
+030 button|backup-now|立即备份 → no change · restore: in place · 4.6s
+031 button|backup-row|2026/12/04 hh:mm、393 MiB · local · 停机 → opened "恢复备份" · restore: back · 17.2s
+032 button|notes-edit|编辑 → opened "编辑备注" · restore: in place · 7.8s
+viewport 3
+034 button|guest-clone|克隆 → opened "克隆 pihole" · restore: back,swipe down,neutral tap,swipe down,neutral tap,swipe down,relaunch · 79.7s
+035 button|guest-migrate|迁移 → opened "迁移 pihole" · restore: back,swipe down,neutral tap,swipe down,neutral tap,swipe down,relaunch · 78.1s
+second pass (fresh start)
+viewport 1
+viewport 2
+viewport 3
+tapped 25 controls; disabled: button|guest-destroy|删除; button|guest-template|转换为模板
+NOT COVERED: button|backup-row|2026/12/04 hh:mm、393 MiB · local · 模式未知
+page time 425s

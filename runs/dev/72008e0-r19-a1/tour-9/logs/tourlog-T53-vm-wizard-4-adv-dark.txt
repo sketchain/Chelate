@@ -1,0 +1,44 @@
+# vm-wizard-4-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.0s
+003 button|Decrement|CPU 插槽数, 减量 → no change · restore: in place · 2.6s
+004 button|Increment|CPU 插槽数, 增量 → changed · restore: in place · 2.6s
+005 button|Decrement|核心, 减量 → no change · restore: in place · 2.8s
+006 button|Increment|核心, 增量 → changed · restore: in place · 2.7s
+  opt button||默认 (x86-64-v2-AES)
+  opt button||EPYC-Genoa · AMD
+  ! menu opener button||类型、默认 (x86-64-v2-AES) gone
+009 button||类型、默认 (x86-64-v2-AES) → menu [默认 (x86-64-v2-AES) | EPYC-Genoa · AMD | EPYC-Milan · AMD | Skylake-Server · Intel | kvm64 · QEMU | max · QEMU | x86-64-v2-AES · QEMU | x86-64-v3 · QEMU | x86-64-v4 · QEMU | host · Host] · restore: in place · 42.8s
+012 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 118.3s
+013 field||CPU 权重 → keyboard · restore: keyboard · 26.6s
+014 switch|| → no change · restore: in place · 5.2s
+015 switch||#1 → revealed 3 controls · restore: in place · 16.0s
+016 button||关闭 → no change · restore: in place · 6.0s
+017 button||默认 → no change · restore: in place · 6.0s
+018 button||启用 → no change · restore: in place · 5.3s
+019 button||关闭#1 → no change · restore: in place · 4.2s
+020 button||默认#1 → no change · restore: in place · 4.9s
+021 button||启用#1 → no change · restore: in place · 5.2s
+022 button||关闭#2 → no change · restore: in place · 5.2s
+023 button||默认#2 → no change · restore: in place · 4.6s
+024 button||启用#2 → no change · restore: in place · 4.9s
+025 button||关闭#3 → no change · restore: in place · 5.3s
+026 button||默认#3 → no change · restore: in place · 5.1s
+027 button||启用#3 → no change · restore: in place · 4.5s
+028 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 11.0s
+029 cell||#1 → no change · restore: in place · 3.9s
+030 field||VCPUs → keyboard · restore: keyboard · 19.6s
+031 field||CPU 限制 → keyboard · restore: keyboard · 7.6s
+032 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 8.8s
+033 button|wizard-step-4|5、CPU → wizard step changed · restore: in place · 3.8s
+034 cell|| → no change · restore: in place · 4.2s
+035 cell||#2 → no change · restore: in place · 4.0s
+036 button|wizard-back|上一步 → wizard step changed · restore: step bar · 13.0s
+037 button|wizard-next|下一步 → wizard step changed · restore: step bar · 11.5s
+038 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 11.0s
+viewport 1
+viewport 2
+041 button||关闭#4 → no change · restore: in place · 4.6s
+042 button||默认#4 → no change · restore: in place · 4.3s
+043 button||启用#4 → no change · restore: in place · 4.4s
+tapped 36 controls; disabled: button|wizard-step-5|6、内存; button|wizard-step-6|7、网络; button|wizard-step-7|8、确认; field||CPU 绑定
+page time 633s

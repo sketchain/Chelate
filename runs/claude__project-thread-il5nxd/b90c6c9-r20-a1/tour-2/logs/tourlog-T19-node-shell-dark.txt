@@ -1,0 +1,30 @@
+# node-shell (dark, full tour)
+002 button||重新连接 → no change · restore: keyboard,keyboard,keyboard stays · 17.2s
+003 button|xmark|关闭提示 → changed · restore: keyboard stays · 2.8s
+004 textview|| → no change · restore: keyboard stays · 2.4s
+005 button||重新连接#1 → no change · restore: keyboard stays · 2.4s
+006 button||esc → no change · restore: keyboard stays · 2.5s
+007 button||ctrl → no change · restore: keyboard stays · 3.2s
+008 button||跳至定位点 → no change · restore: keyboard stays · 3.4s
+009 button||~ → changed · restore: keyboard stays · 3.6s
+010 button||| → changed · restore: keyboard stays · 4.2s
+011 button||/ → no change · restore: keyboard stays · 3.8s
+012 button||- → revealed 5 controls · restore: keyboard stays · 4.2s
+013 cell|，|， → changed · restore: keyboard stays · 3.8s
+014 button||向左 → no change · restore: keyboard stays · 4.3s
+015 button||向下 → no change · restore: keyboard stays · 4.3s
+016 button||向上 → no change · restore: keyboard stays · 4.5s
+017 button||向右 → no change · restore: keyboard stays · 3.5s
+018 button||hand.draw → no change · restore: keyboard stays · 2.4s
+019 button||隐藏键盘 → revealed 30 controls · restore: in place · 3.1s
+020 button||F1 → no change · restore: in place · 2.4s
+021 button||F2 → no change · restore: in place · 2.7s
+022 button||F3 → no change · restore: in place · 3.5s
+023 button||F4 → no change · restore: in place · 3.6s
+024 button||F5 → no change · restore: in place · 2.5s
+025 button||F6 → no change · restore: in place · 2.6s
+026 button||F7 → no change · restore: in place · 3.6s
+  cap of 25 controls reached
+tapped 25 controls; disabled: 
+NOT COVERED: button||&; button||<; button||>; button||F10; button||F9; button||[; button||]; button||home; button||ins; button||pgup; button||{; button||}; cell|……|……; cell|、|、; cell|！|！; cell|？|？
+page time 143s

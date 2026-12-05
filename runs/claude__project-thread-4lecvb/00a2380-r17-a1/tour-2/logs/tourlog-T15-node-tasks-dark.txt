@@ -1,0 +1,14 @@
+# node-tasks (dark, full tour)
+002 button|task-row|启动 100、root@pam!demo · 2026/12/05 hh:mm → opened "任务日志" · restore: back · 6.7s
+003 button|task-row|备份 200、root@pam!demo · 2026/12/05 hh:mm → opened "任务日志" · restore: back · 6.7s
+004 button|task-row|备份 100、root@pam!demo · 2026/12/05 hh:mm → opened "任务日志" · restore: back · 8.2s
+005 button|task-row|创建快照 100、root@pam!demo · 2026/12/05 hh:mm → opened "任务日志" · restore: back · 5.8s
+006 button|task-row|下载 local、root@pam!demo · 2026/12/04 hh:mm → opened "任务日志" · restore: back · 6.0s
+007 button|task-row|备份 100、root@pam!demo · 2026/12/04 hh:mm → opened "任务日志" · restore: back · 6.8s
+008 button|task-row|备份 200、root@pam!demo · 2026/12/04 hh:mm → opened "任务日志" · restore: back · 6.5s
+009 button|task-row|启动 201、root@pam!demo · 2026/12/04 hh:mm、startup for container '201' failed → opened "任务日志" · restore: back · 7.0s
+010 button|task-row|更新软件包列表、root@pam!demo · 2026/12/03 hh:mm → opened "任务日志" · restore: back · 8.7s
+viewport 1
+012 button|task-row|关机 101、root@pam!demo · 2026/12/02 hh:mm → opened "任务日志" · restore: back · 7.4s
+tapped 10 controls; disabled: 
+page time 126s

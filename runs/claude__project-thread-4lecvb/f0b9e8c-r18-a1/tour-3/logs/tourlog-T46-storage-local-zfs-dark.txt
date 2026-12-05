@@ -1,0 +1,14 @@
+# storage-local-zfs (dark, full tour)
+002 cell|| → no change · restore: in place · 1.8s
+003 cell||#1 → no change · restore: in place · 1.8s
+004 cell||#2 → no change · restore: in place · 1.8s
+005 cell||#3 → no change · restore: in place · 1.8s
+006 cell||#4 → no change · restore: in place · 1.8s
+007 cell||#5 → no change · restore: in place · 1.8s
+008 cell||#6 → no change · restore: in place · 1.8s
+009 cell||#7 → no change · restore: in place · 1.8s
+010 cell||#8 → no change · restore: in place · 1.8s
+viewport 1
+012 cell||#9 → no change · restore: in place · 1.9s
+tapped 10 controls; disabled: 
+page time 43s

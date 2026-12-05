@@ -1,0 +1,26 @@
+# download-url (dark, full tour)
+002 button||取消 → opened "local" · restore: replay from 3 · 11.7s
+  ! step 3 "download" did not arrive
+003 button||下载 → opened "任务进度" · restore: swipe down,replay from 3 · 44.1s
+004 button||ISO 镜像 → no change · restore: in place · 4.1s
+005 button||CT 模板 → changed · restore: in place · 4.7s
+006 cell|| → no change · restore: in place · 5.4s
+007 cell||#1 → no change · restore: in place · 3.7s
+008 field|download-url-field| → keyboard · restore: keyboard,keyboard,keyboard stays · 29.3s
+009 switch|| → no change · restore: keyboard,keyboard,keyboard stays · 26.4s
+viewport 1
+011 field|download-filename-field|文件名 → revealed 1 controls · restore: keyboard · 8.5s
+012 cell||#2 → no change · restore: in place · 3.1s
+013 cell||#3 → no change · restore: in place · 3.1s
+014 cell||#4 → no change · restore: in place · 3.0s
+015 cell||#5 → no change · restore: in place · 2.8s
+016 cell||#6 → no change · restore: in place · 2.7s
+  opt button||不校验
+  opt button||MD5
+  ! menu opener button||校验算法、不校验 gone
+019 button||校验算法、不校验 → menu [不校验 | MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512] · restore: in place · 17.8s
+  opt button||不校验
+  ! menu opener button||校验算法、MD5 gone
+021 button||校验算法、MD5 → menu [不校验 | MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512] · restore: in place · 10.8s
+tapped 16 controls; disabled: button||下载
+page time 223s

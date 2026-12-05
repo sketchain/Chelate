@@ -1,0 +1,10 @@
+# destroy (dark, full tour)
+002 button||取消 → opened "build-runner" · restore: replay from 3 · 20.0s
+003 cell|| → no change · restore: in place · 3.9s
+004 switch|| → no change · restore: in place · 5.5s
+005 switch||#1 → no change · restore: in place · 5.0s
+006 cell||#1 → no change · restore: in place · 3.4s
+007 cell||#2 → no change · restore: in place · 3.7s
+008 field|destroy-confirmation|201 → keyboard · restore: keyboard · 21.8s
+tapped 7 controls; disabled: button|destroy-start|删除
+page time 136s

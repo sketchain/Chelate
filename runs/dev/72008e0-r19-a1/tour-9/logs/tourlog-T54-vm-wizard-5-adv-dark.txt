@@ -1,0 +1,16 @@
+# vm-wizard-5-adv (dark, full tour)
+  ! step 5 "step 2" did not arrive
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.8s
+005 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 122.2s
+006 cell|| → no change · restore: in place · 3.4s
+007 switch|| → no change · restore: in place · 4.6s
+008 switch||#1 → no change · restore: in place · 4.4s
+009 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 9.0s
+010 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 12.3s
+011 button|wizard-step-5|6、内存 → wizard step changed · restore: in place · 3.1s
+012 field||内存 (MiB) → keyboard · restore: keyboard · 13.0s
+013 button|wizard-back|上一步 → wizard step changed · restore: step bar · 16.0s
+014 button|wizard-next|下一步 → wizard step changed · restore: step bar · 9.4s
+015 button|wizard-step-6|网络 → wizard step changed · restore: step bar · 10.4s
+tapped 12 controls; disabled: button|wizard-step-6|7、网络; button|wizard-step-7|8、确认; field||共享; field||最小内存 (MiB)
+page time 412s

@@ -1,0 +1,400 @@
+      Button, 0x119fc2080, {{207.0, 779.7}, {179.0, 50.3}}, identifier: 'wizard-next', label: '下一步'
+      Button, 0x119f3e1c0, {{349.0, 66.0}, {30.0, 36.0}}
+      CollectionView, 0x119f3e940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x119fab200, {{0.0, 62.0}, {402.0, 116.0}}
+      Other, 0x119fab480, {{0.0, 62.0}, {402.0, 116.0}}
+      Other, 0x119fab5c0, {{0.0, 132.0}, {687.0, 116.0}}
+      Other, 0x119fad680, {{-16.0, -928.3}, {434.0, 1525.7}}
+      Cell, 0x119fad7c0, {{16.0, 213.3}, {370.0, 52.3}}
+      Cell, 0x119fae300, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119faed00, {{32.0, 264.7}, {338.0, 1.0}}
+      Cell, 0x119faee40, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119faf840, {{32.0, 317.0}, {338.0, 1.0}}
+      Cell, 0x119faf980, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fb8500, {{32.0, 369.3}, {338.0, 1.0}}
+      Cell, 0x119fb8640, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb9180, {{32.0, 421.7}, {338.0, 1.0}}
+      Cell, 0x119fb92c0, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fb9e00, {{32.0, 474.0}, {338.0, 1.0}}
+      Cell, 0x119fb9f40, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fbaa80, {{32.0, 526.3}, {338.0, 1.0}}
+      Other, 0x119fbabc0, {{-16.0, 597.3}, {434.0, 174.7}}
+      Cell, 0x119fbad00, {{16.0, 597.3}, {370.0, 40.3}}
+      Cell, 0x119fbb480, {{16.0, 637.7}, {370.0, 52.3}}
+      Cell, 0x119fbbd40, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc0640, {{32.0, 688.7}, {338.0, 1.0}}
+      Cell, 0x119fc0780, {{16.0, 742.0}, {370.0, 29.7}}
+      Cell, 0x119fc0f00, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119fc1a40, {{369.0, 178.3}, {30.0, 591.3}}, label: '垂直滚动条, 2页', value: 0%
+      Image, 0x119f3e300, {{353.0, 73.0}, {22.0, 22.0}}, identifier: 'ellipsis.circle', label: '更多'
+      Other, 0x119f3ea80, {{-16.0, -1632.0}, {434.0, 2332.7}}
+      Other, 0x119f3ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x119f3ed00, {{0.0, 0.0}, {402.0, 874.0}}
+      Cell, 0x119f3ee40, {{16.0, 116.0}, {370.0, 40.3}}
+      Cell, 0x119f3f5c0, {{16.0, 156.3}, {370.0, 52.7}}
+      Cell, 0x119fd75c0, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd5040, {{110.0, 208.0}, {260.0, 1.0}}
+      Cell, 0x119fd5180, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119f59a40, {{110.0, 260.7}, {260.0, 1.0}}
+      Cell, 0x119f5a080, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f5b700, {{110.0, 313.3}, {260.0, 1.0}}
+      Cell, 0x119f5ae40, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119ff3200, {{110.0, 366.0}, {260.0, 1.0}}
+      Cell, 0x119ff30c0, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff2080, {{110.0, 418.7}, {260.0, 1.0}}
+      Cell, 0x119ff3700, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff12c0, {{110.0, 471.3}, {260.0, 1.0}}
+      Cell, 0x119ff2e40, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119ff1180, {{110.0, 524.0}, {260.0, 1.0}}
+      Cell, 0x119ff0280, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f72800, {{110.0, 576.7}, {260.0, 1.0}}
+      Cell, 0x119f717c0, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x119f730c0, {{110.0, 629.3}, {260.0, 1.0}}
+      Other, 0x119f73e80, {{-16.0, 700.7}, {434.0, 110.7}}
+      Cell, 0x119f71540, {{16.0, 700.7}, {370.0, 40.3}}
+      Cell, 0x11a000500, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x119fa8280, {{-16.0, 811.0}, {434.0, 1838.0}}
+      Cell, 0x119fa83c0, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fa8dc0, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0%
+      Other, 0x119fab340, {{0.0, 62.0}, {402.0, 116.0}}
+      Button, 0x119fab700, {{16.0, 140.0}, {67.7, 30.0}}, identifier: 'wizard-step-0', label: '1、常规', Selected
+      Button, 0x119fabac0, {{91.7, 140.0}, {75.7, 30.0}}, identifier: 'wizard-step-1', label: '模板'
+      Button, 0x119fabe80, {{175.3, 140.0}, {75.7, 30.0}}, identifier: 'wizard-step-2', label: '磁盘'
+      Button, 0x119fac280, {{259.0, 140.0}, {76.3, 30.0}}, identifier: 'wizard-step-3', label: 'CPU'
+      Button, 0x119fac640, {{343.3, 140.0}, {75.7, 30.0}}, identifier: 'wizard-step-4', label: '内存'
+      Button, 0x119faca00, {{427.0, 140.0}, {75.7, 30.0}}, identifier: 'wizard-step-5', label: '网络'
+      Button, 0x119facdc0, {{510.7, 140.0}, {76.7, 30.0}}, identifier: 'wizard-step-6', label: 'DNS'
+      Button, 0x119fad180, {{595.3, 140.0}, {75.7, 30.0}}, identifier: 'wizard-step-7', label: '确认'
+      Other, 0x119fad900, {{16.0, 213.3}, {370.0, 52.3}}
+      Other, 0x119fadb80, {{16.0, 213.3}, {370.0, 52.3}}
+      Other, 0x119fae440, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119fae6c0, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119faef80, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119faf200, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119fafac0, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fafd40, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fb8780, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb8a00, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb9400, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fb9680, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fba080, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fba300, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fbae40, {{16.0, 597.3}, {370.0, 40.3}}
+      Other, 0x119fbaf80, {{16.0, 597.3}, {370.0, 40.3}}
+      Other, 0x119fbb5c0, {{16.0, 637.7}, {370.0, 52.3}}
+      Other, 0x119fbb840, {{16.0, 637.7}, {370.0, 52.3}}
+      Other, 0x119fbbe80, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc0140, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc08c0, {{16.0, 742.0}, {370.0, 29.7}}
+      Other, 0x119fc0a00, {{16.0, 742.0}, {370.0, 29.7}}
+      Other, 0x119fc1040, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119fc12c0, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119fc1b80, {{396.0, 181.3}, {3.0, 288.3}}
+      Other, 0x119f3ef80, {{16.0, 116.0}, {370.0, 40.3}}
+      Other, 0x119f3f0c0, {{16.0, 116.0}, {370.0, 40.3}}
+      Other, 0x119f3f700, {{16.0, 156.3}, {370.0, 52.7}}
+      Other, 0x119f3f980, {{16.0, 156.3}, {370.0, 52.7}}
+      Other, 0x119fd7700, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd5f40, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd4dc0, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119fd4280, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119f5a1c0, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f59cc0, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f5b840, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119f5bd40, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119ff3ac0, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff3d40, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff2940, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff2d00, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff2bc0, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119ff1040, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119f73840, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f71f40, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f726c0, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x119f72d00, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x119f71a40, {{16.0, 700.7}, {370.0, 40.3}}
+      Other, 0x119f71900, {{16.0, 700.7}, {370.0, 40.3}}
+      Other, 0x11a000f00, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x11a0008c0, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x119fa8500, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fa88c0, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fa8f00, {{396.0, 119.0}, {3.0, 645.0}}
+      StaticText, 0x119fab840, {{28.0, 146.0}, {9.7, 18.0}}, label: '1'
+      StaticText, 0x119fab980, {{41.7, 146.0}, {30.0, 18.0}}, label: '常规'
+      Image, 0x119fabc00, {{105.0, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fabd40, {{125.3, 146.0}, {30.0, 18.0}}, label: '模板'
+      Image, 0x119fac000, {{188.7, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fac140, {{209.0, 146.0}, {30.0, 18.0}}, label: '磁盘'
+      Image, 0x119fac3c0, {{272.3, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fac500, {{292.7, 146.0}, {30.7, 18.0}}, label: 'CPU'
+      Image, 0x119fac780, {{356.7, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fac8c0, {{377.0, 146.0}, {30.0, 18.0}}, label: '内存'
+      Image, 0x119facb40, {{440.3, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119facc80, {{460.7, 146.0}, {30.0, 18.0}}, label: '网络'
+      Image, 0x119facf00, {{524.0, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fad040, {{544.3, 146.0}, {31.0, 18.0}}, label: 'DNS'
+      Image, 0x119fad2c0, {{608.7, 147.7}, {15.0, 15.0}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected
+      StaticText, 0x119fad400, {{629.0, 146.0}, {30.0, 18.0}}, label: '确认'
+      Other, 0x119fada40, {{16.0, 213.3}, {370.0, 52.3}}
+      Other, 0x119fadcc0, {{16.0, 213.3}, {370.0, 52.3}}
+      Other, 0x119fae580, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119fae800, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119faf0c0, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119faf340, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119fafc00, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fafe80, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fb88c0, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb8b40, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb9540, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fb97c0, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fba1c0, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fba440, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fbb0c0, {{16.0, 597.3}, {370.0, 40.3}}
+      Other, 0x119fbb700, {{16.0, 637.7}, {370.0, 52.3}}
+      Other, 0x119fbb980, {{16.0, 637.7}, {370.0, 52.3}}
+      Other, 0x119fc0000, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc0280, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc0b40, {{16.0, 742.0}, {370.0, 29.7}}
+      Other, 0x119fc1180, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119fc1400, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119f3f200, {{16.0, 116.0}, {370.0, 40.3}}
+      Other, 0x119f3f840, {{16.0, 156.3}, {370.0, 52.7}}
+      Other, 0x119f3fac0, {{16.0, 156.3}, {370.0, 52.7}}
+      Other, 0x119fd5cc0, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd6e40, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd4f00, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119fd4640, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119f5a300, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f59b80, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f5be80, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119f5b980, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119ff3c00, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff17c0, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff2a80, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff2580, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff2f80, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119ff1f40, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119f72f80, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f72080, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f72a80, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x119f73700, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x119f71680, {{16.0, 700.7}, {370.0, 40.3}}
+      Other, 0x11a000c80, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x11a000b40, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x119fa8640, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fa8a00, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fade00, {{16.0, 213.3}, {370.0, 52.3}}
+      Other, 0x119fae940, {{16.0, 265.7}, {370.0, 52.3}}
+      Other, 0x119faf480, {{16.0, 318.0}, {370.0, 52.3}}
+      Other, 0x119fb8000, {{16.0, 370.3}, {370.0, 52.3}}
+      Other, 0x119fb8c80, {{16.0, 422.7}, {370.0, 52.3}}
+      Other, 0x119fb9900, {{16.0, 475.0}, {370.0, 52.3}}
+      Other, 0x119fba580, {{16.0, 527.3}, {370.0, 52.3}}
+      Other, 0x119fbb200, {{16.0, 597.3}, {370.0, 40.3}}
+      Other, 0x119fbbac0, {{16.0, 637.7}, {370.0, 52.3}}
+      Other, 0x119fc03c0, {{16.0, 690.0}, {370.0, 52.3}}
+      Other, 0x119fc0c80, {{16.0, 742.0}, {370.0, 29.7}}
+      Other, 0x119fc1540, {{16.0, 871.3}, {370.0, 52.3}}
+      Other, 0x119f3f340, {{16.0, 116.0}, {370.0, 40.3}}
+      Other, 0x119f3fc00, {{16.0, 156.3}, {370.0, 52.7}}
+      Other, 0x119fd6f80, {{16.0, 209.0}, {370.0, 52.7}}
+      Other, 0x119fd4780, {{16.0, 261.7}, {370.0, 52.7}}
+      Other, 0x119f58dc0, {{16.0, 314.3}, {370.0, 52.7}}
+      Other, 0x119f5bc00, {{16.0, 367.0}, {370.0, 52.7}}
+      Other, 0x119ff1900, {{16.0, 419.7}, {370.0, 52.7}}
+      Other, 0x119ff26c0, {{16.0, 472.3}, {370.0, 52.7}}
+      Other, 0x119ff35c0, {{16.0, 525.0}, {370.0, 52.7}}
+      Other, 0x119f73480, {{16.0, 577.7}, {370.0, 52.7}}
+      Other, 0x119f735c0, {{16.0, 630.3}, {370.0, 52.7}}
+      Other, 0x11a000dc0, {{16.0, 700.7}, {370.0, 40.3}}
+      Other, 0x11a000780, {{16.0, 741.0}, {370.0, 52.7}}
+      Other, 0x119fa8780, {{16.0, 828.7}, {370.0, 52.3}}
+      Other, 0x119fa8b40, {{16.0, 828.7}, {370.0, 52.3}}
+      StaticText, 0x119fadf40, {{32.0, 229.3}, {34.0, 20.3}}, label: '节点'
+      Button, 0x119fae080, {{32.0, 222.3}, {338.0, 34.3}}, label: '节点、pve'
+      StaticText, 0x119faea80, {{32.0, 281.8}, {42.3, 20.3}}, label: 'CT ID'
+      TextField, 0x119faebc0, {{32.0, 281.0}, {338.0, 22.0}}, label: 'CT ID', value: 103
+      StaticText, 0x119faf5c0, {{32.0, 334.2}, {50.7, 20.3}}, label: '主机名'
+      TextField, 0x119faf700, {{32.0, 333.3}, {338.0, 22.0}}, label: '主机名'
+      Switch, 0x119fb8140, {{16.0, 370.3}, {370.0, 52.3}}, label: '无特权的容器', value: 1
+      Switch, 0x119fb8dc0, {{16.0, 422.7}, {370.0, 52.3}}, label: '嵌套', value: 1
+      Switch, 0x119fb9a40, {{16.0, 475.0}, {370.0, 52.3}}, label: '添加到高可用', value: 0
+      StaticText, 0x119fba6c0, {{32.0, 543.3}, {50.7, 20.3}}, label: '资源池'
+      Button, 0x119fba800, {{32.0, 536.3}, {338.0, 34.3}}, label: '资源池、无'
+      StaticText, 0x119fbb340, {{16.0, 597.3}, {370.0, 40.3}}, label: '密码'
+      SecureTextField, 0x119fbbc00, {{32.0, 653.7}, {338.0, 20.3}}, identifier: 'ct-password', placeholderValue: '密码', value: •••••••••••••
+      SecureTextField, 0x119fc0500, {{32.0, 706.0}, {338.0, 20.3}}, identifier: 'ct-password-confirm', placeholderValue: '确认密码', value: •••••••••••••
+      StaticText, 0x119fc0dc0, {{16.0, 742.0}, {370.0, 29.7}}, label: '至少 5 个字符。填写了 SSH 公钥时可以不设密码。'
+      Button, 0x119fc1680, {{16.0, 871.3}, {370.0, 52.3}}, label: '加载 SSH 密钥文件'
+      StaticText, 0x119f3f480, {{16.0, 116.0}, {370.0, 40.3}}, label: 'pve'
+      Button, 0x119f3fd40, {{16.0, 156.3}, {370.0, 52.7}}, identifier: 'node-pve', label: '节点、pve、CPU、内存、运行时间', value: 4.6%、48%、29天12小时
+      Button, 0x119fd6bc0, {{16.0, 209.0}, {370.0, 52.7}}, identifier: 'guest-100', label: '100、debian-web、CPU、内存、运行时间', value: 3.1%、40%、29天6小时
+      Button, 0x119fd48c0, {{16.0, 261.7}, {370.0, 52.7}}, identifier: 'guest-101', label: '101、win11-desktop、已停止'
+      Button, 0x119f59180, {{16.0, 314.3}, {370.0, 52.7}}, identifier: 'guest-102', label: '102、homeassistant、CPU、内存、运行时间', value: 1.2%、65%、7天
+      Button, 0x119f5bac0, {{16.0, 367.0}, {370.0, 52.7}}, identifier: 'guest-200', label: '200、pihole、CPU、内存、运行时间', value: 0.4%、26%、29天6小时
+      Button, 0x119ff1a40, {{16.0, 419.7}, {370.0, 52.7}}, identifier: 'guest-201', label: '201、build-runner、已停止'
+      Button, 0x119ff2800, {{16.0, 472.3}, {370.0, 52.7}}, identifier: 'guest-9000', label: '9000、tpl-debian-13、模板'
+      Button, 0x119ff0c80, {{16.0, 525.0}, {370.0, 52.7}}, identifier: 'guest-9001', label: '9001、tpl-alpine、模板'
+      Button, 0x119f72440, {{16.0, 577.7}, {370.0, 52.7}}, identifier: 'storage-local', label: '存储、local、21.4 GiB / 93.9 GiB · 23%'
+      Button, 0x119f73c00, {{16.0, 630.3}, {370.0, 52.7}}, identifier: 'storage-local-zfs', label: '存储、local-zfs、412 GiB / 1.72 TiB · 23%'
+      StaticText, 0x11a0003c0, {{16.0, 700.7}, {370.0, 40.3}}, label: 'pve2'
+      Button, 0x11a000640, {{16.0, 741.0}, {370.0, 52.7}}, identifier: 'node-pve2', label: '节点、pve2、CPU、内存、运行时间', value: 1.2%、19%、10天
+      StaticText, 0x119fa8c80, {{16.0, 828.7}, {370.0, 52.3}}, label: '更新于 6:23:10'
+      StaticText, 0x119fae1c0, {{326.0, 229.3}, {27.7, 20.3}}, label: 'pve'
+      StaticText, 0x119fb8280, {{32.0, 386.3}, {101.3, 20.3}}, label: '无特权的容器'
+      Switch, 0x119fb83c0, {{309.0, 382.7}, {63.0, 28.0}}, value: 1
+      StaticText, 0x119fb8f00, {{32.0, 438.7}, {34.0, 20.3}}, label: '嵌套'
+      Switch, 0x119fb9040, {{309.0, 435.0}, {63.0, 28.0}}, value: 1
+      StaticText, 0x119fb9b80, {{32.0, 491.0}, {101.3, 20.3}}, label: '添加到高可用'
+      Switch, 0x119fb9cc0, {{309.0, 487.3}, {63.0, 28.0}}, value: 0
+      StaticText, 0x119fba940, {{336.7, 543.3}, {17.0, 20.3}}, label: '无'
+      Image, 0x119fc17c0, {{29.0, 884.3}, {24.0, 26.3}}, identifier: 'doc.badge.plus', label: 'doc.badge.plus'
+      StaticText, 0x119fc1900, {{29.0, 884.3}, {186.0, 26.3}}, label: '加载 SSH 密钥文件'
+      StaticText, 0x119f3fe80, {{63.0, 167.7}, {22.0, 30.8}}, label: '节点'
+      Other, 0x119fd7c00, {{35.7, 178.3}, {9.0, 9.0}}
+      StaticText, 0x119fd7d40, {{110.0, 164.3}, {27.7, 20.3}}, label: 'pve'
+      Other, 0x119fd57c0, {{111.3, 186.7}, {44.0, 14.3}}, label: 'CPU', value: 4.6%
+      Other, 0x119fd5b80, {{179.3, 186.7}, {40.7, 14.3}}, label: '内存', value: 48%
+      Other, 0x119fd7340, {{246.7, 186.7}, {84.0, 14.3}}, label: '运行时间', value: 29天12小时
+      Image, 0x119fd7480, {{360.7, 176.7}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119fd6d00, {{63.5, 219.7}, {21.0, 32.3}}, label: '100'
+      Other, 0x119fd66c0, {{35.7, 231.0}, {9.0, 9.0}}
+      StaticText, 0x119fd6800, {{110.0, 217.0}, {90.7, 20.3}}, label: 'debian-web'
+      Other, 0x119fd6440, {{111.3, 239.3}, {44.0, 14.3}}, label: 'CPU', value: 3.1%
+      Other, 0x119fd61c0, {{179.3, 239.3}, {40.7, 14.3}}, label: '内存', value: 40%
+      Other, 0x119fd5540, {{246.7, 239.3}, {76.3, 14.3}}, label: '运行时间', value: 29天6小时
+      Image, 0x119fd52c0, {{360.7, 229.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119fd4a00, {{63.5, 272.3}, {21.0, 32.3}}, label: '101'
+      Other, 0x119fd43c0, {{35.7, 283.7}, {9.0, 9.0}}
+      StaticText, 0x119fd4500, {{110.0, 269.7}, {109.7, 20.3}}, label: 'win11-desktop'
+      StaticText, 0x119fd4000, {{110.0, 292.0}, {36.0, 14.3}}, label: '已停止'
+      Image, 0x119fd4140, {{360.7, 282.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119f59e00, {{63.5, 325.0}, {21.0, 32.3}}, label: '102'
+      Other, 0x119f59900, {{35.7, 336.3}, {9.0, 9.0}}
+      StaticText, 0x119f5a6c0, {{110.0, 322.3}, {110.7, 20.3}}, label: 'homeassistant'
+      Other, 0x119f5a800, {{111.3, 344.7}, {44.0, 14.3}}, label: 'CPU', value: 1.2%
+      Other, 0x119f5abc0, {{179.3, 344.7}, {40.7, 14.3}}, label: '内存', value: 65%
+      Other, 0x119f5af80, {{246.7, 344.7}, {34.3, 14.3}}, label: '运行时间', value: 7天
+      Image, 0x119f5b200, {{360.7, 334.7}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119f5a440, {{63.5, 377.0}, {21.0, 33.7}}, label: '200'
+      Other, 0x119f59680, {{35.7, 389.0}, {9.0, 9.0}}
+      StaticText, 0x119f592c0, {{110.0, 375.0}, {46.3, 20.3}}, label: 'pihole'
+      Other, 0x119f59540, {{111.3, 397.3}, {44.0, 14.3}}, label: 'CPU', value: 0.4%
+      Other, 0x119f59040, {{179.3, 397.3}, {40.7, 14.3}}, label: '内存', value: 26%
+      Other, 0x119f67e80, {{246.7, 397.3}, {76.3, 14.3}}, label: '运行时间', value: 29天6小时
+      Image, 0x119ff1b80, {{360.7, 387.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119ff3340, {{63.5, 429.7}, {21.0, 33.7}}, label: '201'
+      Other, 0x119ff1400, {{35.7, 441.7}, {9.0, 9.0}}
+      StaticText, 0x119ff1e00, {{110.0, 427.7}, {94.7, 20.3}}, label: 'build-runner'
+      StaticText, 0x119ff2300, {{110.0, 450.0}, {36.0, 14.3}}, label: '已停止'
+      Image, 0x119ff2440, {{360.7, 440.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119ff1680, {{60.0, 483.0}, {28.0, 32.3}}, label: '9000'
+      Other, 0x119ff0640, {{35.7, 494.3}, {9.0, 9.0}}
+      StaticText, 0x119ff0780, {{110.0, 480.3}, {104.0, 20.3}}, label: 'tpl-debian-13'
+      StaticText, 0x119ff08c0, {{110.0, 502.7}, {24.0, 14.3}}, label: '模板'
+      Image, 0x119ff0140, {{360.7, 492.7}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119ff0f00, {{60.0, 535.0}, {28.0, 33.7}}, label: '9001'
+      Other, 0x119ff0a00, {{35.7, 547.0}, {9.0, 9.0}}
+      StaticText, 0x119ff0000, {{110.0, 533.0}, {72.7, 20.3}}, label: 'tpl-alpine'
+      StaticText, 0x119ff03c0, {{110.0, 555.3}, {24.0, 14.3}}, label: '模板'
+      Image, 0x119ff0500, {{360.7, 545.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119f73d40, {{63.0, 589.7}, {22.0, 29.7}}, label: '存储'
+      Other, 0x119f71b80, {{35.7, 599.7}, {9.0, 9.0}}
+      StaticText, 0x119f721c0, {{110.0, 585.7}, {35.7, 20.3}}, label: 'local'
+      StaticText, 0x119f72940, {{110.0, 608.0}, {148.0, 14.3}}, label: '21.4 GiB / 93.9 GiB · 23%'
+      Image, 0x119f72580, {{360.7, 598.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x119f72bc0, {{63.0, 642.3}, {22.0, 29.7}}, label: '存储'
+      Other, 0x119f73980, {{35.7, 652.3}, {9.0, 9.0}}
+      StaticText, 0x119f71cc0, {{110.0, 638.3}, {65.3, 20.3}}, label: 'local-zfs'
+      StaticText, 0x119f71e00, {{110.0, 660.7}, {143.0, 14.3}}, label: '412 GiB / 1.72 TiB · 23%'
+      Image, 0x119f73200, {{360.7, 650.7}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      StaticText, 0x11a000280, {{63.0, 752.3}, {22.0, 30.8}}, label: '节点'
+      Other, 0x11a000140, {{35.7, 763.0}, {9.0, 9.0}}
+      StaticText, 0x119fe4780, {{110.0, 749.0}, {37.3, 20.3}}, label: 'pve2'
+      Other, 0x119fe4a00, {{111.3, 771.3}, {44.0, 14.3}}, label: 'CPU', value: 1.2%
+      Other, 0x119fe4140, {{179.3, 771.3}, {40.7, 14.3}}, label: '内存', value: 19%
+      Other, 0x119fe4500, {{246.7, 771.3}, {42.0, 14.3}}, label: '运行时间', value: 10天
+      Image, 0x119fa8140, {{360.7, 761.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+      Image, 0x119f4fe80, {{64.3, 167.7}, {19.7, 15.3}}, identifier: 'server.rack', label: 'server.rack'
+      StaticText, 0x119fd7ac0, {{63.0, 185.2}, {22.0, 13.3}}, label: '节点'
+      Image, 0x119fd5900, {{111.3, 189.0}, {9.7, 9.7}}, identifier: 'cpu', label: 'cpu'
+      StaticText, 0x119fd5a40, {{125.3, 186.7}, {30.0, 14.3}}, label: '4.6%'
+      Image, 0x119fd70c0, {{179.3, 189.7}, {10.0, 8.3}}, identifier: 'memorychip', label: 'memorychip'
+      StaticText, 0x119fd7200, {{193.7, 186.7}, {26.3, 14.3}}, label: '48%'
+      Image, 0x119fd7840, {{246.7, 189.0}, {9.7, 9.7}}, identifier: 'clock', label: '时钟'
+      StaticText, 0x119fd7980, {{260.0, 186.7}, {70.7, 14.3}}, label: '29天12小时'
+      Image, 0x119fd6940, {{64.0, 219.7}, {20.0, 17.0}}, identifier: 'desktopcomputer', label: '电脑'
+      StaticText, 0x119fd6a80, {{63.5, 238.7}, {21.0, 13.3}}, label: '100'
+      Image, 0x119fd6580, {{111.3, 241.7}, {9.7, 9.7}}, identifier: 'cpu', label: 'cpu'
+      StaticText, 0x119fd6080, {{125.3, 239.3}, {30.0, 14.3}}, label: '3.1%'
+      Image, 0x119fd6300, {{179.3, 242.3}, {10.0, 8.3}}, identifier: 'memorychip', label: 'memorychip'
+      StaticText, 0x119fd5e00, {{193.7, 239.3}, {26.3, 14.3}}, label: '40%'
+      Image, 0x119fd5680, {{246.7, 241.7}, {9.7, 9.7}}, identifier: 'clock', label: '时钟'
+      StaticText, 0x119fd5400, {{260.0, 239.3}, {63.0, 14.3}}, label: '29天6小时'
+      Image, 0x119fd4c80, {{64.0, 272.3}, {20.0, 17.0}}, identifier: 'desktopcomputer', label: '电脑'
+      StaticText, 0x119fd4b40, {{63.5, 291.3}, {21.0, 13.3}}, label: '101'
+      Image, 0x119f59f40, {{64.0, 325.0}, {20.0, 17.0}}, identifier: 'desktopcomputer', label: '电脑'
+      StaticText, 0x119f5aa80, {{63.5, 344.0}, {21.0, 13.3}}, label: '102'
+      Image, 0x119f5a940, {{111.3, 347.0}, {9.7, 9.7}}, identifier: 'cpu', label: 'cpu'
+      StaticText, 0x119f5b5c0, {{125.3, 344.7}, {30.0, 14.3}}, label: '1.2%'
+      Image, 0x119f5b480, {{179.3, 347.7}, {10.0, 8.3}}, identifier: 'memorychip', label: 'memorychip'
+      StaticText, 0x119f5ad00, {{193.7, 344.7}, {26.3, 14.3}}, label: '65%'
+      Image, 0x119f5b0c0, {{246.7, 347.0}, {9.7, 9.7}}, identifier: 'clock', label: '时钟'
+      StaticText, 0x119f5b340, {{260.0, 344.7}, {21.0, 14.3}}, label: '7天'
+      Image, 0x119f5a580, {{65.7, 377.0}, {17.0, 18.3}}, identifier: 'shippingbox', label: '方框'
+      StaticText, 0x119f597c0, {{63.5, 397.3}, {21.0, 13.3}}, label: '200'
+      Image, 0x119f59400, {{111.3, 399.7}, {9.7, 9.7}}, identifier: 'cpu', label: 'cpu'
+      StaticText, 0x119f58c80, {{125.3, 397.3}, {30.0, 14.3}}, label: '0.4%'
+      Image, 0x119f58f00, {{179.3, 400.3}, {10.0, 8.3}}, identifier: 'memorychip', label: 'memorychip'
+      StaticText, 0x119f58b40, {{193.7, 397.3}, {26.3, 14.3}}, label: '26%'
+      Image, 0x119ff3480, {{246.7, 399.7}, {9.7, 9.7}}, identifier: 'clock', label: '时钟'
+      StaticText, 0x119ff3840, {{260.0, 397.3}, {63.0, 14.3}}, label: '29天6小时'
+      Image, 0x119ff3980, {{65.7, 429.7}, {17.0, 18.3}}, identifier: 'shippingbox', label: '方框'
+      StaticText, 0x119ff1cc0, {{63.5, 450.0}, {21.0, 13.3}}, label: '201'
+      Image, 0x119ff21c0, {{64.0, 483.0}, {20.0, 17.0}}, identifier: 'desktopcomputer', label: '电脑'
+      StaticText, 0x119ff1540, {{60.0, 502.0}, {28.0, 13.3}}, label: '9000'
+      Image, 0x119ff0dc0, {{65.7, 535.0}, {17.0, 18.3}}, identifier: 'shippingbox', label: '方框'
+      StaticText, 0x119ff0b40, {{60.0, 555.3}, {28.0, 13.3}}, label: '9001'
+      Image, 0x119f73340, {{64.3, 589.7}, {19.7, 14.3}}, identifier: 'externaldrive', label: 'externaldrive'
+      StaticText, 0x119f72300, {{63.0, 606.0}, {22.0, 13.3}}, label: '存储'
+      Image, 0x119f73ac0, {{64.3, 642.3}, {19.7, 14.3}}, identifier: 'externaldrive', label: 'externaldrive'
+      StaticText, 0x119f72e40, {{63.0, 658.7}, {22.0, 13.3}}, label: '存储'
+      Image, 0x11a000a00, {{64.3, 752.3}, {19.7, 15.3}}, identifier: 'server.rack', label: 'server.rack'
+      StaticText, 0x11a000000, {{63.0, 769.8}, {22.0, 13.3}}, label: '节点'
+      Image, 0x119fe4000, {{111.3, 773.7}, {9.7, 9.7}}, identifier: 'cpu', label: 'cpu'
+      StaticText, 0x119fe4640, {{125.3, 771.3}, {30.0, 14.3}}, label: '1.2%'
+      Image, 0x119fe4280, {{179.3, 774.3}, {10.0, 8.3}}, identifier: 'memorychip', label: 'memorychip'
+      StaticText, 0x119fe43c0, {{193.7, 771.3}, {26.3, 14.3}}, label: '19%'
+      Image, 0x119fe48c0, {{246.7, 773.7}, {9.7, 9.7}}, identifier: 'clock', label: '时钟'
+      StaticText, 0x119fa8000, {{260.0, 771.3}, {28.7, 14.3}}, label: '10天'
+    }
+    ↪︎Find: Elements matching predicate '"ct-password-confirm" IN identifiers'
+      Output: {
+        SecureTextField, 0x119f2c500, {{32.0, 706.0}, {338.0, 20.3}}, identifier: 'ct-password-confirm', placeholderValue: '确认密码', value: •••••••••••••
+      }
+      ↪︎Find: First Match
+        Output: {
+          SecureTextField, 0x11cd64500, {{32.0, 706.0}, {338.0, 20.3}}, identifier: 'ct-password-confirm', placeholderValue: '确认密码', value: •••••••••••••
+        }
+Reason: (tour problems are reported, not gating)
+    t =  1881.25s Tear Down
+    t =  1881.25s         Setting appearance mode to Light
+    t =  1883.28s             Wait for org.sketchain.chelate to idle
+Test Case '-[ChelateUITests.TourCTWizard test2Steps4to7]' passed (1884.291 seconds).
+Test Suite 'TourCTWizard' passed at 2026-12-05 06:23:40.064.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 3544.471 (3544.476) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-05 06:23:40.065.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 3544.471 (3544.477) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 06:23:40.065.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 3544.471 (3544.485) seconds
+2026-12-05 06:23:54.063 xcodebuild[6830:24033] [MT] IDETestOperationsObserverDebug: 3781.956 elapsed -- Testing started completed.
+2026-12-05 06:23:54.063 xcodebuild[6830:24033] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 06:23:54.063 xcodebuild[6830:24033] [MT] IDETestOperationsObserverDebug: 3781.968 sec, +3781.968 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

@@ -1,0 +1,149 @@
+Application, 0x11847e080, pid: 72563, label: 'Chelate' <App element pid: 72563>
+  Window (Main), 0x11847de00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4331374592.3>
+    Other, 0x11847da40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4346221568.4>
+      Other, 0x11847c500, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4345887744.5>
+        Other, 0x11847d540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4331373568.6>
+          Other, 0x11847c8c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4345634240.7>
+            Other, 0x11847ee40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332229888.8>
+              Other, 0x11847f340, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332236160.9>
+                Other, 0x11847c3c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4347632512.11>
+                  Other, 0x11847cb40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332525248.13>
+                    NavigationBar, 0x11847c640, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '选项' <AX element pid: 72563, elementOrHash.elementID: 4348610048.94>
+                      Button, 0x11847f200, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'debian-web' <AX element pid: 72563, elementOrHash.elementID: 4911932992.95>
+                      StaticText, 0x11847dcc0, {{184.0, 73.7}, {34.0, 20.7}}, label: '选项' <AX element pid: 72563, elementOrHash.elementID: 4920466432.609>
+                    Other, 0x11847c140, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332527040.14>
+                      Other, 0x11847fe80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4345597888.16>
+                        Other, 0x11847d2c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4920462848.610>
+                          Other, 0x11847f840, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4345640512.611>
+                            CollectionView, 0x11847c280, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4933042176.612>
+                              Other, 0x11847e6c0, {{-16.0, -1632.0}, {434.0, 2190.3}} <AX element pid: 72563, elementOrHash.elementID: 4933002240.613>
+                              Other, 0x11847ed00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4346207232.614>
+                              Other, 0x11847fc00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4346206784.615>
+                              Cell, 0x11847e940, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4926140928.616>
+                                Other, 0x11847f480, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4911533568.639>
+                                  Other, 0x11847e300, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4346047872.664>
+                                Other, 0x11874f340, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4346044736.640>
+                                  Other, 0x11874e440, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4925779968.665>
+                                    Other, 0x11874cdc0, {{16.0, 151.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345636928.687>
+                                      Button, 0x119025900, {{16.0, 151.0}, {370.0, 71.3}}, identifier: 'option-name', label: '名称、debian-web' <AX element pid: 72563, elementOrHash.elementID: 4345636480.699>
+                                        StaticText, 0x119025b80, {{32.0, 166.0}, {34.0, 20.3}}, label: '名称' <AX element pid: 72563, elementOrHash.elementID: 4345640064.700>
+                                        StaticText, 0x119025680, {{32.0, 189.3}, {81.7, 18.0}}, label: 'debian-web' <AX element pid: 72563, elementOrHash.elementID: 4345639616.701>
+                                        Image, 0x11854e1c0, {{362.7, 181.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 72563, elementOrHash.elementID: 4345641408.702>
+                              Cell, 0x11854da40, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4926142208.617>
+                                Other, 0x11854f700, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934779904.641>
+                                  Other, 0x11854ed00, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4346046976.666>
+                                Other, 0x11854c3c0, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4346044288.642>
+                                  Other, 0x11854f840, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934811648.667>
+                                    Other, 0x11854cdc0, {{16.0, 222.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4346049216.688>
+                                      Switch, 0x11854e580, {{16.0, 222.3}, {370.0, 52.3}}, identifier: 'option-toggle-onboot', label: '开机自启动', value: 1 <AX element pid: 72563, elementOrHash.elementID: 4346048768.703>
+                                        StaticText, 0x1181bcdc0, {{32.0, 238.3}, {84.3, 20.3}}, label: '开机自启动' <AX element pid: 72563, elementOrHash.elementID: 4346050112.714>
+                                        Switch, 0x1181bd400, {{309.0, 234.7}, {63.0, 28.0}}, value: 1 <AX element pid: 72563, elementOrHash.elementID: 4359055360.715>
+                              Other, 0x1181bf700, {{32.0, 221.3}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936764416.618>
+                              Cell, 0x1181bfc00, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935073792.619>
+                                Other, 0x1181be940, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934781440.643>
+                                  Other, 0x1181bd180, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345939264.668>
+                                Other, 0x1181bed00, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345939712.644>
+                                  Other, 0x1181bd900, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934813184.669>
+                                    Other, 0x1181be440, {{16.0, 274.7}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4346234624.689>
+                                      Button, 0x1181bf980, {{16.0, 274.7}, {370.0, 71.3}}, identifier: 'option-startup', label: '启动/关机顺序、order=any' <AX element pid: 72563, elementOrHash.elementID: 4346234176.704>
+                                        StaticText, 0x1181bd680, {{32.0, 289.7}, {110.3, 20.3}}, label: '启动/关机顺序' <AX element pid: 72563, elementOrHash.elementID: 4346049664.716>
+                                        StaticText, 0x1181bf5c0, {{32.0, 313.0}, {70.3, 18.0}}, label: 'order=any' <AX element pid: 72563, elementOrHash.elementID: 4346233728.717>
+                                        Image, 0x1181bdcc0, {{362.7, 304.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 72563, elementOrHash.elementID: 4346235968.718>
+                              Other, 0x1181bee40, {{32.0, 273.7}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936764928.620>
+                              Cell, 0x1181bcc80, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935075072.621>
+                                Other, 0x1181bd040, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934786048.645>
+                                  Other, 0x1181be800, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345950912.670>
+                                Other, 0x1181bfe80, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345938368.646>
+                                  Other, 0x1181bf0c0, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934814720.671>
+                                    Other, 0x1181bf840, {{16.0, 346.0}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345963712.690>
+                                      Button, 0x1181bd7c0, {{16.0, 346.0}, {370.0, 71.3}}, identifier: 'option-ostype', label: 'OS 类型、Linux 7.x - 2.6 Kernel' <AX element pid: 72563, elementOrHash.elementID: 4345964160.705>
+                                        StaticText, 0x1181bdb80, {{32.0, 361.0}, {61.3, 20.3}}, label: 'OS 类型' <AX element pid: 72563, elementOrHash.elementID: 4346240896.719>
+                                        StaticText, 0x1181bf340, {{32.0, 384.3}, {143.0, 18.0}}, label: 'Linux 7.x - 2.6 Kernel' <AX element pid: 72563, elementOrHash.elementID: 4346235072.720>
+                                        Image, 0x1181bcf00, {{362.7, 376.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 72563, elementOrHash.elementID: 4346235520.721>
+                              Other, 0x1181bd2c0, {{32.0, 345.0}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936765440.622>
+                              Cell, 0x1181be1c0, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935076352.623>
+                                Other, 0x1181be080, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934787584.647>
+                                  Other, 0x1181bfd40, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345949120.672>
+                                Other, 0x1181bcb40, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345950016.648>
+                                  Other, 0x1181bea80, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934816256.673>
+                                    Other, 0x1181bebc0, {{16.0, 417.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4346211712.691>
+                                      Button, 0x1181bd540, {{16.0, 417.3}, {370.0, 71.3}}, identifier: 'option-boot', label: '引导顺序、scsi0, net0' <AX element pid: 72563, elementOrHash.elementID: 4346205888.706>
+                                        StaticText, 0x1181be580, {{32.0, 432.3}, {67.7, 20.3}}, label: '引导顺序' <AX element pid: 72563, elementOrHash.elementID: 4345962816.722>
+                                        StaticText, 0x1181bdf40, {{32.0, 455.7}, {75.0, 18.0}}, label: 'scsi0, net0' <AX element pid: 72563, elementOrHash.elementID: 4345963264.723>
+                                        Image, 0x118555a40, {{362.7, 447.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 72563, elementOrHash.elementID: 4346210816.724>
+                              Other, 0x118557980, {{32.0, 416.3}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936765952.624>
+                              Cell, 0x118557d40, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935077632.625>
+                                Other, 0x1185557c0, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934789632.649>
+                                  Other, 0x1185575c0, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4345947776.674>
+                                Other, 0x1185566c0, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4345948672.650>
+                                  Other, 0x118555040, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934817792.675>
+                                    Other, 0x118556580, {{16.0, 488.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4332389696.692>
+                                      Switch, 0x118555f40, {{16.0, 488.7}, {370.0, 52.3}}, identifier: 'option-toggle-protection', label: '保护', value: 0 <AX element pid: 72563, elementOrHash.elementID: 4345596544.707>
+                                        StaticText, 0x118556300, {{32.0, 504.7}, {34.0, 20.3}}, label: '保护' <AX element pid: 72563, elementOrHash.elementID: 4346056192.725>
+                                        Switch, 0x118556800, {{309.0, 501.0}, {63.0, 28.0}}, value: 0 <AX element pid: 72563, elementOrHash.elementID: 4934926976.726>
+                              Other, 0x118555e00, {{32.0, 487.7}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936766464.626>
+                              Other, 0x118556080, {{-16.0, 558.3}, {434.0, 338.7}} <AX element pid: 72563, elementOrHash.elementID: 4936766976.627>
+                              Cell, 0x1185561c0, {{16.0, 558.3}, {370.0, 40.3}} <AX element pid: 72563, elementOrHash.elementID: 4935085312.628>
+                                Other, 0x118557480, {{16.0, 558.3}, {370.0, 40.3}} <AX element pid: 72563, elementOrHash.elementID: 4936763392.651>
+                                Other, 0x118556440, {{16.0, 558.3}, {370.0, 40.3}} <AX element pid: 72563, elementOrHash.elementID: 4936796800.652>
+                                  Other, 0x118556940, {{16.0, 558.3}, {370.0, 40.3}} <AX element pid: 72563, elementOrHash.elementID: 4936810496.676>
+                                    Other, 0x118555400, {{16.0, 558.3}, {370.0, 40.3}} <AX element pid: 72563, elementOrHash.elementID: 4936159616.693>
+                                      StaticText, 0x118555cc0, {{16.0, 558.3}, {370.0, 40.3}}, label: '硬件行为' <AX element pid: 72563, elementOrHash.elementID: 4332348160.708>
+                              Cell, 0x118556d00, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935078912.629>
+                                Other, 0x118555680, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934791168.653>
+                                  Other, 0x118556e40, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935616704.677>
+                                Other, 0x118555180, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935616256.654>
+                                  Other, 0x118554640, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934819328.678>
+                                    Other, 0x118557ac0, {{16.0, 598.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4936164992.694>
+                                      Switch, 0x118557700, {{16.0, 598.7}, {370.0, 52.3}}, identifier: 'option-toggle-tablet', label: '使用平板指针', value: 1 <AX element pid: 72563, elementOrHash.elementID: 4936166784.709>
+                                        StaticText, 0x118554280, {{32.0, 614.7}, {101.3, 20.3}}, label: '使用平板指针' <AX element pid: 72563, elementOrHash.elementID: 4936160064.727>
+                                        Switch, 0x118557340, {{309.0, 611.0}, {63.0, 28.0}}, value: 1 <AX element pid: 72563, elementOrHash.elementID: 4934928896.728>
+                              Cell, 0x118555540, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935080192.630>
+                                Other, 0x118554500, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935845376.655>
+                                  Other, 0x1185543c0, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935622080.679>
+                                Other, 0x118554780, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4935618944.656>
+                                  Other, 0x118555900, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4934820864.680>
+                                    Other, 0x1185552c0, {{16.0, 651.3}, {370.0, 71.3}} <AX element pid: 72563, elementOrHash.elementID: 4345674624.695>
+                                      Button, 0x118555b80, {{16.0, 651.3}, {370.0, 71.3}}, identifier: 'option-hotplug', label: '热插拔、磁盘, 网络, USB' <AX element pid: 72563, elementOrHash.elementID: 4345669248.710>
+                                        StaticText, 0x118554f00, {{32.0, 666.3}, {50.7, 20.3}}, label: '热插拔' <AX element pid: 72563, elementOrHash.elementID: 4345675072.729>
+                                        StaticText, 0x1185548c0, {{32.0, 689.7}, {106.0, 18.0}}, label: '磁盘, 网络, USB' <AX element pid: 72563, elementOrHash.elementID: 4345667008.730>
+                                        Image, 0x118554a00, {{362.7, 681.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 72563, elementOrHash.elementID: 4345667904.731>
+                              Other, 0x118554c80, {{32.0, 650.3}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936767488.631>
+                              Cell, 0x118554b40, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935081472.632>
+                                Other, 0x1185570c0, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935849472.657>
+                                  Other, 0x118554dc0, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935617600.681>
+                                Other, 0x118554000, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935622976.658>
+                                  Other, 0x118554140, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934822400.682>
+                                    Other, 0x118557840, {{16.0, 722.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4345945984.696>
+                                      Switch, 0x118557e80, {{16.0, 722.7}, {370.0, 52.3}}, identifier: 'option-toggle-acpi', label: 'ACPI 支持', value: 1 <AX element pid: 72563, elementOrHash.elementID: 4345668352.711>
+                                        StaticText, 0x118557c00, {{32.0, 738.7}, {75.0, 20.3}}, label: 'ACPI 支持' <AX element pid: 72563, elementOrHash.elementID: 4345674176.732>
+                                        Switch, 0x118556bc0, {{309.0, 735.0}, {63.0, 28.0}}, value: 1 <AX element pid: 72563, elementOrHash.elementID: 4934930816.733>
+                              Other, 0x118e4c000, {{32.0, 721.7}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936768000.633>
+                              Cell, 0x118e4c140, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935082752.634>
+                                Other, 0x118e4c280, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935851008.659>
+                                  Other, 0x118e4c3c0, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4936158272.683>
+                                Other, 0x118e4c500, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4936157824.660>
+                                  Other, 0x118e4c640, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934823936.684>
+                                    Other, 0x118e4c780, {{16.0, 774.7}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4345941504.697>
+                                      Switch, 0x118e4c8c0, {{16.0, 774.7}, {370.0, 52.3}}, identifier: 'option-toggle-kvm', label: 'KVM 硬件虚拟化', value: 1 <AX element pid: 72563, elementOrHash.elementID: 4345944192.712>
+                                        StaticText, 0x118e4ca00, {{32.0, 790.7}, {125.0, 20.3}}, label: 'KVM 硬件虚拟化' <AX element pid: 72563, elementOrHash.elementID: 4345945536.734>
+                                        Switch, 0x118e4cb40, {{309.0, 787.0}, {63.0, 28.0}}, value: 1 <AX element pid: 72563, elementOrHash.elementID: 4934932736.735>
+                              Other, 0x118e4cc80, {{32.0, 773.7}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936768512.635>
+                              Cell, 0x118e4cdc0, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935084032.636>
+                                Other, 0x118e4cf00, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935855104.661>
+                                  Other, 0x118e4d040, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935617152.685>
+                                Other, 0x118e4d180, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935619392.662>
+                                  Other, 0x118e4d2c0, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4934825472.686>
+                                    Other, 0x118e4d400, {{16.0, 827.3}, {370.0, 52.3}} <AX element pid: 72563, elementOrHash.elementID: 4935624768.698>
+                                      Switch, 0x118e4d540, {{16.0, 827.3}, {370.0, 52.3}}, identifier: 'option-toggle-freeze', label: '启动时冻结 CPU', value: 0 <AX element pid: 72563, elementOrHash.elementID: 4935618496.713>
+                                        StaticText, 0x118e4d680, {{32.0, 843.3}, {123.0, 20.3}}, label: '启动时冻结 CPU' <AX element pid: 72563, elementOrHash.elementID: 4345951360.736>
+                                        Switch, 0x118e4d7c0, {{309.0, 839.7}, {63.0, 28.0}}, value: 0 <AX element pid: 72563, elementOrHash.elementID: 4934934656.737>
+                              Other, 0x118e4d900, {{32.0, 826.3}, {338.0, 1.0}} <AX element pid: 72563, elementOrHash.elementID: 4936769024.637>
+                              Other, 0x118e4da40, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 72563, elementOrHash.elementID: 4932999168.638>
+                                Other, 0x118e4db80, {{396.0, 119.0}, {3.0, 497.7}} <AX element pid: 72563, elementOrHash.elementID: 4346056640.663>
+                              Other, 0x118e4dcc0, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 72563, elementOrHash.elementID: 4932999168.638>
+                                Other, 0x118e4de00, {{396.0, 119.0}, {3.0, 497.7}} <AX element pid: 72563, elementOrHash.elementID: 4346056640.663>
+                    Other, 0x118e4df40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4359007232.15>
+                      Other, 0x118e4e080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4359009280.17>
+              Other, 0x118e4e1c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332237504.10>
+                Other, 0x118e4e300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 72563, elementOrHash.elementID: 4332238848.12>

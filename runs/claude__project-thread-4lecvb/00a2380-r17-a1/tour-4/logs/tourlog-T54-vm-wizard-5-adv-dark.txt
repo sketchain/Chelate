@@ -1,0 +1,16 @@
+# vm-wizard-5-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 69.2s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.7s
+006 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 5.0s
+007 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 4.9s
+008 button|wizard-step-5|6、内存 → wizard step changed · restore: in place · 2.0s
+009 field||内存 (MiB) → keyboard · restore: keyboard · 4.6s
+010 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.0s
+011 button|wizard-next|下一步 → wizard step changed · restore: step bar · 4.9s
+012 button|wizard-step-6|网络 → wizard step changed · restore: step bar · 4.8s
+second pass (fresh start)
+013 cell|| → no change · restore: in place · 2.1s
+014 switch|| → no change · restore: in place · 3.4s
+015 switch||#1 → no change · restore: in place · 3.4s
+tapped 12 controls; disabled: button|wizard-step-6|7、网络; button|wizard-step-7|8、确认; field||共享; field||最小内存 (MiB)
+page time 254s

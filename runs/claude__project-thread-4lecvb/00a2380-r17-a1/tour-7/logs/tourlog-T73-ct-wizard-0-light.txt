@@ -1,0 +1,3 @@
+# ct-wizard-0 (light, base only)
+viewport 0: 21 controls
+page time 45s

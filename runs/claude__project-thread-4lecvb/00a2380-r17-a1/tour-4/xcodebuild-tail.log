@@ -1,0 +1,400 @@
+    t =  1610.70s         Find the Target Application 'org.sketchain.chelate'
+    t =  1611.06s     Wait for org.sketchain.chelate to idle
+    t =  1611.07s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1611.15s Find the Button (Element at index 0)
+    t =  1612.45s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1612.57s Find the Button (Element at index 0)
+    t =  1612.66s Find the Target Application 'org.sketchain.chelate'
+    t =  1612.78s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 636.7)
+    t =  1612.78s     Wait for org.sketchain.chelate to idle
+    t =  1612.78s     Find the Target Application 'org.sketchain.chelate'
+    t =  1612.86s     Check for interrupting elements affecting "Chelate" Application
+    t =  1612.94s     Synthesize event
+    t =  1612.95s         Find the Target Application 'org.sketchain.chelate'
+    t =  1613.01s         Find the Target Application 'org.sketchain.chelate'
+    t =  1613.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1613.45s     Wait for org.sketchain.chelate to idle
+    t =  1614.35s Find the Target Application 'org.sketchain.chelate'
+    t =  1614.51s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 506.8)
+    t =  1614.51s     Wait for org.sketchain.chelate to idle
+    t =  1614.51s     Find the Target Application 'org.sketchain.chelate'
+    t =  1614.58s     Check for interrupting elements affecting "Chelate" Application
+    t =  1614.67s     Synthesize event
+    t =  1614.67s         Find the Target Application 'org.sketchain.chelate'
+    t =  1614.74s         Find the Target Application 'org.sketchain.chelate'
+    t =  1614.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1615.17s     Wait for org.sketchain.chelate to idle
+    t =  1617.50s Added attachment named 'T56-vm-wizard-7-adv-041-confirm-group-系统-opt-BIOS_默认_SeaBIOS-dark'
+    t =  1617.50s Find the Target Application 'org.sketchain.chelate'
+    t =  1617.59s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1617.68s Find the Button (Element at index 0)
+    t =  1617.77s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1617.86s Find the Button (Element at index 0)
+    t =  1617.94s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1618.03s Find the Button (Element at index 0)
+    t =  1618.11s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1618.20s Find the Button (Element at index 0)
+    t =  1618.28s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1618.36s Find the Button (Element at index 0)
+    t =  1618.44s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1618.52s Find the Button (Element at index 0)
+    t =  1618.60s Waiting 6.0s for "wizard-next" Any to exist
+    t =  1619.65s     Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Any`
+    t =  1619.65s         Checking existence of `"wizard-next" Any`
+    t =  1619.81s Checking existence of `"wizard-next" Any`
+    t =  1619.96s Find the Target Application 'org.sketchain.chelate'
+    t =  1620.04s Checking existence of `"wizard-next" Any`
+    t =  1620.19s Find the "wizard-next" Any
+    t =  1620.35s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 723.5) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 346.5) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1620.35s     Wait for org.sketchain.chelate to idle
+    t =  1620.35s     Find the Target Application 'org.sketchain.chelate'
+    t =  1620.43s     Check for interrupting elements affecting "Chelate" Application
+    t =  1620.51s     Synthesize event
+    t =  1620.51s         Find the Target Application 'org.sketchain.chelate'
+    t =  1620.58s         Find the Target Application 'org.sketchain.chelate'
+    t =  1620.65s         Find the Target Application 'org.sketchain.chelate'
+    t =  1620.72s         Find the Target Application 'org.sketchain.chelate'
+    t =  1620.80s         Find the Target Application 'org.sketchain.chelate'
+    t =  1623.09s     Wait for org.sketchain.chelate to idle
+    t =  1624.10s Find the Target Application 'org.sketchain.chelate'
+    t =  1624.24s Checking existence of `"wizard-next" Button`
+    t =  1624.34s Find the "wizard-next" Button
+    t =  1624.45s Checking existence of `"wizard-next" Button`
+    t =  1624.55s Find the "wizard-next" Button
+    t =  1624.66s Find the Target Application 'org.sketchain.chelate'
+    t =  1624.73s Checking existence of `"wizard-next" Button`
+    t =  1624.83s Find the "wizard-next" Button
+    t =  1624.94s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1624.94s     Wait for org.sketchain.chelate to idle
+    t =  1624.94s     Find the Target Application 'org.sketchain.chelate'
+    t =  1625.01s     Check for interrupting elements affecting "Chelate" Application
+    t =  1625.09s     Synthesize event
+    t =  1625.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1625.16s         Find the Target Application 'org.sketchain.chelate'
+    t =  1625.24s         Find the Target Application 'org.sketchain.chelate'
+    t =  1625.59s     Wait for org.sketchain.chelate to idle
+    t =  1625.60s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1625.69s Find the Button (Element at index 0)
+    t =  1625.78s Waiting 6.0s for "wizard-next" Any to exist
+    t =  1626.82s     Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Any`
+    t =  1626.83s         Checking existence of `"wizard-next" Any`
+    t =  1626.95s Checking existence of `"wizard-next" Any`
+    t =  1627.06s Find the Target Application 'org.sketchain.chelate'
+    t =  1627.18s Checking existence of `"wizard-next" Any`
+    t =  1627.28s Find the "wizard-next" Any
+    t =  1627.39s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1627.39s     Wait for org.sketchain.chelate to idle
+    t =  1627.39s     Find the Target Application 'org.sketchain.chelate'
+    t =  1627.47s     Check for interrupting elements affecting "Chelate" Application
+    t =  1627.55s     Synthesize event
+    t =  1627.56s         Find the Target Application 'org.sketchain.chelate'
+    t =  1627.63s         Find the Target Application 'org.sketchain.chelate'
+    t =  1627.70s         Find the Target Application 'org.sketchain.chelate'
+    t =  1627.78s         Find the Target Application 'org.sketchain.chelate'
+    t =  1627.85s         Find the Target Application 'org.sketchain.chelate'
+    t =  1630.00s     Wait for org.sketchain.chelate to idle
+    t =  1630.98s Find the Target Application 'org.sketchain.chelate'
+    t =  1631.13s Checking existence of `"wizard-next" Button`
+    t =  1631.24s Find the "wizard-next" Button
+    t =  1631.34s Checking existence of `"wizard-next" Button`
+    t =  1631.45s Find the "wizard-next" Button
+    t =  1631.56s Find the Target Application 'org.sketchain.chelate'
+    t =  1631.63s Checking existence of `"wizard-next" Button`
+    t =  1631.74s Find the "wizard-next" Button
+    t =  1631.84s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1631.84s     Wait for org.sketchain.chelate to idle
+    t =  1631.84s     Find the Target Application 'org.sketchain.chelate'
+    t =  1631.92s     Check for interrupting elements affecting "Chelate" Application
+    t =  1632.01s     Synthesize event
+    t =  1632.01s         Find the Target Application 'org.sketchain.chelate'
+    t =  1632.08s         Find the Target Application 'org.sketchain.chelate'
+    t =  1632.16s         Find the Target Application 'org.sketchain.chelate'
+    t =  1632.53s     Wait for org.sketchain.chelate to idle
+    t =  1632.53s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1632.61s Find the Button (Element at index 0)
+    t =  1632.70s Waiting 6.0s for "wizard-next" Any to exist
+    t =  1633.71s     Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Any`
+    t =  1633.71s         Checking existence of `"wizard-next" Any`
+    t =  1633.84s Checking existence of `"wizard-next" Any`
+    t =  1633.95s Find the Target Application 'org.sketchain.chelate'
+    t =  1634.06s Checking existence of `"wizard-next" Any`
+    t =  1634.16s Find the "wizard-next" Any
+    t =  1634.26s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1634.26s     Wait for org.sketchain.chelate to idle
+    t =  1634.27s     Find the Target Application 'org.sketchain.chelate'
+    t =  1634.33s     Check for interrupting elements affecting "Chelate" Application
+    t =  1634.41s     Synthesize event
+    t =  1634.41s         Find the Target Application 'org.sketchain.chelate'
+    t =  1634.48s         Find the Target Application 'org.sketchain.chelate'
+    t =  1634.55s         Find the Target Application 'org.sketchain.chelate'
+    t =  1634.61s         Find the Target Application 'org.sketchain.chelate'
+    t =  1634.68s         Find the Target Application 'org.sketchain.chelate'
+    t =  1636.82s     Wait for org.sketchain.chelate to idle
+    t =  1637.84s Find the Target Application 'org.sketchain.chelate'
+    t =  1637.98s Checking existence of `"wizard-next" Button`
+    t =  1638.08s Find the "wizard-next" Button
+    t =  1638.19s Checking existence of `"wizard-next" Button`
+    t =  1638.29s Find the "wizard-next" Button
+    t =  1638.40s Find the Target Application 'org.sketchain.chelate'
+    t =  1638.47s Checking existence of `"wizard-next" Button`
+    t =  1638.57s Find the "wizard-next" Button
+    t =  1638.68s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1638.68s     Wait for org.sketchain.chelate to idle
+    t =  1638.68s     Find the Target Application 'org.sketchain.chelate'
+    t =  1638.75s     Check for interrupting elements affecting "Chelate" Application
+    t =  1638.83s     Synthesize event
+    t =  1638.83s         Find the Target Application 'org.sketchain.chelate'
+    t =  1638.90s         Find the Target Application 'org.sketchain.chelate'
+    t =  1638.97s         Find the Target Application 'org.sketchain.chelate'
+    t =  1639.32s     Wait for org.sketchain.chelate to idle
+    t =  1639.33s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1639.45s Find the Button (Element at index 0)
+    t =  1639.53s Waiting 6.0s for "wizard-next" Any to exist
+    t =  1640.56s     Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Any`
+    t =  1640.56s         Checking existence of `"wizard-next" Any`
+    t =  1640.67s Checking existence of `"wizard-next" Any`
+    t =  1640.78s Find the Target Application 'org.sketchain.chelate'
+    t =  1640.88s Checking existence of `"wizard-next" Any`
+    t =  1640.98s Find the "wizard-next" Any
+    t =  1641.10s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1641.10s     Wait for org.sketchain.chelate to idle
+    t =  1641.10s     Find the Target Application 'org.sketchain.chelate'
+    t =  1641.17s     Check for interrupting elements affecting "Chelate" Application
+    t =  1641.26s     Synthesize event
+    t =  1641.26s         Find the Target Application 'org.sketchain.chelate'
+    t =  1641.33s         Find the Target Application 'org.sketchain.chelate'
+    t =  1641.40s         Find the Target Application 'org.sketchain.chelate'
+    t =  1641.47s         Find the Target Application 'org.sketchain.chelate'
+    t =  1641.54s         Find the Target Application 'org.sketchain.chelate'
+    t =  1643.68s     Wait for org.sketchain.chelate to idle
+    t =  1644.70s Find the Target Application 'org.sketchain.chelate'
+    t =  1644.81s Checking existence of `"wizard-next" Button`
+    t =  1644.91s Find the "wizard-next" Button
+    t =  1645.02s Checking existence of `"wizard-next" Button`
+    t =  1645.13s Find the "wizard-next" Button
+    t =  1645.23s Find the Target Application 'org.sketchain.chelate'
+    t =  1645.29s Checking existence of `"wizard-next" Button`
+    t =  1645.39s Find the "wizard-next" Button
+    t =  1645.50s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1645.50s     Wait for org.sketchain.chelate to idle
+    t =  1645.51s     Find the Target Application 'org.sketchain.chelate'
+    t =  1645.57s     Check for interrupting elements affecting "Chelate" Application
+    t =  1645.65s     Synthesize event
+    t =  1645.65s         Find the Target Application 'org.sketchain.chelate'
+    t =  1645.71s         Find the Target Application 'org.sketchain.chelate'
+    t =  1645.78s         Find the Target Application 'org.sketchain.chelate'
+    t =  1646.13s     Wait for org.sketchain.chelate to idle
+    t =  1646.13s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1646.22s Find the Button (Element at index 0)
+    t =  1646.31s Waiting 6.0s for "wizard-next" Any to exist
+    t =  1647.34s     Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Any`
+    t =  1647.34s         Checking existence of `"wizard-next" Any`
+    t =  1647.45s Checking existence of `"wizard-next" Any`
+    t =  1647.56s Find the Target Application 'org.sketchain.chelate'
+    t =  1647.67s Checking existence of `"wizard-next" Any`
+    t =  1647.78s Find the "wizard-next" Any
+    t =  1647.89s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1647.89s     Wait for org.sketchain.chelate to idle
+    t =  1647.89s     Find the Target Application 'org.sketchain.chelate'
+    t =  1647.96s     Check for interrupting elements affecting "Chelate" Application
+    t =  1648.04s     Synthesize event
+    t =  1648.05s         Find the Target Application 'org.sketchain.chelate'
+    t =  1648.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1648.19s         Find the Target Application 'org.sketchain.chelate'
+    t =  1648.26s         Find the Target Application 'org.sketchain.chelate'
+    t =  1648.33s         Find the Target Application 'org.sketchain.chelate'
+    t =  1650.48s     Wait for org.sketchain.chelate to idle
+    t =  1651.49s Find the Target Application 'org.sketchain.chelate'
+    t =  1651.62s Checking existence of `"wizard-next" Button`
+    t =  1651.73s Find the "wizard-next" Button
+    t =  1651.83s Checking existence of `"wizard-next" Button`
+    t =  1651.94s Find the "wizard-next" Button
+    t =  1652.05s Find the Target Application 'org.sketchain.chelate'
+    t =  1652.12s Checking existence of `"wizard-next" Button`
+    t =  1652.23s Find the "wizard-next" Button
+    t =  1652.34s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1652.34s     Wait for org.sketchain.chelate to idle
+    t =  1652.34s     Find the Target Application 'org.sketchain.chelate'
+    t =  1652.42s     Check for interrupting elements affecting "Chelate" Application
+    t =  1652.51s     Synthesize event
+    t =  1652.52s         Find the Target Application 'org.sketchain.chelate'
+    t =  1652.58s         Find the Target Application 'org.sketchain.chelate'
+    t =  1652.66s         Find the Target Application 'org.sketchain.chelate'
+    t =  1653.03s     Wait for org.sketchain.chelate to idle
+    t =  1653.03s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1653.12s Find the Button (Element at index 0)
+    t =  1654.42s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1654.52s Find the Button (Element at index 0)
+    t =  1654.61s Find the Target Application 'org.sketchain.chelate'
+    t =  1654.73s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 636.7)
+    t =  1654.73s     Wait for org.sketchain.chelate to idle
+    t =  1654.73s     Find the Target Application 'org.sketchain.chelate'
+    t =  1654.81s     Check for interrupting elements affecting "Chelate" Application
+    t =  1654.90s     Synthesize event
+    t =  1654.90s         Find the Target Application 'org.sketchain.chelate'
+    t =  1654.97s         Find the Target Application 'org.sketchain.chelate'
+    t =  1655.05s         Find the Target Application 'org.sketchain.chelate'
+    t =  1655.42s     Wait for org.sketchain.chelate to idle
+    t =  1656.33s Find the Target Application 'org.sketchain.chelate'
+    t =  1656.46s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (340.0, 594.3)
+    t =  1656.46s     Wait for org.sketchain.chelate to idle
+    t =  1656.47s     Find the Target Application 'org.sketchain.chelate'
+    t =  1656.54s     Check for interrupting elements affecting "Chelate" Application
+    t =  1656.63s     Synthesize event
+    t =  1656.63s         Find the Target Application 'org.sketchain.chelate'
+    t =  1656.70s         Find the Target Application 'org.sketchain.chelate'
+    t =  1656.77s         Find the Target Application 'org.sketchain.chelate'
+    t =  1657.13s     Wait for org.sketchain.chelate to idle
+    t =  1659.55s Added attachment named 'T56-vm-wizard-7-adv-042-confirm-group-系统-opt-switch2-dark'
+    t =  1659.55s Find the Target Application 'org.sketchain.chelate'
+    t =  1659.68s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1659.77s Find the Button (Element at index 0)
+    t =  1659.86s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1659.94s Find the Button (Element at index 0)
+    t =  1660.03s Checking existence of `"wizard-step-7" Any`
+    t =  1660.23s Find the "wizard-step-7" Any
+    t =  1660.44s Find the "wizard-step-7" Button
+    t =  1660.64s Checking existence of `"wizard-step-7" Button`
+    t =  1660.84s Find the "wizard-step-7" Button
+    t =  1661.11s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (616.2, 155.0)
+    t =  1661.11s     Wait for org.sketchain.chelate to idle
+    t =  1661.11s     Find the Target Application 'org.sketchain.chelate'
+    t =  1661.19s     Check for interrupting elements affecting "Chelate" Application
+    t =  1661.28s     Synthesize event
+    t =  1661.28s         Find the Target Application 'org.sketchain.chelate'
+    t =  1661.35s         Find the Target Application 'org.sketchain.chelate'
+    t =  1661.43s         Find the Target Application 'org.sketchain.chelate'
+    t =  1661.79s     Wait for org.sketchain.chelate to idle
+    t =  1662.60s Find the Target Application 'org.sketchain.chelate'
+    t =  1662.73s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1662.81s Find the Button (Element at index 0)
+    t =  1662.89s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1662.97s Find the Button (Element at index 0)
+    t =  1663.04s Checking existence of `"wizard-step-7" Any`
+    t =  1663.24s Find the "wizard-step-7" Any
+    t =  1663.43s Find the "wizard-step-7" Button
+    t =  1663.61s Checking existence of `"wizard-step-7" Button`
+    t =  1663.80s Find the "wizard-step-7" Button
+    t =  1663.98s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (448.8, 155.0)
+    t =  1663.98s     Wait for org.sketchain.chelate to idle
+    t =  1663.98s     Find the Target Application 'org.sketchain.chelate'
+    t =  1664.05s     Check for interrupting elements affecting "Chelate" Application
+    t =  1664.13s     Synthesize event
+    t =  1664.13s         Find the Target Application 'org.sketchain.chelate'
+    t =  1664.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1664.27s         Find the Target Application 'org.sketchain.chelate'
+    t =  1664.64s     Wait for org.sketchain.chelate to idle
+    t =  1665.45s Find the Target Application 'org.sketchain.chelate'
+    t =  1665.57s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1665.65s Find the Button (Element at index 0)
+    t =  1665.74s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1665.83s Find the Button (Element at index 0)
+    t =  1665.92s Checking existence of `"wizard-step-7" Any`
+    t =  1666.12s Find the "wizard-step-7" Any
+    t =  1666.32s Find the "wizard-step-7" Button
+    t =  1666.52s Checking existence of `"wizard-step-7" Button`
+    t =  1666.71s Find the "wizard-step-7" Button
+    t =  1666.90s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (348.2, 155.0)
+    t =  1666.90s     Wait for org.sketchain.chelate to idle
+    t =  1666.90s     Find the Target Application 'org.sketchain.chelate'
+    t =  1666.98s     Check for interrupting elements affecting "Chelate" Application
+    t =  1667.06s     Synthesize event
+    t =  1667.06s         Find the Target Application 'org.sketchain.chelate'
+    t =  1667.13s         Find the Target Application 'org.sketchain.chelate'
+    t =  1667.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1667.56s     Wait for org.sketchain.chelate to idle
+    t =  1668.37s Find the Target Application 'org.sketchain.chelate'
+    t =  1668.52s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1668.60s Find the Button (Element at index 0)
+    t =  1668.69s Find the Target Application 'org.sketchain.chelate'
+    t =  1668.82s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 636.7)
+    t =  1668.82s     Wait for org.sketchain.chelate to idle
+    t =  1668.82s     Find the Target Application 'org.sketchain.chelate'
+    t =  1668.90s     Check for interrupting elements affecting "Chelate" Application
+    t =  1668.99s     Synthesize event
+    t =  1668.99s         Find the Target Application 'org.sketchain.chelate'
+    t =  1669.07s         Find the Target Application 'org.sketchain.chelate'
+    t =  1669.15s         Find the Target Application 'org.sketchain.chelate'
+    t =  1669.51s     Wait for org.sketchain.chelate to idle
+    t =  1670.43s Find the Target Application 'org.sketchain.chelate'
+    t =  1670.57s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (296.5, 804.8)
+    t =  1670.57s     Wait for org.sketchain.chelate to idle
+    t =  1670.57s     Find the Target Application 'org.sketchain.chelate'
+    t =  1670.65s     Check for interrupting elements affecting "Chelate" Application
+    t =  1670.74s     Synthesize event
+    t =  1670.74s         Find the Target Application 'org.sketchain.chelate'
+    t =  1670.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1670.89s         Find the Target Application 'org.sketchain.chelate'
+    t =  1671.25s     Wait for org.sketchain.chelate to idle
+    t =  1672.37s Added attachment named 'T56-vm-wizard-7-adv-043-confirm-group-系统-opt-wizard-next-dark'
+    t =  1672.37s Find the Target Application 'org.sketchain.chelate'
+    t =  1672.51s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1672.61s Find the Button (Element at index 0)
+    t =  1672.70s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1672.80s Find the Button (Element at index 0)
+    t =  1672.90s Checking existence of `"wizard-step-7" Any`
+    t =  1673.10s Find the "wizard-step-7" Any
+    t =  1673.31s Find the "wizard-step-7" Button
+    t =  1673.53s Checking existence of `"wizard-step-7" Button`
+    t =  1673.73s Find the "wizard-step-7" Button
+    t =  1673.95s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (532.5, 155.0)
+    t =  1673.95s     Wait for org.sketchain.chelate to idle
+    t =  1673.95s     Find the Target Application 'org.sketchain.chelate'
+    t =  1674.03s     Check for interrupting elements affecting "Chelate" Application
+    t =  1674.12s     Synthesize event
+    t =  1674.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1674.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1674.29s         Find the Target Application 'org.sketchain.chelate'
+    t =  1674.66s     Wait for org.sketchain.chelate to idle
+    t =  1675.47s Find the Target Application 'org.sketchain.chelate'
+    t =  1675.58s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1675.65s Find the Button (Element at index 0)
+    t =  1675.74s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1675.82s Find the Button (Element at index 0)
+    t =  1675.90s Checking existence of `"wizard-step-7" Any`
+    t =  1676.08s Find the "wizard-step-7" Any
+    t =  1676.27s Find the "wizard-step-7" Button
+    t =  1676.46s Checking existence of `"wizard-step-7" Button`
+    t =  1676.67s Find the "wizard-step-7" Button
+    t =  1676.88s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (364.5, 155.0)
+    t =  1676.88s     Wait for org.sketchain.chelate to idle
+    t =  1676.88s     Find the Target Application 'org.sketchain.chelate'
+    t =  1676.96s     Check for interrupting elements affecting "Chelate" Application
+    t =  1677.03s     Synthesize event
+    t =  1677.03s         Find the Target Application 'org.sketchain.chelate'
+    t =  1677.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1677.17s         Find the Target Application 'org.sketchain.chelate'
+    t =  1677.53s     Wait for org.sketchain.chelate to idle
+    t =  1678.34s Find the Target Application 'org.sketchain.chelate'
+    t =  1678.48s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "wizard-step-" AND selected == 1'
+    t =  1678.57s Find the Button (Element at index 0)
+    t =  1678.67s Added attachment named 'tourlog-T56-vm-wizard-7-adv-dark'
+    t =  1678.67s Terminate org.sketchain.chelate:51838
+    t =  1679.72s Setting appearance mode to Light
+    t =  1681.74s     Wait for com.apple.springboard to idle
+    t =  1681.75s Added attachment named 'tourlog-summary-TourVMWizard-test2Steps4to7'
+XCTExpectFailure: matcher accepted Assertion Failure at TourTests.swift:144: failed - tour problems:
+vm-wizard-7-adv: time budget reached
+TourTests.swift:144: Expected failure in -[ChelateUITests.TourVMWizard test2Steps4to7]: failed - tour problems:
+vm-wizard-7-adv: time budget reachedReason: (tour problems are reported, not gating)
+    t =  1682.00s Tear Down
+    t =  1682.00s     Setting appearance mode to Light
+    t =  1682.01s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.TourVMWizard test2Steps4to7]' passed (1682.184 seconds).
+Test Suite 'TourVMWizard' passed at 2026-12-05 07:14:28.339.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2949.121 (2949.124) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-05 07:14:28.340.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2949.121 (2949.125) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 07:14:28.340.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2949.121 (2949.133) seconds
+2026-12-05 07:14:29.670 xcodebuild[4088:16687] [MT] IDETestOperationsObserverDebug: 3022.693 elapsed -- Testing started completed.
+2026-12-05 07:14:29.670 xcodebuild[4088:16687] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 07:14:29.670 xcodebuild[4088:16687] [MT] IDETestOperationsObserverDebug: 3022.693 sec, +3022.693 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

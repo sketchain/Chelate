@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'org.sketchain.chelate'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"取消" IN identifiers'
+      ↪︎Find: First Match

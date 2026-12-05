@@ -1,0 +1,4 @@
+# guest-100-hardware (dark, full tour)
+  ! step 3 "hardware" did not arrive
+  ! step 3 "hardware" did not arrive
+page time 105s

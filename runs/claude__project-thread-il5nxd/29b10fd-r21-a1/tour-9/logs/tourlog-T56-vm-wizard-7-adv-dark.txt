@@ -1,0 +1,24 @@
+# vm-wizard-7-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 83.6s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.8s
+006 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar,step bar · 7.9s
+007 button|confirm-group-常规|常规、修改 → wizard step changed · restore: step bar,step bar,step bar · 10.7s
+008 button|wizard-step-4|CPU → wizard step changed · restore: step bar,step bar · 8.0s
+009 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 5.3s
+010 button|wizard-step-6|网络 → wizard step changed · restore: step bar · 5.5s
+011 button|wizard-step-7|8、确认 → wizard step changed · restore: in place · 2.3s
+012 cell|| → no change · restore: in place · 2.2s
+013 cell||#1 → no change · restore: in place · 2.3s
+014 button|confirm-group-操作系统|操作系统、修改 → wizard step changed · restore: step bar,step bar,step bar · 11.0s
+015 cell||#2 → no change · restore: in place · 2.2s
+016 cell||#3 → no change · restore: in place · 2.1s
+017 button|confirm-group-系统|系统、修改 → wizard step changed · restore: step bar,step bar,step bar · 11.7s
+018 cell||#4 → no change · restore: in place · 2.3s
+019 button|confirm-group-磁盘|磁盘、修改 → wizard step changed · restore: step bar,step bar · 9.6s
+020 cell||#5 → no change · restore: in place · 2.4s
+021 switch|| → no change · restore: in place · 3.6s
+022 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.5s
+  ! step 2 "open" did not arrive
+023 button|wizard-create|创建 → wizard step changed · restore: replay failed,relaunch · 111.9s
+tapped 20 controls; disabled: 
+page time 381s

@@ -1,0 +1,3 @@
+# hardware-memory (light, base only)
+viewport 0: 5 controls
+page time 41s

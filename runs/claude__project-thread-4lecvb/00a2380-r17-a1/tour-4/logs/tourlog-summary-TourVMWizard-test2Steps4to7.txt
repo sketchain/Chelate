@@ -1,0 +1,2 @@
+total 1679s
+vm-wizard-7-adv: time budget reached

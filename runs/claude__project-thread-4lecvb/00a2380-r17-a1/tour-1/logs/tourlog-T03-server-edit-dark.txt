@@ -1,0 +1,23 @@
+# server-edit (dark, full tour)
+002 button||取消 → opened "Homelab" · restore: replay from 3 · 8.9s
+003 cell|| → no change · restore: in place · 2.7s
+004 field||名称（可选） → keyboard · restore: keyboard · 8.3s
+005 field||主机名或 IP → keyboard · restore: keyboard · 6.1s
+006 field||端口 → keyboard · restore: keyboard · 5.7s
+007 cell||#1 → no change · restore: in place · 2.5s
+008 button||账号密码 → revealed 2 controls · restore: in place · 4.0s
+009 button||保存 → opened "Homelab" · restore: replay from 3 · 8.9s
+010 button||API Token → revealed 3 controls · restore: in place · 3.8s
+011 field||用户（含 realm，如 root@pam） → keyboard · restore: keyboard · 5.5s
+012 field||Token ID → keyboard · restore: keyboard · 5.5s
+013 secure||Secret → keyboard · restore: keyboard · 6.2s
+014 cell||#2 → no change · restore: in place · 2.3s
+015 cell||#3 → no change · restore: in place · 2.3s
+016 cell||#4 → no change · restore: in place · 2.3s
+017 switch|| → no change · restore: in place · 3.6s
+018 cell||#5 → no change · restore: in place · 2.4s
+second pass (fresh start)
+viewport 1
+tapped 17 controls; disabled: button||保存
+NOT COVERED: field||Realm; field||用户名
+page time 141s

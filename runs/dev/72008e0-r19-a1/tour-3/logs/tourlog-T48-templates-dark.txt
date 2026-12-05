@@ -1,0 +1,64 @@
+# templates (dark, full tour)
+002 button||关闭 → opened "local" · restore: replay from 3 · 9.5s
+003 search||搜索模板 → keyboard · restore: keyboard,keyboard,keyboard stays · 20.7s
+  opt button||全部
+  opt button||系统
+  ! menu opener button||分类、全部 gone
+006 button||分类、全部 → menu [全部 | 系统 | 邮件 | TurnKey Linux] · restore: keyboard stays · 16.9s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+009 button|template-row|Alpine Linux 3.22 (default)、20250617 · amd64 · 系统、已下载 → menu [下载到 local | 复制下载链接] · restore: in place · 64.4s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+012 button|template-row|Alpine Linux 3.22 (default)、20250617 · arm64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 85.5s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+015 button|template-row|Arch Linux (base)、20250705-1 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 61.9s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+018 button|template-row|Debian 12 (standard)、12.12-1 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 57.9s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+021 button|template-row|Debian 13 (standard)、13.1-2 · amd64 · 系统、已下载 → menu [下载到 local | 复制下载链接] · restore: in place · 55.4s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+024 button|template-row|Debian 13 (standard)、13.1-2 · arm64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 71.6s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+027 button|template-row|Fedora 42 (default)、20250428 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 68.8s
+viewport 1
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+031 button|template-row|Proxmox Mail Gateway 9.0、9.0-1 · amd64 · 邮件 → menu [下载到 local | 复制下载链接] · restore: in place · 72.1s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+034 button|template-row|Rocky Linux 10 (default)、20250615 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 77.7s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+037 button|template-row|TurnKey Gitea、18.1-1 · amd64 · TurnKey Linux → menu [下载到 local | 复制下载链接] · restore: in place · 70.1s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+040 button|template-row|TurnKey Nextcloud、18.2-1 · amd64 · TurnKey Linux → menu [下载到 local | 复制下载链接] · restore: in place · 69.1s
+viewport 2
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+044 button|template-row|TurnKey WordPress、18.3-1 · amd64 · TurnKey Linux → menu [下载到 local | 复制下载链接] · restore: in place · 78.8s
+  opt button|arrow.down.circle|下载到 local
+  ! step 3 "templates" did not arrive
+  opt button|doc.on.doc|复制下载链接
+047 button|template-row|Ubuntu 25.04 (standard)、25.04-1.1 · amd64 · 系统 → menu [下载到 local | 复制下载链接] · restore: in place · 73.8s
+extras: long press template-row
+tapped 16 controls; disabled: 
+page time 1071s

@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'org.sketchain.chelate'
+  ↪︎Find: Descendants matching type NavigationBar
+    ↪︎Find: First Match

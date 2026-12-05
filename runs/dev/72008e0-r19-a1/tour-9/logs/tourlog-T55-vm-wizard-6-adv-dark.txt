@@ -1,0 +1,18 @@
+# vm-wizard-6-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 120.2s
+005 cell|| → no change · restore: in place · 3.2s
+006 switch||#2 → no change · restore: in place · 4.8s
+007 field||MTU → keyboard · restore: keyboard · 14.3s
+008 field||速率限制 (MB/s) → keyboard · restore: keyboard · 10.7s
+009 field||Multiqueue → keyboard · restore: keyboard · 10.6s
+010 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.2s
+011 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar,step bar · 14.1s
+012 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 9.7s
+013 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 8.4s
+014 button|wizard-step-6|7、网络 → wizard step changed · restore: in place · 3.1s
+015 switch|| → no change · restore: in place · 4.5s
+016 button|wizard-back|上一步 → wizard step changed · restore: step bar · 8.3s
+017 button|wizard-next|下一步 → wizard step changed · restore: step bar · 13.1s
+018 button|wizard-step-7|确认 → wizard step changed · restore: step bar · 8.4s
+tapped 15 controls; disabled: button|wizard-step-7|8、确认; button||型号、VirtIO（半虚拟化）; button||桥接、vmbr0; field||MAC 地址; field||VLAN 标签; switch||#1
+page time 356s

@@ -1,0 +1,22 @@
+# server-settings (dark, full tour)
+002 cell|| → no change · restore: in place · 3.1s
+003 cell||#1 → no change · restore: in place · 3.3s
+004 cell||#2 → no change · restore: in place · 2.8s
+005 cell||#3 → no change · restore: in place · 2.8s
+006 button|server-edit|编辑连接信息 → opened "编辑服务器" · restore: back · 12.9s
+007 cell||#4 → no change · restore: in place · 2.6s
+008 cell||#5 → no change · restore: in place · 4.7s
+009 button||复制指纹 → revealed 1 controls · restore: in place · 20.7s
+010 button||已复制 → no change · restore: in place · 8.0s
+013 button||忘记证书 → alert "忘记证书" [取消 | 忘记证书] · restore: neutral tap,swipe down,neutral tap,swipe down,neutral tap,swipe down,relaunch · 138.4s
+014 cell||#6 → no change · restore: in place · 3.8s
+  ! step 2 "server" did not arrive
+  ! step 2 "server" did not arrive
+  ! step 2 "server" did not arrive
+  ! step 2 "server" did not arrive
+  ! step 2 "server" did not arrive
+  ! step 2 "server" did not arrive
+017 button||删除服务器 → alert "删除服务器" [删除“Homelab” | 取消] · restore: in place · 404.6s
+  time budget of 600s reached
+tapped 12 controls; disabled: 
+page time 637s

@@ -1,0 +1,38 @@
+# ct-wizard-0-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.9s
+005 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 128.0s
+006 button|wizard-step-0|1、常规 → wizard step changed · restore: in place · 3.6s
+  opt button||pve
+  opt button||pve2
+009 button||节点、pve → menu [pve | pve2] · restore: in place · 26.3s
+  opt button||pve
+  ! menu opener button||节点、pve2 gone
+011 button||节点、pve2 → menu [pve | pve2] · restore: in place · 15.6s
+012 field||CT ID → keyboard · restore: keyboard · 18.0s
+013 field||主机名 → keyboard · restore: keyboard · 11.0s
+014 switch|| → no change · restore: in place · 5.8s
+015 switch||#2 → no change · restore: in place · 6.5s
+  opt button||无
+  opt button||lab
+  ! menu opener button||资源池、无 gone
+018 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 23.1s
+  opt button||无
+  ! menu opener button||资源池、lab gone
+020 button||资源池、lab → menu [无 | lab | prod] · restore: in place · 11.3s
+021 cell|| → no change · restore: in place · 4.2s
+022 secure|ct-password|密码 → keyboard · restore: keyboard · 10.1s
+023 secure|ct-password-confirm|确认密码 → keyboard · restore: keyboard · 9.8s
+024 cell||#1 → no change · restore: in place · 4.1s
+025 cell||#2 → no change · restore: in place · 3.9s
+026 field||SSH 公钥 → keyboard · restore: keyboard,keyboard,keyboard stays · 34.9s
+second pass (fresh start)
+027 switch||#1 → no change · restore: in place · 6.7s
+viewport 1
+029 button||加载 SSH 密钥文件 → no change · restore: in place · 18.3s
+030 button|OverflowBarButtonItem|更多 → keyboard · restore: keyboard,keyboard,keyboard,keyboard,keyboard,keyboard,relaunch · 176.8s
+031 cell||#3 → no change · restore: in place · 3.5s
+032 field||添加标签 → keyboard · restore: keyboard · 11.0s
+  time budget of 600s reached
+tapped 22 controls; disabled: button|wizard-back|上一步; button|wizard-next|下一步; button|wizard-step-1|2、模板; button|wizard-step-2|3、磁盘; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; button||添加; switch||#1
+NOT COVERED: button||prod; button||web; button||windows; button||取消#1; search||搜索
+page time 683s

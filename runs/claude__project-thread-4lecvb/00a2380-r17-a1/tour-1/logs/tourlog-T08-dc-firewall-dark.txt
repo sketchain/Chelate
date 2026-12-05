@@ -1,0 +1,11 @@
+# dc-firewall (dark, full tour)
+004 switch|| → alert "启用数据中心防火墙" [取消 | 仍然启用] · restore: in place · 9.2s
+005 cell|| → no change · restore: in place · 1.9s
+006 cell||#1 → no change · restore: in place · 1.9s
+007 cell||#2 → no change · restore: in place · 1.9s
+008 cell||#3 → no change · restore: in place · 1.9s
+009 cell||#4 → no change · restore: in place · 2.0s
+010 cell||#5 → no change · restore: in place · 1.9s
+011 cell||#6 → no change · restore: in place · 1.9s
+tapped 8 controls; disabled: 
+page time 59s

@@ -1,0 +1,25 @@
+# console-200 (dark, full tour)
+002 button||重新连接 → no change · restore: keyboard,keyboard,keyboard stays · 19.6s
+003 textview|| → no change · restore: keyboard,keyboard,keyboard stays · 20.1s
+004 button||重新连接#1 → no change · restore: keyboard,keyboard,keyboard stays · 17.4s
+005 button||esc → no change · restore: keyboard,keyboard,keyboard stays · 17.2s
+006 button||ctrl → no change · restore: keyboard,keyboard,keyboard stays · 17.2s
+007 button||跳至定位点 → no change · restore: keyboard,keyboard,keyboard stays · 19.2s
+008 button||~ → revealed 1 controls · restore: keyboard,keyboard,keyboard stays · 18.3s
+009 button||| → no change · restore: keyboard,keyboard,keyboard stays · 17.9s
+010 button||/ → no change · restore: keyboard,keyboard,keyboard stays · 18.5s
+011 button||- → revealed 6 controls · restore: keyboard,keyboard,keyboard stays · 18.7s
+012 button||向左 → no change · restore: keyboard,keyboard,keyboard stays · 19.1s
+013 button||向下 → no change · restore: keyboard,keyboard,keyboard stays · 17.2s
+014 button||向上 → no change · restore: keyboard,keyboard,keyboard stays · 17.5s
+015 button||向右 → no change · restore: keyboard,keyboard,keyboard stays · 15.2s
+016 button||hand.draw → no change · restore: keyboard,keyboard,keyboard stays · 19.2s
+017 button||隐藏键盘 → revealed 30 controls · restore: in place · 3.1s
+018 button||F1 → no change · restore: in place · 2.9s
+019 button||F2 → no change · restore: in place · 3.1s
+020 button||F3 → no change · restore: in place · 2.6s
+021 button||F4 → no change · restore: in place · 2.8s
+  cap of 20 controls reached
+tapped 20 controls; disabled: 
+NOT COVERED: button||&; button||<; button||>; button||F10; button||F6; button||F7; button||F8; button||F9; button||[; button||]; button||home; button||ins; button||pgup; button||{; button||}
+page time 330s

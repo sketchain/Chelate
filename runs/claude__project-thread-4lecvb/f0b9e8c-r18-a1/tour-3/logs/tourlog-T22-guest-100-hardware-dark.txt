@@ -1,0 +1,15 @@
+# guest-100-hardware (dark, full tour)
+002 cell|| → no change · restore: in place · 2.8s
+003 cell||#1 → no change · restore: in place · 2.7s
+004 cell||#2 → no change · restore: in place · 3.6s
+005 cell||#3 → no change · restore: in place · 3.5s
+006 button|hardware-edit-cpu|修改处理器 → opened "处理器" · restore: close:取消 · 8.7s
+007 cell||#4 → no change · restore: in place · 4.1s
+008 cell||#5 → no change · restore: in place · 2.9s
+009 cell||#6 → no change · restore: in place · 2.5s
+010 button|hardware-edit-memory|修改内存 → opened "内存" · restore: close:取消 · 10.0s
+011 cell||#7 → no change · restore: in place · 3.0s
+012 button||scsi0、local-zfs:vm-100-disk-0、32.0 GiB → opened "扩容磁盘" · restore: close:取消 · 8.7s
+013 cell||#8 → no change · restore: in place · 3.4s
+tapped 12 controls; disabled: 
+page time 115s

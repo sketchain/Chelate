@@ -1,0 +1,22 @@
+# clone (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: back,replay from 2 · 42.4s
+003 button|clone-start|克隆 → opened "任务进度" · restore: swipe down,back,replay from 2 · 53.3s
+  opt button||pve
+  opt button||pve2
+006 button||目标节点、pve → menu [pve | pve2] · restore: in place · 13.9s
+007 field||VM ID → keyboard · restore: keyboard · 7.5s
+008 field||名称 → keyboard · restore: keyboard · 5.7s
+  opt button||无
+  opt button||lab
+  ! menu opener button||资源池、无 gone
+011 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 15.6s
+012 cell|| → no change · restore: in place · 2.5s
+  opt button||当前状态
+  opt button||before-upgrade
+  ! menu opener button||快照、当前状态 gone
+015 button||快照、当前状态 → menu [当前状态 | before-upgrade | base] · restore: in place · 14.9s
+  opt button||与源相同
+  opt button||local-zfs
+018 button||目标存储、与源相同 → menu [与源相同 | local-zfs] · restore: in place · 14.0s
+tapped 9 controls; disabled: 
+page time 225s

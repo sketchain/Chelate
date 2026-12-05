@@ -1,0 +1,376 @@
+{
+ "branch": "dev",
+ "sha": "72008e0",
+ "shard": "shots",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47501013617",
+ "status": "passed",
+ "step_outcome": "success",
+ "error": null,
+ "tests": [
+  {
+   "suite": "App model",
+   "name": "serverConfigRoundTripAndTolerantDecoding()",
+   "result": "Passed",
+   "duration": "0.0051s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "storePersistsServers()",
+   "result": "Passed",
+   "duration": "0.0017s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "addEditDelete()",
+   "result": "Passed",
+   "duration": "0.03s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "keychainRoundTrip()",
+   "result": "Passed",
+   "duration": "0.012s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "errorMessagesAreHumanReadable()",
+   "result": "Passed",
+   "duration": "0.0064s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "buildInfoSummaryFormat()",
+   "result": "Passed",
+   "duration": "0.053s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "mimeTypes()",
+   "result": "Passed",
+   "duration": "0.00033s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "bundledNoVNC()",
+   "result": "Passed",
+   "duration": "0.00077s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "byteFormattingUsesBinaryUnits()",
+   "result": "Passed",
+   "duration": "0.00085s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskProgressFromLog()",
+   "result": "Passed",
+   "duration": "0.0059s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "storageContentNames()",
+   "result": "Passed",
+   "duration": "0.0004s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskTypeNames()",
+   "result": "Passed",
+   "duration": "0.00072s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "deepLinkRoundTrip()",
+   "result": "Passed",
+   "duration": "0.0024s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "snapshotSummary()",
+   "result": "Passed",
+   "duration": "0.00093s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "widgetTexts()",
+   "result": "Passed",
+   "duration": "0.0032s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "accentGradient()",
+   "result": "Passed",
+   "duration": "0.00046s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "defaultsAndPersistence()",
+   "result": "Passed",
+   "duration": "0.0061s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "dangerousActionConfirmation()",
+   "result": "Passed",
+   "duration": "0.0041s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "launchSelectionAndDeepLinks()",
+   "result": "Passed",
+   "duration": "0.04s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "forgetCertificateAndAddWithoutSelecting()",
+   "result": "Passed",
+   "duration": "0.015s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "exportIsRedacted()",
+   "result": "Passed",
+   "duration": "0.0084s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "rotation()",
+   "result": "Passed",
+   "duration": "40s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "flipsToTheFarSideOfTheRule()",
+   "result": "Passed",
+   "duration": "0.0011s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "movesDownWhenThePointIsHigh()",
+   "result": "Passed",
+   "duration": "0.0002s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "staysInsideThePlot()",
+   "result": "Passed",
+   "duration": "0.00047s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshots",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "32s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshotsDark",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "33s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshots",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "2m 33s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshotsDark",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "2m 53s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshots",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "14s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshotsDark",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "17s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshots",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 19s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshotsDark",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 21s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshots",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "38s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshotsDark",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "42s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshots",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "1m 36s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshotsDark",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "1m 40s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 11s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "49s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 14s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "53s",
+   "failures": []
+  }
+ ],
+ "screenshots": [
+  "00-home-dark-72008e0.jpg",
+  "00-home-light-72008e0.jpg",
+  "01-overview-dark-72008e0.jpg",
+  "01-overview-light-72008e0.jpg",
+  "02-node-detail-dark-72008e0.jpg",
+  "02-node-detail-light-72008e0.jpg",
+  "03-node-monitor-dark-72008e0.jpg",
+  "03-node-monitor-light-72008e0.jpg",
+  "04-node-monitor-selection-dark-72008e0.jpg",
+  "04-node-monitor-selection-light-72008e0.jpg",
+  "05-guest-detail-dark-72008e0.jpg",
+  "05-guest-detail-light-72008e0.jpg",
+  "06-storage-detail-dark-72008e0.jpg",
+  "06-storage-detail-light-72008e0.jpg",
+  "07-download-url-dark-72008e0.jpg",
+  "07-download-url-light-72008e0.jpg",
+  "08-templates-dark-72008e0.jpg",
+  "08-templates-dialog-dark-72008e0.jpg",
+  "08-templates-dialog-light-72008e0.jpg",
+  "08-templates-light-72008e0.jpg",
+  "09-tasks-dark-72008e0.jpg",
+  "09-tasks-light-72008e0.jpg",
+  "10-settings-dark-72008e0.jpg",
+  "10-settings-light-72008e0.jpg",
+  "11-server-settings-dark-72008e0.jpg",
+  "11-server-settings-light-72008e0.jpg",
+  "12-widget-gallery-dark-72008e0.jpg",
+  "12-widget-gallery-light-72008e0.jpg",
+  "13-vm-wizard-confirm-dark-72008e0.jpg",
+  "13-vm-wizard-confirm-light-72008e0.jpg",
+  "13-vm-wizard-disks-dark-72008e0.jpg",
+  "13-vm-wizard-disks-light-72008e0.jpg",
+  "13-vm-wizard-general-dark-72008e0.jpg",
+  "13-vm-wizard-general-light-72008e0.jpg",
+  "13-vm-wizard-os-dark-72008e0.jpg",
+  "13-vm-wizard-os-light-72008e0.jpg",
+  "13-vm-wizard-system-dark-72008e0.jpg",
+  "13-vm-wizard-system-light-72008e0.jpg",
+  "14-ct-wizard-confirm-dark-72008e0.jpg",
+  "14-ct-wizard-confirm-light-72008e0.jpg",
+  "14-ct-wizard-disks-dark-72008e0.jpg",
+  "14-ct-wizard-disks-light-72008e0.jpg",
+  "14-ct-wizard-general-dark-72008e0.jpg",
+  "14-ct-wizard-general-light-72008e0.jpg",
+  "14-ct-wizard-template-dark-72008e0.jpg",
+  "14-ct-wizard-template-light-72008e0.jpg",
+  "15-backups-dark-72008e0.jpg",
+  "15-backups-light-72008e0.jpg",
+  "16-backup-now-dark-72008e0.jpg",
+  "16-backup-now-light-72008e0.jpg",
+  "17-restore-dark-72008e0.jpg",
+  "17-restore-light-72008e0.jpg",
+  "18-clone-dark-72008e0.jpg",
+  "18-clone-light-72008e0.jpg",
+  "19-migrate-dark-72008e0.jpg",
+  "19-migrate-light-72008e0.jpg",
+  "20-destroy-dark-72008e0.jpg",
+  "20-destroy-light-72008e0.jpg",
+  "21-hardware-dark-72008e0.jpg",
+  "21-hardware-light-72008e0.jpg",
+  "22-syslog-dark-72008e0.jpg",
+  "22-syslog-light-72008e0.jpg",
+  "23-updates-dark-72008e0.jpg",
+  "23-updates-light-72008e0.jpg",
+  "24-datacenter-dark-72008e0.jpg",
+  "24-datacenter-light-72008e0.jpg",
+  "25-firewall-dark-72008e0.jpg",
+  "25-firewall-light-72008e0.jpg"
+ ],
+ "logs": [
+  "home-title-gap-dark.txt",
+  "home-title-gap-light.txt"
+ ],
+ "log_excerpts": [
+  "** TEST SUCCEEDED **"
+ ],
+ "tour_coverage": null
+}

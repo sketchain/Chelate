@@ -1,0 +1,28 @@
+# node-pve (dark, full tour)
+002 cell|| → no change · restore: in place · 3.4s
+003 cell||#1 → no change · restore: in place · 3.5s
+004 cell||#2 → no change · restore: in place · 5.3s
+005 cell||#3 → no change · restore: in place · 3.9s
+006 cell||#4 → no change · restore: in place · 6.0s
+007 cell||#5 → no change · restore: in place · 3.4s
+008 cell||#6 → no change · restore: in place · 3.6s
+009 cell||#7 → no change · restore: in place · 4.1s
+010 cell||#8 → no change · restore: in place · 3.5s
+011 button||CPU、AMD RYZEN AI MAX+ 395 w/ Radeon 8060S → opened "CPU" · restore: close:完成 · 9.6s
+012 button||PVE、9.2.21 → no change · restore: in place · 3.2s
+013 button||内核、7.0.14-25-pve → no change · restore: in place · 3.4s
+014 cell||#9 → no change · restore: in place · 3.2s
+viewport 1
+016 button|node-charts|监控图表 → opened "监控" · restore: back · 10.0s
+017 button|node-tasks|任务 → opened "任务 · pve" · restore: back · 7.8s
+018 button||Shell → opened "Shell · pve" · restore: back · 15.9s
+019 button|node-syslog|系统日志 → opened "系统日志" · restore: back · 12.8s
+020 button|node-updates|更新 → opened "更新" · restore: back · 7.3s
+021 button||防火墙 → opened "pve 防火墙" · restore: back · 6.3s
+viewport 2
+023 button|node-create-vm|新建虚拟机 → opened "新建虚拟机" · restore: back,alert:继续编辑,back,alert:继续编辑,back,alert:继续编辑,relaunch · 60.1s
+024 button|node-create-ct|新建容器 → opened "新建容器" · restore: back,alert:继续编辑,back,alert:继续编辑,back,alert:继续编辑,relaunch · 71.7s
+025 button|notes-edit|编辑 → no change · restore: in place · 4.4s
+viewport 3
+tapped 22 controls; disabled: 
+page time 297s

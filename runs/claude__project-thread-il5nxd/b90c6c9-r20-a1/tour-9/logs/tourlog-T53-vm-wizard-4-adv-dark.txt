@@ -1,0 +1,40 @@
+# vm-wizard-4-adv (dark, full tour)
+  ! step 6 "step 3" did not arrive
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 114.8s
+005 field||CPU 权重 → keyboard · restore: keyboard · 18.6s
+006 switch|| → no change · restore: in place · 4.9s
+007 switch||#1 → revealed 3 controls · restore: in place · 5.7s
+008 button||关闭 → no change · restore: in place · 4.6s
+009 button||默认 → no change · restore: in place · 4.4s
+010 button||启用 → no change · restore: in place · 4.7s
+011 button||关闭#1 → no change · restore: in place · 4.6s
+012 button||默认#1 → no change · restore: in place · 4.3s
+013 button||启用#1 → no change · restore: in place · 4.3s
+014 button||关闭#2 → no change · restore: in place · 3.9s
+015 button||默认#2 → no change · restore: in place · 4.3s
+016 button||启用#2 → no change · restore: in place · 4.4s
+017 button||关闭#3 → no change · restore: in place · 4.6s
+018 button||默认#3 → no change · restore: in place · 4.8s
+019 button||启用#3 → no change · restore: in place · 4.5s
+020 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.5s
+021 button|Decrement|CPU 插槽数, 减量 → no change · restore: in place · 3.0s
+022 button|Increment|CPU 插槽数, 增量 → changed · restore: in place · 3.5s
+023 button|Decrement|核心, 减量 → no change · restore: in place · 3.7s
+024 button|Increment|核心, 增量 → changed · restore: in place · 3.5s
+  opt button||默认 (x86-64-v2-AES)
+  opt button||EPYC-Genoa · AMD
+  ! menu opener button||类型、默认 (x86-64-v2-AES) gone
+027 button||类型、默认 (x86-64-v2-AES) → menu [默认 (x86-64-v2-AES) | EPYC-Genoa · AMD | EPYC-Milan · AMD | Skylake-Server · Intel | kvm64 · QEMU | max · QEMU | x86-64-v2-AES · QEMU | x86-64-v3 · QEMU | x86-64-v4 · QEMU | host · Host] · restore: in place · 20.0s
+028 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 9.1s
+029 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 9.6s
+030 button|wizard-step-4|5、CPU → wizard step changed · restore: in place · 2.9s
+031 cell|| → no change · restore: in place · 3.5s
+032 button|wizard-back|上一步 → wizard step changed · restore: step bar · 8.9s
+033 button|wizard-next|下一步 → wizard step changed · restore: step bar · 7.9s
+034 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 7.5s
+second pass (fresh start)
+035 cell||#1 → no change · restore: in place · 3.1s
+viewport 1
+viewport 2
+tapped 30 controls; disabled: button|wizard-step-5|6、内存; button|wizard-step-6|7、网络; button|wizard-step-7|8、确认
+page time 710s

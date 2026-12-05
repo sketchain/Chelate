@@ -1,0 +1,43 @@
+# vm-wizard-0-adv (dark, full tour)
+  ! step 2 "open" did not arrive
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.4s
+005 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 35.1s
+006 button|wizard-step-0|1、常规 → wizard step changed · restore: in place · 2.4s
+  opt button||pve
+  opt button||pve2
+009 button||节点、pve → menu [pve | pve2] · restore: in place · 14.3s
+  opt button||pve
+  ! menu opener button||节点、pve2 gone
+011 button||节点、pve2 → menu [pve | pve2] · restore: in place · 8.4s
+012 field||VM ID → keyboard · restore: keyboard · 6.3s
+013 field||名称 → keyboard · restore: keyboard · 5.7s
+014 switch|| → no change · restore: in place · 3.8s
+  opt button||无
+  opt button||lab
+  ! menu opener button||资源池、无 gone
+017 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 14.8s
+  opt button||无
+  ! menu opener button||资源池、lab gone
+019 button||资源池、lab → menu [无 | lab | prod] · restore: in place · 7.7s
+020 cell|| → no change · restore: in place · 2.4s
+021 switch||#1 → no change · restore: in place · 3.7s
+022 field||启动/关机顺序 → keyboard · restore: keyboard · 5.6s
+023 field||启动延时 → keyboard · restore: keyboard · 5.8s
+024 field||关机超时 → keyboard · restore: keyboard · 6.2s
+  opt button||默认（宿主架构）
+  opt button||x86 (64-bit)
+  ! menu opener button||vCPU 架构、默认（宿主架构） gone
+027 button||vCPU 架构、默认（宿主架构） → menu [默认（宿主架构） | x86 (64-bit) | ARM (64-bit)] · restore: in place · 16.4s
+  opt button||默认（宿主架构）
+  ! menu opener button||vCPU 架构、x86 (64-bit) gone
+029 button||vCPU 架构、x86 (64-bit) → menu [默认（宿主架构） | x86 (64-bit) | ARM (64-bit)] · restore: in place · 8.2s
+030 cell||#1 → no change · restore: in place · 2.6s
+031 field||添加标签 → keyboard · restore: keyboard · 5.5s
+032 button||web → changed · restore: in place · 2.5s
+033 button|wizard-next|下一步 → wizard step changed · restore: step bar · 6.0s
+034 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 6.1s
+viewport 1
+036 button||prod → changed · restore: in place · 2.7s
+037 button||windows → changed · restore: in place · 2.6s
+tapped 24 controls; disabled: button|wizard-back|上一步; button|wizard-step-1|2、操作系统; button|wizard-step-2|3、系统; button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU; button||添加
+page time 277s

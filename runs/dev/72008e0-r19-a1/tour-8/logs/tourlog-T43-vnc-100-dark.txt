@@ -1,0 +1,11 @@
+# vnc-100 (dark, full tour)
+  opt button|keyboard|发送 Ctrl+Alt+Del
+  opt button||发送 Esc
+  opt button||发送 Tab
+  opt button|arrow.clockwise|重新连接
+006 button|| → menu [发送 Ctrl+Alt+Del | 发送 Esc | 发送 Tab | 重新连接] · restore: in place · 35.0s
+007 textview|| → no change · restore: in place · 4.0s
+008 button||键盘 → keyboard · restore: keyboard,keyboard,keyboard stays · 30.4s
+009 button||重新连接 → no change · restore: keyboard stays · 3.7s
+tapped 4 controls; disabled: 
+page time 152s

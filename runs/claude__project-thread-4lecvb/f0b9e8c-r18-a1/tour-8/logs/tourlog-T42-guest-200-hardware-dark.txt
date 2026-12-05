@@ -1,0 +1,13 @@
+# guest-200-hardware (dark, full tour)
+002 cell|| → no change · restore: in place · 2.3s
+003 cell||#1 → no change · restore: in place · 2.4s
+004 button|hardware-edit-cpu|修改处理器 → opened "处理器" · restore: close:取消 · 7.8s
+005 cell||#2 → no change · restore: in place · 2.5s
+006 cell||#3 → no change · restore: in place · 2.3s
+007 cell||#4 → no change · restore: in place · 2.3s
+008 button|hardware-edit-memory|修改内存 → opened "内存" · restore: close:取消 · 8.4s
+009 cell||#5 → no change · restore: in place · 2.4s
+010 button||rootfs、local-zfs:subvol-200-disk-0、8.00 GiB → opened "扩容磁盘" · restore: close:取消 · 8.0s
+011 cell||#6 → no change · restore: in place · 2.4s
+tapped 10 controls; disabled: 
+page time 80s

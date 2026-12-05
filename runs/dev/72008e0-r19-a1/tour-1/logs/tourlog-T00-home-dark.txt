@@ -1,0 +1,15 @@
+# home (dark, full tour)
+002 cell|| → no change · restore: in place · 2.3s
+003 cell||#1 → no change · restore: in place · 2.1s
+004 button||总览 → opened "Homelab" · restore: swipe down,swipe down,swipe down,relaunch · 26.4s
+005 button||任务 → opened "任务" · restore: swipe down,swipe down,swipe down,relaunch · 22.5s
+006 button|home-datacenter|数据中心 → opened "数据中心" · restore: swipe down,swipe down,swipe down,relaunch · 25.3s
+007 button|home-add-server|添加服务器 → opened "添加服务器" · restore: in place · 3.8s
+  opt button||总览
+  ! menu opener button||取消 gone
+009 button||取消 → menu [总览 | 任务 | 数据中心 | 添加服务器 | 设置] · restore: in place · 28.6s
+010 button|home-settings|设置 → opened "设置" · restore: swipe down,swipe down,swipe down,relaunch · 23.2s
+second pass (fresh start)
+tapped 8 controls; disabled: button||保存
+NOT COVERED: button||API Token; button||账号密码; cell||#2; field||Realm; field||主机名或 IP; field||名称（可选）; field||用户名; field||端口
+page time 164s

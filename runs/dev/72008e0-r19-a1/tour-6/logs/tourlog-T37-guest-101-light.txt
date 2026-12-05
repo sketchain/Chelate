@@ -1,0 +1,3 @@
+# guest-101 (light, base only)
+viewport 0: 13 controls
+page time 28s

@@ -1,0 +1,400 @@
+    t =  1177.09s     Checking `Expect predicate `existsNoRetry == 1` for object "node-updates" Any`
+    t =  1177.09s         Checking existence of `"node-updates" Any`
+    t =  1178.27s         Capturing element debug description
+    t =  1178.27s     Checking existence of `"node-updates" Any`
+    t =  1179.00s Collecting debug information to assist test failure triage
+    t =  1179.00s     Requesting snapshot of accessibility hierarchy for app with pid 8800
+    t =  1179.16s Checking existence of `"node-updates" Any`
+    t =  1179.97s Find the Target Application 'org.sketchain.chelate'
+    t =  1180.20s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1180.20s     Wait for org.sketchain.chelate to idle
+    t =  1180.21s     Find the Target Application 'org.sketchain.chelate'
+    t =  1180.32s     Check for interrupting elements affecting "Chelate" Application
+    t =  1180.43s     Synthesize event
+    t =  1180.43s         Find the Target Application 'org.sketchain.chelate'
+    t =  1180.52s         Find the Target Application 'org.sketchain.chelate'
+    t =  1180.59s         Find the Target Application 'org.sketchain.chelate'
+    t =  1180.65s         Find the Target Application 'org.sketchain.chelate'
+    t =  1180.72s         Find the Target Application 'org.sketchain.chelate'
+    t =  1182.90s     Wait for org.sketchain.chelate to idle
+    t =  1183.51s Find the Target Application 'org.sketchain.chelate'
+    t =  1183.76s Checking existence of `"node-updates" Any`
+    t =  1184.34s Checking existence of `"node-updates" Any`
+    t =  1184.98s Checking existence of `"node-updates" Any`
+    t =  1185.56s Checking existence of `"node-updates" Any`
+    t =  1186.05s Checking existence of `"node-updates" Any`
+    t =  1186.57s Checking existence of `"node-updates" Any`
+    t =  1187.14s Find the Target Application 'org.sketchain.chelate'
+    t =  1187.30s Checking existence of `"node-updates" Any`
+    t =  1187.80s Find the "node-updates" Any
+    t =  1188.21s Checking existence of `"node-updates" Button`
+    t =  1188.63s Find the "node-updates" Button
+    t =  1188.99s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 705.2)
+    t =  1188.99s     Wait for org.sketchain.chelate to idle
+    t =  1188.99s     Find the Target Application 'org.sketchain.chelate'
+    t =  1189.07s     Check for interrupting elements affecting "Chelate" Application
+    t =  1189.13s     Synthesize event
+    t =  1189.14s         Find the Target Application 'org.sketchain.chelate'
+    t =  1189.19s         Find the Target Application 'org.sketchain.chelate'
+    t =  1189.26s         Find the Target Application 'org.sketchain.chelate'
+    t =  1189.64s     Wait for org.sketchain.chelate to idle
+    t =  1190.14s Checking existence of `"apt-package" Any`
+    t =  1190.80s Find the "apt-package" Any
+    t =  1192.58s Find the Target Application 'org.sketchain.chelate'
+    t =  1192.72s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 755.2)
+    t =  1192.72s     Wait for org.sketchain.chelate to idle
+    t =  1192.72s     Find the Target Application 'org.sketchain.chelate'
+    t =  1192.81s     Check for interrupting elements affecting "Chelate" Application
+    t =  1192.88s     Synthesize event
+    t =  1192.89s         Find the Target Application 'org.sketchain.chelate'
+    t =  1192.93s         Find the Target Application 'org.sketchain.chelate'
+    t =  1192.98s         Find the Target Application 'org.sketchain.chelate'
+    t =  1193.34s     Wait for org.sketchain.chelate to idle
+    t =  1194.25s Find the Target Application 'org.sketchain.chelate'
+    t =  1194.52s Added attachment named 'T17-updates-011-cell3-after-dark'
+    t =  1194.53s Find the Target Application 'org.sketchain.chelate'
+    t =  1194.66s Checking existence of `"apt-package" Any`
+    t =  1194.92s Find the "apt-package" Any
+    t =  1195.12s Find the Target Application 'org.sketchain.chelate'
+    t =  1195.19s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1195.19s     Wait for org.sketchain.chelate to idle
+    t =  1195.20s     Find the Target Application 'org.sketchain.chelate'
+    t =  1195.24s     Check for interrupting elements affecting "Chelate" Application
+    t =  1195.28s     Synthesize event
+    t =  1195.29s         Find the Target Application 'org.sketchain.chelate'
+    t =  1195.32s         Find the Target Application 'org.sketchain.chelate'
+    t =  1195.36s         Find the Target Application 'org.sketchain.chelate'
+    t =  1195.39s         Find the Target Application 'org.sketchain.chelate'
+    t =  1195.44s         Find the Target Application 'org.sketchain.chelate'
+    t =  1197.58s     Wait for org.sketchain.chelate to idle
+    t =  1198.62s Find the Target Application 'org.sketchain.chelate'
+    t =  1198.74s Added attachment named 'tourlog-T17-updates-dark'
+    t =  1198.74s Terminate org.sketchain.chelate:8800
+    t =  1199.74s Open org.sketchain.chelate
+    t =  1199.75s     Launch org.sketchain.chelate
+2026-12-05 06:04:56.006 xcodebuild[2385:11196] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 06:04:56.006 xcodebuild[2385:11196] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1200.99s         Setting up automation session
+    t =  1202.58s         Wait for org.sketchain.chelate to idle
+    t =  1204.88s Waiting 15.0s for "home-title" Any to exist
+    t =  1205.93s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1205.93s         Checking existence of `"home-title" Any`
+    t =  1207.26s Checking existence of `"home-title" Any`
+    t =  1207.53s Find the "home-title" Any
+    t =  1207.89s Waiting 6.0s for "总览" Button to exist
+    t =  1208.89s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1208.89s         Checking existence of `"总览" Button`
+    t =  1209.10s Checking existence of `"总览" Button`
+    t =  1209.33s Find the Target Application 'org.sketchain.chelate'
+    t =  1209.47s Checking existence of `"总览" Button`
+    t =  1209.72s Find the "总览" Button
+    t =  1209.89s Checking existence of `"总览" Button`
+    t =  1210.01s Find the "总览" Button
+    t =  1210.18s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1210.18s     Wait for org.sketchain.chelate to idle
+    t =  1210.18s     Find the Target Application 'org.sketchain.chelate'
+    t =  1210.24s     Check for interrupting elements affecting "Chelate" Application
+    t =  1210.29s     Synthesize event
+    t =  1210.30s         Find the Target Application 'org.sketchain.chelate'
+    t =  1210.33s         Find the Target Application 'org.sketchain.chelate'
+    t =  1210.37s         Find the Target Application 'org.sketchain.chelate'
+    t =  1210.73s     Wait for org.sketchain.chelate to idle
+    t =  1210.90s Checking existence of `"node-pve" Any`
+    t =  1213.09s Checking existence of `"node-pve" Any`
+    t =  1214.08s Find the "node-pve" Any
+    t =  1215.13s Waiting 6.0s for "node-pve" Any to exist
+    t =  1216.21s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =  1216.21s         Checking existence of `"node-pve" Any`
+    t =  1216.95s Checking existence of `"node-pve" Any`
+    t =  1217.58s Find the Target Application 'org.sketchain.chelate'
+    t =  1217.82s Checking existence of `"node-pve" Any`
+    t =  1218.29s Find the "node-pve" Any
+    t =  1218.84s Checking existence of `"node-pve" Button`
+    t =  1219.27s Find the "node-pve" Button
+    t =  1219.89s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 182.7)
+    t =  1219.89s     Wait for org.sketchain.chelate to idle
+    t =  1219.90s     Find the Target Application 'org.sketchain.chelate'
+    t =  1220.03s     Check for interrupting elements affecting "Chelate" Application
+    t =  1220.16s     Synthesize event
+    t =  1220.17s         Find the Target Application 'org.sketchain.chelate'
+    t =  1220.24s         Find the Target Application 'org.sketchain.chelate'
+    t =  1220.33s         Find the Target Application 'org.sketchain.chelate'
+    t =  1220.68s     Wait for org.sketchain.chelate to idle
+    t =  1221.30s Checking existence of `"node-charts" Any`
+    t =  1224.42s Find the "node-charts" Any
+    t =  1225.45s Checking existence of `"pve" NavigationBar`
+    t =  1225.55s Find the "pve" NavigationBar
+    t =  1225.70s Find the Target Application 'org.sketchain.chelate'
+    t =  1225.77s Waiting 6.0s for "防火墙" Button to exist
+    t =  1226.83s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1226.83s         Checking existence of `"防火墙" Button`
+    t =  1227.22s         Capturing element debug description
+    t =  1227.84s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1227.85s         Checking existence of `"防火墙" Button`
+    t =  1228.23s         Capturing element debug description
+    t =  1228.83s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1228.83s         Checking existence of `"防火墙" Button`
+    t =  1229.12s         Capturing element debug description
+    t =  1229.83s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1229.83s         Checking existence of `"防火墙" Button`
+    t =  1230.01s         Capturing element debug description
+    t =  1230.83s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1230.83s         Checking existence of `"防火墙" Button`
+    t =  1230.98s         Capturing element debug description
+    t =  1231.78s     Checking `Expect predicate `existsNoRetry == 1` for object "防火墙" Button`
+    t =  1231.78s         Checking existence of `"防火墙" Button`
+    t =  1232.00s         Capturing element debug description
+    t =  1232.01s     Checking existence of `"防火墙" Button`
+    t =  1232.32s Collecting debug information to assist test failure triage
+    t =  1232.32s     Requesting snapshot of accessibility hierarchy for app with pid 11420
+    t =  1232.43s Checking existence of `"防火墙" Button`
+    t =  1232.75s Find the Target Application 'org.sketchain.chelate'
+    t =  1232.91s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1232.91s     Wait for org.sketchain.chelate to idle
+    t =  1232.91s     Find the Target Application 'org.sketchain.chelate'
+    t =  1232.96s     Check for interrupting elements affecting "Chelate" Application
+    t =  1233.02s     Synthesize event
+    t =  1233.03s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.07s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.11s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.15s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1235.35s     Wait for org.sketchain.chelate to idle
+    t =  1235.97s Find the Target Application 'org.sketchain.chelate'
+    t =  1236.13s Checking existence of `"防火墙" Button`
+    t =  1236.35s Checking existence of `"防火墙" Button`
+    t =  1236.57s Checking existence of `"防火墙" Button`
+    t =  1236.74s Checking existence of `"防火墙" Button`
+    t =  1236.92s Checking existence of `"防火墙" Button`
+    t =  1237.21s Checking existence of `"防火墙" Button`
+    t =  1237.41s Find the Target Application 'org.sketchain.chelate'
+    t =  1237.55s Checking existence of `"防火墙" Button`
+    t =  1237.72s Find the "防火墙" Button
+    t =  1237.92s Checking existence of `"防火墙" Button`
+    t =  1238.12s Find the "防火墙" Button
+    t =  1238.33s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 757.5)
+    t =  1238.33s     Wait for org.sketchain.chelate to idle
+    t =  1238.33s     Find the Target Application 'org.sketchain.chelate'
+    t =  1238.39s     Check for interrupting elements affecting "Chelate" Application
+    t =  1238.46s     Synthesize event
+    t =  1238.46s         Find the Target Application 'org.sketchain.chelate'
+    t =  1238.51s         Find the Target Application 'org.sketchain.chelate'
+    t =  1238.56s         Find the Target Application 'org.sketchain.chelate'
+    t =  1238.91s     Wait for org.sketchain.chelate to idle
+    t =  1239.41s Checking existence of `"firewall-enable" Any`
+    t =  1240.10s Find the "firewall-enable" Any
+    t =  1241.46s Find the Target Application 'org.sketchain.chelate'
+    t =  1241.69s Added attachment named 'T18-node-firewall-001-v0-base-dark'
+    t =  1241.69s Find the Target Application 'org.sketchain.chelate'
+    t =  1241.76s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (340.0, 177.3)
+    t =  1241.76s     Wait for org.sketchain.chelate to idle
+    t =  1241.76s     Find the Target Application 'org.sketchain.chelate'
+    t =  1241.80s     Check for interrupting elements affecting "Chelate" Application
+    t =  1241.85s     Synthesize event
+    t =  1241.85s         Find the Target Application 'org.sketchain.chelate'
+    t =  1241.88s         Find the Target Application 'org.sketchain.chelate'
+    t =  1241.93s         Find the Target Application 'org.sketchain.chelate'
+    t =  1242.30s     Wait for org.sketchain.chelate to idle
+    t =  1244.51s Find the Target Application 'org.sketchain.chelate'
+    t =  1244.72s Added attachment named 'T18-node-firewall-002-switch-after-dark'
+    t =  1244.72s Find the Target Application 'org.sketchain.chelate'
+    t =  1244.80s Checking existence of `"firewall-enable" Any`
+    t =  1245.00s Find the "firewall-enable" Any
+    t =  1245.19s Find the Target Application 'org.sketchain.chelate'
+    t =  1245.27s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 241.2)
+    t =  1245.27s     Wait for org.sketchain.chelate to idle
+    t =  1245.28s     Find the Target Application 'org.sketchain.chelate'
+    t =  1245.32s     Check for interrupting elements affecting "Chelate" Application
+    t =  1245.38s     Synthesize event
+    t =  1245.38s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.44s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.50s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.83s     Wait for org.sketchain.chelate to idle
+    t =  1246.75s Find the Target Application 'org.sketchain.chelate'
+    t =  1246.95s Added attachment named 'T18-node-firewall-003-cell-after-dark'
+    t =  1246.95s Find the Target Application 'org.sketchain.chelate'
+    t =  1247.03s Checking existence of `"firewall-enable" Any`
+    t =  1247.19s Find the "firewall-enable" Any
+    t =  1247.34s Find the Target Application 'org.sketchain.chelate'
+    t =  1247.39s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 312.5)
+    t =  1247.39s     Wait for org.sketchain.chelate to idle
+    t =  1247.40s     Find the Target Application 'org.sketchain.chelate'
+    t =  1247.43s     Check for interrupting elements affecting "Chelate" Application
+    t =  1247.48s     Synthesize event
+    t =  1247.48s         Find the Target Application 'org.sketchain.chelate'
+    t =  1247.52s         Find the Target Application 'org.sketchain.chelate'
+    t =  1247.56s         Find the Target Application 'org.sketchain.chelate'
+    t =  1247.87s     Wait for org.sketchain.chelate to idle
+    t =  1248.79s Find the Target Application 'org.sketchain.chelate'
+    t =  1249.00s Added attachment named 'T18-node-firewall-004-cell2-after-dark'
+    t =  1249.00s Find the Target Application 'org.sketchain.chelate'
+    t =  1249.07s Checking existence of `"firewall-enable" Any`
+    t =  1249.23s Find the "firewall-enable" Any
+    t =  1249.36s Find the Target Application 'org.sketchain.chelate'
+    t =  1249.42s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 378.5)
+    t =  1249.42s     Wait for org.sketchain.chelate to idle
+    t =  1249.43s     Find the Target Application 'org.sketchain.chelate'
+    t =  1249.46s     Check for interrupting elements affecting "Chelate" Application
+    t =  1249.48s     Synthesize event
+    t =  1249.49s         Find the Target Application 'org.sketchain.chelate'
+    t =  1249.51s         Find the Target Application 'org.sketchain.chelate'
+    t =  1249.54s         Find the Target Application 'org.sketchain.chelate'
+    t =  1249.86s     Wait for org.sketchain.chelate to idle
+    t =  1250.78s Find the Target Application 'org.sketchain.chelate'
+    t =  1250.97s Added attachment named 'T18-node-firewall-005-cell3-after-dark'
+    t =  1250.97s Find the Target Application 'org.sketchain.chelate'
+    t =  1251.04s Checking existence of `"firewall-enable" Any`
+    t =  1251.19s Find the "firewall-enable" Any
+    t =  1251.35s Find the Target Application 'org.sketchain.chelate'
+    t =  1251.40s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1251.40s     Wait for org.sketchain.chelate to idle
+    t =  1251.41s     Find the Target Application 'org.sketchain.chelate'
+    t =  1251.44s     Check for interrupting elements affecting "Chelate" Application
+    t =  1251.47s     Synthesize event
+    t =  1251.47s         Find the Target Application 'org.sketchain.chelate'
+    t =  1251.50s         Find the Target Application 'org.sketchain.chelate'
+    t =  1251.54s         Find the Target Application 'org.sketchain.chelate'
+    t =  1251.57s         Find the Target Application 'org.sketchain.chelate'
+    t =  1251.61s         Find the Target Application 'org.sketchain.chelate'
+    t =  1253.75s     Wait for org.sketchain.chelate to idle
+    t =  1254.99s Find the Target Application 'org.sketchain.chelate'
+    t =  1255.07s Added attachment named 'tourlog-T18-node-firewall-dark'
+    t =  1255.07s Terminate org.sketchain.chelate:11420
+    t =  1256.08s Open org.sketchain.chelate
+    t =  1256.08s     Launch org.sketchain.chelate
+2026-12-05 06:05:52.319 xcodebuild[2385:11196] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 06:05:52.319 xcodebuild[2385:11196] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1257.19s         Setting up automation session
+    t =  1258.93s         Wait for org.sketchain.chelate to idle
+    t =  1261.13s Waiting 15.0s for "home-title" Any to exist
+    t =  1262.14s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1262.14s         Checking existence of `"home-title" Any`
+    t =  1263.43s Checking existence of `"home-title" Any`
+    t =  1263.58s Find the "home-title" Any
+    t =  1263.71s Waiting 6.0s for "总览" Button to exist
+    t =  1264.76s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1264.76s         Checking existence of `"总览" Button`
+    t =  1264.89s Checking existence of `"总览" Button`
+    t =  1264.99s Find the Target Application 'org.sketchain.chelate'
+    t =  1265.07s Checking existence of `"总览" Button`
+    t =  1265.17s Find the "总览" Button
+    t =  1265.36s Checking existence of `"总览" Button`
+    t =  1265.52s Find the "总览" Button
+    t =  1265.62s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1265.62s     Wait for org.sketchain.chelate to idle
+    t =  1265.62s     Find the Target Application 'org.sketchain.chelate'
+    t =  1265.65s     Check for interrupting elements affecting "Chelate" Application
+    t =  1265.69s     Synthesize event
+    t =  1265.70s         Find the Target Application 'org.sketchain.chelate'
+    t =  1265.73s         Find the Target Application 'org.sketchain.chelate'
+    t =  1265.76s         Find the Target Application 'org.sketchain.chelate'
+    t =  1266.09s     Wait for org.sketchain.chelate to idle
+    t =  1266.17s Checking existence of `"node-pve" Any`
+    t =  1267.40s Checking existence of `"node-pve" Any`
+    t =  1267.93s Find the "node-pve" Any
+    t =  1268.43s Waiting 6.0s for "node-pve" Any to exist
+    t =  1269.48s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =  1269.49s         Checking existence of `"node-pve" Any`
+    t =  1269.84s Checking existence of `"node-pve" Any`
+    t =  1270.23s Find the Target Application 'org.sketchain.chelate'
+    t =  1270.47s Checking existence of `"node-pve" Any`
+    t =  1270.96s Find the "node-pve" Any
+    t =  1271.35s Checking existence of `"node-pve" Button`
+    t =  1271.71s Find the "node-pve" Button
+    t =  1272.10s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 182.7)
+    t =  1272.10s     Wait for org.sketchain.chelate to idle
+    t =  1272.10s     Find the Target Application 'org.sketchain.chelate'
+    t =  1272.18s     Check for interrupting elements affecting "Chelate" Application
+    t =  1272.28s     Synthesize event
+    t =  1272.28s         Find the Target Application 'org.sketchain.chelate'
+    t =  1272.35s         Find the Target Application 'org.sketchain.chelate'
+    t =  1272.44s         Find the Target Application 'org.sketchain.chelate'
+    t =  1272.82s     Wait for org.sketchain.chelate to idle
+    t =  1273.50s Checking existence of `"node-charts" Any`
+    t =  1275.59s Find the "node-charts" Any
+    t =  1276.30s Checking existence of `"pve" NavigationBar`
+    t =  1276.42s Find the "pve" NavigationBar
+    t =  1276.56s Find the Target Application 'org.sketchain.chelate'
+    t =  1276.65s Waiting 6.0s for "Shell" Button to exist
+    t =  1277.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1277.70s         Checking existence of `"Shell" Button`
+    t =  1278.12s         Capturing element debug description
+    t =  1278.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1278.66s         Checking existence of `"Shell" Button`
+    t =  1278.89s         Capturing element debug description
+    t =  1279.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1279.69s         Checking existence of `"Shell" Button`
+    t =  1279.97s         Capturing element debug description
+    t =  1280.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1280.69s         Checking existence of `"Shell" Button`
+    t =  1281.48s         Capturing element debug description
+    t =  1281.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1281.65s         Checking existence of `"Shell" Button`
+    t =  1281.94s         Capturing element debug description
+    t =  1282.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Shell" Button`
+    t =  1282.66s         Checking existence of `"Shell" Button`
+    t =  1282.96s         Capturing element debug description
+    t =  1282.96s     Checking existence of `"Shell" Button`
+    t =  1283.25s Collecting debug information to assist test failure triage
+    t =  1283.25s     Requesting snapshot of accessibility hierarchy for app with pid 14061
+    t =  1283.37s Checking existence of `"Shell" Button`
+    t =  1283.71s Find the Target Application 'org.sketchain.chelate'
+    t =  1283.90s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1283.91s     Wait for org.sketchain.chelate to idle
+    t =  1283.91s     Find the Target Application 'org.sketchain.chelate'
+    t =  1284.01s     Check for interrupting elements affecting "Chelate" Application
+    t =  1284.12s     Synthesize event
+    t =  1284.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1284.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1284.27s         Find the Target Application 'org.sketchain.chelate'
+    t =  1284.34s         Find the Target Application 'org.sketchain.chelate'
+    t =  1284.45s         Find the Target Application 'org.sketchain.chelate'
+    t =  1286.69s     Wait for org.sketchain.chelate to idle
+    t =  1287.32s Find the Target Application 'org.sketchain.chelate'
+    t =  1287.56s Checking existence of `"Shell" Button`
+    t =  1287.94s Checking existence of `"Shell" Button`
+    t =  1288.25s Checking existence of `"Shell" Button`
+    t =  1288.82s Checking existence of `"Shell" Button`
+    t =  1289.15s Checking existence of `"Shell" Button`
+    t =  1289.33s Checking existence of `"Shell" Button`
+    t =  1289.47s Find the Target Application 'org.sketchain.chelate'
+    t =  1289.60s Checking existence of `"Shell" Button`
+    t =  1290.03s Find the "Shell" Button
+    t =  1290.28s Checking existence of `"Shell" Button`
+    t =  1290.43s Find the "Shell" Button
+    t =  1290.63s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 600.5)
+    t =  1290.63s     Wait for org.sketchain.chelate to idle
+    t =  1290.63s     Find the Target Application 'org.sketchain.chelate'
+    t =  1290.70s     Check for interrupting elements affecting "Chelate" Application
+    t =  1290.84s     Synthesize event
+    t =  1290.84s         Find the Target Application 'org.sketchain.chelate'
+    t =  1290.92s         Find the Target Application 'org.sketchain.chelate'
+    t =  1291.08s         Find the Target Application 'org.sketchain.chelate'
+    t =  1291.50s     Wait for org.sketchain.chelate to idle
+    t =  1295.28s Checking existence of `"node-charts" Any`
+    t =  1326.33s Checking existence of `"node-charts" Any` (retry 1)
+    t =  1357.36s Checking existence of `"node-charts" Any` (retry 2)
+XCTExpectFailure: matcher accepted Assertion Failure: Failed to get matching snapshots: Timed out while evaluating UI query.
+TourTests.swift:220: Expected failure in -[ChelateUITests.TourOverviewNodes test2NodesTools]: Failed to get matching snapshots: Timed out while evaluating UI query.Reason: (tour problems are reported, not gating)
+    t =  1389.73s Tear Down
+    t =  1389.73s     Setting appearance mode to Light
+    t =  1391.84s         Wait for org.sketchain.chelate to idle
+Test Case '-[ChelateUITests.TourOverviewNodes test2NodesTools]' passed (1453.300 seconds).
+Test Suite 'TourOverviewNodes' passed at 2026-12-05 06:09:09.537.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2505.968 (2505.978) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-05 06:09:09.539.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2505.968 (2505.981) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 06:09:09.540.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2505.968 (2505.984) seconds
+2026-12-05 06:09:41.501391+0000 ChelateUITests-Runner[17729:278821] [Default] Xcode took 31.75 seconds to acknowledge that testing finished.
+2026-12-05 06:10:17.304 xcodebuild[2385:11196] [MT] IDETestOperationsObserverDebug: 3000.943 elapsed -- Testing started completed.
+2026-12-05 06:10:17.304 xcodebuild[2385:11196] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 06:10:17.304 xcodebuild[2385:11196] [MT] IDETestOperationsObserverDebug: 3000.943 sec, +3000.943 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

@@ -1,0 +1,23 @@
+# add-server (dark, full tour)
+  opt button||总览
+  opt button||任务
+  opt button|home-datacenter|数据中心
+  opt button|home-add-server|添加服务器
+  opt button|home-settings|设置
+007 button||取消 → menu [总览 | 任务 | 数据中心 | 添加服务器 | 设置] · restore: back,replay from 1 · 55.6s
+008 cell|| → no change · restore: in place · 2.1s
+009 field||名称（可选） → keyboard · restore: keyboard · 5.2s
+010 field||主机名或 IP → keyboard · restore: keyboard · 4.9s
+011 field||端口 → keyboard · restore: keyboard · 5.5s
+012 cell||#1 → no change · restore: in place · 2.0s
+013 button||账号密码 → no change · restore: in place · 2.9s
+014 button||API Token → revealed 3 controls · restore: in place · 4.1s
+015 field||用户（含 realm，如 root@pam） → keyboard · restore: keyboard · 6.3s
+016 field||Token ID → keyboard · restore: keyboard · 5.8s
+017 secure||Secret → keyboard · restore: keyboard · 5.6s
+018 cell||#2 → no change · restore: in place · 2.4s
+second pass (fresh start)
+019 field||用户名 → keyboard · restore: keyboard · 4.8s
+020 field||Realm → keyboard · restore: keyboard · 5.2s
+tapped 14 controls; disabled: button||保存
+page time 149s

@@ -1,0 +1,9 @@
+# notes-edit (dark, full tour)
+002 button||取消 → opened "debian-web" · restore: back,replay from 2 · 61.1s
+003 textview|notes-editor| → keyboard · restore: keyboard,keyboard,keyboard stays · 24.1s
+004 button||保存 → opened "debian-web" · restore: back,replay from 2 · 68.0s
+005 cell|| → no change · restore: in place · 3.6s
+second pass (fresh start)
+tapped 4 controls; disabled: button||保存
+NOT COVERED: cell|一|一, 一二三的一; cell|不|不, 不是的不; cell|他|他, 男他的他; cell|你|你, 你们的你; cell|在|在, 现在的在; cell|好|好, 好友的好; cell|我|我, 我们的我; cell|是|是, 还是的是; cell|这|这, 这个的这
+page time 295s

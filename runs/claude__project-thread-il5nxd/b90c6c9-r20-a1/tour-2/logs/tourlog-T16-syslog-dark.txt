@@ -1,0 +1,34 @@
+# syslog (dark, full tour)
+  opt button|clock.arrow.circlepath|最新记录
+  opt button|calendar|按时间范围…
+004 button|| → menu [最新记录 | 按时间范围…] · restore: close:取消 · 19.5s
+005 cell|| → no change · restore: in place · 2.8s
+006 cell||#1 → no change · restore: in place · 2.5s
+007 cell||#2 → no change · restore: in place · 2.4s
+008 cell||#3 → no change · restore: in place · 2.2s
+009 cell||#4 → no change · restore: in place · 2.3s
+010 cell||#5 → no change · restore: in place · 2.2s
+011 cell||#6 → no change · restore: in place · 2.0s
+012 cell||#7 → no change · restore: in place · 2.0s
+013 cell||#8 → no change · restore: in place · 2.7s
+014 cell||#9 → no change · restore: in place · 2.6s
+015 cell||#10 → no change · restore: in place · 2.3s
+016 cell||#11 → no change · restore: in place · 2.4s
+017 cell||#12 → no change · restore: in place · 2.5s
+018 cell||#13 → no change · restore: in place · 2.8s
+019 cell||#14 → no change · restore: in place · 3.4s
+020 cell||#15 → no change · restore: in place · 2.4s
+021 cell||#16 → no change · restore: in place · 2.4s
+022 search||搜索关键词 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 95.5s
+viewport 1
+024 cell||#17 → no change · restore: in place · 3.3s
+025 cell||#18 → no change · restore: in place · 3.0s
+026 cell||#19 → no change · restore: in place · 2.9s
+027 cell||#20 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 94.7s
+viewport 2
+viewport 3
+viewport 4
+viewport 5
+viewport 6
+tapped 23 controls; disabled: 
+page time 346s

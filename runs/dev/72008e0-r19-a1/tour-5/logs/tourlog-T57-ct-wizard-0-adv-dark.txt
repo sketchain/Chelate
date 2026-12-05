@@ -1,0 +1,32 @@
+# ct-wizard-0-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.0s
+005 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 42.4s
+006 button|wizard-step-0|1、常规 → wizard step changed · restore: in place · 3.2s
+  opt button||pve
+  opt button||pve2
+009 button||节点、pve → menu [pve | pve2] · restore: in place · 17.5s
+010 field||CT ID → keyboard · restore: keyboard · 8.3s
+011 field||主机名 → keyboard · restore: keyboard · 6.6s
+012 switch|| → no change · restore: in place · 4.0s
+013 switch||#2 → no change · restore: in place · 4.1s
+  opt button||无
+  opt button||lab
+  ! menu opener button||资源池、无 gone
+016 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 17.7s
+017 cell|| → no change · restore: in place · 2.9s
+018 secure|ct-password|密码 → keyboard · restore: keyboard · 6.1s
+019 cell||#2 → no change · restore: in place · 3.1s
+020 secure|ct-password-confirm|确认密码 → keyboard · restore: keyboard · 6.4s
+021 cell||#3 → no change · restore: in place · 2.8s
+022 cell||#1 → no change · restore: in place · 2.8s
+023 field||SSH 公钥 → keyboard · restore: keyboard,keyboard,keyboard stays · 22.9s
+pass under button||节点 = pve2, button||资源池 = lab
+024 switch||#1 → no change · restore: in place · 4.0s
+viewport 1
+026 button||加载 SSH 密钥文件 → no change · restore: in place · 6.1s
+  ! menu button||节点 not found
+  ! menu button||资源池 not found
+027 button|DOC.itemCollectionMenuButton.图标|图标 → keyboard · restore: replay from 3 · 29.4s
+tapped 19 controls; disabled: button|wizard-back|上一步; button|wizard-next|下一步; button|wizard-step-1|2、模板; button|wizard-step-2|3、磁盘; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; switch||#1
+NOT COVERED: search||搜索
+page time 324s

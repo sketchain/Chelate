@@ -1,0 +1,9 @@
+# hardware-memory (dark, full tour)
+002 button||取消 → opened "硬件" · restore: replay from 4 · 9.7s
+003 button||保存 → opened "硬件" · restore: replay from 4 · 9.8s
+004 field||内存 (MiB) → keyboard · restore: keyboard · 6.7s
+005 switch|| → revealed 1 controls · restore: in place · 3.9s
+006 field||最小内存 (MiB) → keyboard · restore: keyboard · 6.0s
+007 cell|| → no change · restore: in place · 3.1s
+tapped 6 controls; disabled: 
+page time 86s

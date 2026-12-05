@@ -1,0 +1,9 @@
+# snapshot-create (dark, full tour)
+002 button||取消 → opened "快照" · restore: replay from 4 · 11.3s
+003 field||名称 → keyboard · restore: keyboard · 7.8s
+004 field||描述（可选） → keyboard · restore: keyboard · 14.9s
+005 field|| → keyboard · restore: keyboard,keyboard,keyboard stays · 25.1s
+006 switch|| → no change · restore: keyboard stays · 4.0s
+007 cell|| → no change · restore: keyboard stays · 2.8s
+tapped 6 controls; disabled: button||创建
+page time 124s

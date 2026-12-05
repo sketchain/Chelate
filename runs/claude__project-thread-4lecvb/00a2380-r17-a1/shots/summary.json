@@ -1,0 +1,492 @@
+{
+ "branch": "claude/project-thread-4lecvb",
+ "sha": "00a2380",
+ "shard": "shots",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47482870213",
+ "status": "failed",
+ "step_outcome": "failure",
+ "error": null,
+ "tests": [
+  {
+   "suite": "App model",
+   "name": "serverConfigRoundTripAndTolerantDecoding()",
+   "result": "Passed",
+   "duration": "0.0095s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "storePersistsServers()",
+   "result": "Passed",
+   "duration": "0.0029s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "addEditDelete()",
+   "result": "Passed",
+   "duration": "0.042s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "keychainRoundTrip()",
+   "result": "Passed",
+   "duration": "0.017s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "errorMessagesAreHumanReadable()",
+   "result": "Passed",
+   "duration": "0.0098s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "buildInfoSummaryFormat()",
+   "result": "Passed",
+   "duration": "0.00024s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "mimeTypes()",
+   "result": "Passed",
+   "duration": "0.00017s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "bundledNoVNC()",
+   "result": "Passed",
+   "duration": "0.0038s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "byteFormattingUsesBinaryUnits()",
+   "result": "Passed",
+   "duration": "0.00099s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskProgressFromLog()",
+   "result": "Passed",
+   "duration": "0.0033s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "storageContentNames()",
+   "result": "Passed",
+   "duration": "10s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskTypeNames()",
+   "result": "Passed",
+   "duration": "0.0027s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "deepLinkRoundTrip()",
+   "result": "Passed",
+   "duration": "0.0062s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "snapshotSummary()",
+   "result": "Passed",
+   "duration": "0.00085s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "widgetTexts()",
+   "result": "Passed",
+   "duration": "0.019s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "accentGradient()",
+   "result": "Passed",
+   "duration": "0.00073s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "defaultsAndPersistence()",
+   "result": "Passed",
+   "duration": "0.37s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "dangerousActionConfirmation()",
+   "result": "Passed",
+   "duration": "0.0044s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "launchSelectionAndDeepLinks()",
+   "result": "Passed",
+   "duration": "0.009s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "forgetCertificateAndAddWithoutSelecting()",
+   "result": "Passed",
+   "duration": "0.018s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "exportIsRedacted()",
+   "result": "Passed",
+   "duration": "0.0059s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "rotation()",
+   "result": "Passed",
+   "duration": "51s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "flipsToTheFarSideOfTheRule()",
+   "result": "Passed",
+   "duration": "0.0015s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "movesDownWhenThePointIsHigh()",
+   "result": "Passed",
+   "duration": "0.00056s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "staysInsideThePlot()",
+   "result": "Passed",
+   "duration": "0.0011s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshots",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Failed",
+   "duration": "33s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "ChartSelectionScreenshotsDark",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Failed",
+   "duration": "34s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "GuestManagementScreenshots",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Failed",
+   "duration": "28s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "GuestManagementScreenshotsDark",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Failed",
+   "duration": "31s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "HomeScreenshots",
+   "name": "testHomeScreenshot()",
+   "result": "Failed",
+   "duration": "39s",
+   "failures": [
+    "ScreenshotTests.swift:232: XCTAssertTrue failed"
+   ]
+  },
+  {
+   "suite": "HomeScreenshotsDark",
+   "name": "testHomeScreenshot()",
+   "result": "Failed",
+   "duration": "29s",
+   "failures": [
+    "ScreenshotTests.swift:232: XCTAssertTrue failed"
+   ]
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshots",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Failed",
+   "duration": "30s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshotsDark",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Failed",
+   "duration": "33s",
+   "failures": [
+    "ScreenshotTests.swift:46: XCTAssertTrue failed - overview did not load"
+   ]
+  },
+  {
+   "suite": "SettingsScreenshots",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "1m 9s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshotsDark",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "1m 2s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshots",
+   "name": "testScreenshots()",
+   "result": "Failed",
+   "duration": "2m 35s",
+   "failures": [
+    "ScreenshotTests.swift:104: XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - node-charts is disabled"
+   ]
+  },
+  {
+   "suite": "WalkthroughScreenshotsDark",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "2m 26s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 56s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 5s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 51s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 7s",
+   "failures": []
+  }
+ ],
+ "screenshots": [
+  "00-home-dark-00a2380.jpg",
+  "00-home-light-00a2380.jpg",
+  "01-overview-dark-00a2380.jpg",
+  "01-overview-light-00a2380.jpg",
+  "02-node-detail-dark-00a2380.jpg",
+  "02-node-detail-light-00a2380.jpg",
+  "03-node-monitor-dark-00a2380.jpg",
+  "05-guest-detail-dark-00a2380.jpg",
+  "06-storage-detail-dark-00a2380.jpg",
+  "07-download-url-dark-00a2380.jpg",
+  "08-templates-dark-00a2380.jpg",
+  "08-templates-dialog-dark-00a2380.jpg",
+  "09-tasks-dark-00a2380.jpg",
+  "10-settings-dark-00a2380.jpg",
+  "10-settings-light-00a2380.jpg",
+  "11-server-settings-dark-00a2380.jpg",
+  "11-server-settings-light-00a2380.jpg",
+  "12-widget-gallery-dark-00a2380.jpg",
+  "12-widget-gallery-light-00a2380.jpg",
+  "13-vm-wizard-confirm-dark-00a2380.jpg",
+  "13-vm-wizard-confirm-light-00a2380.jpg",
+  "13-vm-wizard-disks-dark-00a2380.jpg",
+  "13-vm-wizard-disks-light-00a2380.jpg",
+  "13-vm-wizard-general-dark-00a2380.jpg",
+  "13-vm-wizard-general-light-00a2380.jpg",
+  "13-vm-wizard-os-dark-00a2380.jpg",
+  "13-vm-wizard-os-light-00a2380.jpg",
+  "13-vm-wizard-system-dark-00a2380.jpg",
+  "13-vm-wizard-system-light-00a2380.jpg",
+  "14-ct-wizard-confirm-dark-00a2380.jpg",
+  "14-ct-wizard-confirm-light-00a2380.jpg",
+  "14-ct-wizard-disks-dark-00a2380.jpg",
+  "14-ct-wizard-disks-light-00a2380.jpg",
+  "14-ct-wizard-general-dark-00a2380.jpg",
+  "14-ct-wizard-general-light-00a2380.jpg",
+  "14-ct-wizard-template-dark-00a2380.jpg",
+  "14-ct-wizard-template-light-00a2380.jpg"
+ ],
+ "logs": [
+  "App-UI-hierarchy-for-org.sketchain-2.txt",
+  "App-UI-hierarchy-for-org.sketchain-3.txt",
+  "App-UI-hierarchy-for-org.sketchain-4.txt",
+  "App-UI-hierarchy-for-org.sketchain-5.txt",
+  "App-UI-hierarchy-for-org.sketchain-6.txt",
+  "App-UI-hierarchy-for-org.sketchain-7.txt",
+  "App-UI-hierarchy-for-org.sketchain-8.txt",
+  "App-UI-hierarchy-for-org.sketchain.txt",
+  "Debug-description-for-NavigationBar-First-Match-10.txt",
+  "Debug-description-for-NavigationBar-First-Match-11.txt",
+  "Debug-description-for-NavigationBar-First-Match-12.txt",
+  "Debug-description-for-NavigationBar-First-Match-13.txt",
+  "Debug-description-for-NavigationBar-First-Match-14.txt",
+  "Debug-description-for-NavigationBar-First-Match-15.txt",
+  "Debug-description-for-NavigationBar-First-Match-16.txt",
+  "Debug-description-for-NavigationBar-First-Match-17.txt",
+  "Debug-description-for-NavigationBar-First-Match-18.txt",
+  "Debug-description-for-NavigationBar-First-Match-19.txt",
+  "Debug-description-for-NavigationBar-First-Match-2.txt",
+  "Debug-description-for-NavigationBar-First-Match-20.txt",
+  "Debug-description-for-NavigationBar-First-Match-3.txt",
+  "Debug-description-for-NavigationBar-First-Match-4.txt",
+  "Debug-description-for-NavigationBar-First-Match-5.txt",
+  "Debug-description-for-NavigationBar-First-Match-6.txt",
+  "Debug-description-for-NavigationBar-First-Match-7.txt",
+  "Debug-description-for-NavigationBar-First-Match-8.txt",
+  "Debug-description-for-NavigationBar-First-Match-9.txt",
+  "Debug-description-for-NavigationBar-First-Match.txt",
+  "Debug-description-for-NotificationShortLookView-BannerNotification-2.txt",
+  "Debug-description-for-NotificationShortLookView-BannerNotification-3.txt",
+  "Debug-description-for-NotificationShortLookView-BannerNotification-4.txt",
+  "Debug-description-for-NotificationShortLookView-BannerNotification.txt",
+  "Debug-description-for-home-title-Any.txt",
+  "Debug-description-for-node-charts-Any.txt",
+  "Debug-description-for-node-pve-Any-10.txt",
+  "Debug-description-for-node-pve-Any-11.txt",
+  "Debug-description-for-node-pve-Any-12.txt",
+  "Debug-description-for-node-pve-Any-13.txt",
+  "Debug-description-for-node-pve-Any-14.txt",
+  "Debug-description-for-node-pve-Any-15.txt",
+  "Debug-description-for-node-pve-Any-16.txt",
+  "Debug-description-for-node-pve-Any-17.txt",
+  "Debug-description-for-node-pve-Any-18.txt",
+  "Debug-description-for-node-pve-Any-19.txt",
+  "Debug-description-for-node-pve-Any-2.txt",
+  "Debug-description-for-node-pve-Any-20.txt",
+  "Debug-description-for-node-pve-Any-21.txt",
+  "Debug-description-for-node-pve-Any-22.txt",
+  "Debug-description-for-node-pve-Any-23.txt",
+  "Debug-description-for-node-pve-Any-24.txt",
+  "Debug-description-for-node-pve-Any-25.txt",
+  "Debug-description-for-node-pve-Any-26.txt",
+  "Debug-description-for-node-pve-Any-27.txt",
+  "Debug-description-for-node-pve-Any-28.txt",
+  "Debug-description-for-node-pve-Any-29.txt",
+  "Debug-description-for-node-pve-Any-3.txt",
+  "Debug-description-for-node-pve-Any-30.txt",
+  "Debug-description-for-node-pve-Any-31.txt",
+  "Debug-description-for-node-pve-Any-32.txt",
+  "Debug-description-for-node-pve-Any-33.txt",
+  "Debug-description-for-node-pve-Any-34.txt",
+  "Debug-description-for-node-pve-Any-35.txt",
+  "Debug-description-for-node-pve-Any-36.txt",
+  "Debug-description-for-node-pve-Any-37.txt",
+  "Debug-description-for-node-pve-Any-38.txt",
+  "Debug-description-for-node-pve-Any-39.txt",
+  "Debug-description-for-node-pve-Any-4.txt",
+  "Debug-description-for-node-pve-Any-40.txt",
+  "Debug-description-for-node-pve-Any-41.txt",
+  "Debug-description-for-node-pve-Any-42.txt",
+  "Debug-description-for-node-pve-Any-43.txt",
+  "Debug-description-for-node-pve-Any-44.txt",
+  "Debug-description-for-node-pve-Any-45.txt",
+  "Debug-description-for-node-pve-Any-46.txt",
+  "Debug-description-for-node-pve-Any-47.txt",
+  "Debug-description-for-node-pve-Any-48.txt",
+  "Debug-description-for-node-pve-Any-49.txt",
+  "Debug-description-for-node-pve-Any-5.txt",
+  "Debug-description-for-node-pve-Any-50.txt",
+  "Debug-description-for-node-pve-Any-51.txt",
+  "Debug-description-for-node-pve-Any-52.txt",
+  "Debug-description-for-node-pve-Any-53.txt",
+  "Debug-description-for-node-pve-Any-54.txt",
+  "Debug-description-for-node-pve-Any-55.txt",
+  "Debug-description-for-node-pve-Any-56.txt",
+  "Debug-description-for-node-pve-Any-57.txt",
+  "Debug-description-for-node-pve-Any-58.txt",
+  "Debug-description-for-node-pve-Any-59.txt",
+  "Debug-description-for-node-pve-Any-6.txt",
+  "Debug-description-for-node-pve-Any-60.txt",
+  "Debug-description-for-node-pve-Any-61.txt",
+  "Debug-description-for-node-pve-Any-62.txt",
+  "Debug-description-for-node-pve-Any-63.txt",
+  "Debug-description-for-node-pve-Any-64.txt",
+  "Debug-description-for-node-pve-Any-65.txt",
+  "Debug-description-for-node-pve-Any-66.txt",
+  "Debug-description-for-node-pve-Any-67.txt",
+  "Debug-description-for-node-pve-Any-68.txt",
+  "Debug-description-for-node-pve-Any-69.txt",
+  "Debug-description-for-node-pve-Any-7.txt",
+  "Debug-description-for-node-pve-Any-70.txt",
+  "Debug-description-for-node-pve-Any-71.txt",
+  "Debug-description-for-node-pve-Any-72.txt",
+  "Debug-description-for-node-pve-Any-73.txt",
+  "Debug-description-for-node-pve-Any-74.txt",
+  "Debug-description-for-node-pve-Any-75.txt",
+  "Debug-description-for-node-pve-Any-76.txt",
+  "Debug-description-for-node-pve-Any-77.txt",
+  "Debug-description-for-node-pve-Any-78.txt",
+  "Debug-description-for-node-pve-Any-8.txt",
+  "Debug-description-for-node-pve-Any-9.txt",
+  "Debug-description-for-node-pve-Any.txt"
+ ],
+ "log_excerpts": [
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot]' failed (33.362 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.ChartSelectionScreenshotsDark testChartSelectionScreenshot] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.ChartSelectionScreenshotsDark testChartSelectionScreenshot]' failed (34.743 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.GuestManagementScreenshots testGuestManagementScreenshots] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.GuestManagementScreenshots testGuestManagementScreenshots]' failed (28.725 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.GuestManagementScreenshotsDark testGuestManagementScreenshots] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.GuestManagementScreenshotsDark testGuestManagementScreenshots]' failed (31.419 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:232: error: -[ChelateUITests.HomeScreenshots testHomeScreenshot] : XCTAssertTrue failed",
+  "Test Case '-[ChelateUITests.HomeScreenshots testHomeScreenshot]' failed (39.730 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:232: error: -[ChelateUITests.HomeScreenshotsDark testHomeScreenshot] : XCTAssertTrue failed",
+  "Test Case '-[ChelateUITests.HomeScreenshotsDark testHomeScreenshot]' failed (29.546 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.NodeAndDatacenterScreenshots testNodeAndDatacenterScreenshots] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.NodeAndDatacenterScreenshots testNodeAndDatacenterScreenshots]' failed (30.609 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:46: error: -[ChelateUITests.NodeAndDatacenterScreenshotsDark testNodeAndDatacenterScreenshots] : XCTAssertTrue failed - overview did not load",
+  "Test Case '-[ChelateUITests.NodeAndDatacenterScreenshotsDark testNodeAndDatacenterScreenshots]' failed (33.170 seconds).",
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:104: error: -[ChelateUITests.WalkthroughScreenshots testScreenshots] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - node-charts is disabled",
+  "Test Case '-[ChelateUITests.WalkthroughScreenshots testScreenshots]' failed (155.939 seconds).",
+  "Failing tests:",
+  "** TEST FAILED **"
+ ],
+ "tour_coverage": null
+}

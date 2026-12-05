@@ -1,0 +1,38 @@
+# ct-wizard-2-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.2s
+005 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 75.6s
+006 cell||#3 → no change · restore: in place · 2.4s
+  opt button||默认
+  opt button||已启用
+  ! menu opener button||ACLs、默认 gone
+009 button||ACLs、默认 → menu [默认 | 已启用 | 已禁用] · restore: in place · 15.4s
+010 switch||#1 → no change · restore: in place · 3.6s
+011 cell||#4 → no change · restore: in place · 2.3s
+012 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 6.0s
+013 button|wizard-step-1|模板 → wizard step changed · restore: step bar · 5.5s
+014 button|wizard-step-2|3、磁盘 → wizard step changed · restore: in place · 2.3s
+015 cell|| → no change · restore: in place · 2.3s
+016 button||rootfs → no change · restore: in place · 2.4s
+017 button|wizard-add-mount|添加挂载点 → revealed 4 controls · restore: in place · 2.9s
+018 button||mp0 → no change · restore: in place · 2.4s
+019 button||删除 → revealed 3 controls · restore: in place · 2.6s
+020 cell||#1 → no change · restore: in place · 2.3s
+021 cell||#2 → no change · restore: in place · 2.3s
+  opt button||local-zfs
+023 button||存储、local-zfs → menu [local-zfs] · restore: in place · 7.3s
+024 field||磁盘大小 (GiB) → keyboard · restore: keyboard · 6.3s
+025 button|wizard-back|上一步 → wizard step changed · restore: step bar · 5.5s
+026 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.4s
+027 button|wizard-step-3|CPU → wizard step changed · restore: step bar · 5.3s
+viewport 1
+029 switch||#2 → no change · restore: in place · 3.6s
+030 switch||#3 → no change · restore: in place · 3.6s
+031 switch||#4 → no change · restore: in place · 3.6s
+032 switch||#5 → no change · restore: in place · 3.6s
+033 switch||#6 → revealed 1 controls · restore: in place · 3.8s
+viewport 2
+pass under button||ACLs = 已启用
+  ! menu button||ACLs not found
+tapped 26 controls; disabled: button|wizard-next|下一步; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; switch||; switch||#1
+NOT COVERED: field||挂载点 ID; field||路径
+page time 349s

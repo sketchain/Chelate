@@ -1,0 +1,42 @@
+# console-200 (dark, full tour)
+002 button||重新连接 → no change · restore: keyboard,keyboard,keyboard stays · 31.8s
+003 textview|| → no change · restore: keyboard stays · 5.4s
+004 button||重新连接#1 → no change · restore: keyboard stays · 4.5s
+005 button||esc → no change · restore: keyboard stays · 4.0s
+006 button||ctrl → no change · restore: keyboard stays · 3.6s
+007 button||跳至定位点 → no change · restore: keyboard stays · 5.1s
+008 button||~ → changed · restore: keyboard stays · 5.4s
+009 button||| → changed · restore: keyboard stays · 4.8s
+010 button||/ → no change · restore: keyboard stays · 5.6s
+011 button||- → revealed 5 controls · restore: keyboard stays · 8.3s
+012 cell|，|， → changed · restore: keyboard stays · 4.6s
+013 button||向左 → no change · restore: keyboard stays · 5.1s
+014 button||向下 → no change · restore: keyboard stays · 5.3s
+015 button||向上 → no change · restore: keyboard stays · 8.8s
+016 button||向右 → no change · restore: keyboard stays · 8.5s
+017 button||hand.draw → no change · restore: keyboard stays · 8.4s
+018 button||隐藏键盘 → revealed 30 controls · restore: in place · 8.8s
+019 button||F1 → no change · restore: in place · 6.1s
+020 button||F2 → no change · restore: in place · 5.2s
+021 button||F3 → no change · restore: in place · 5.0s
+022 button||F4 → no change · restore: in place · 4.9s
+023 button||F5 → no change · restore: in place · 4.3s
+024 button||F6 → no change · restore: in place · 4.4s
+025 button||F7 → no change · restore: in place · 4.1s
+026 button||F8 → no change · restore: in place · 6.3s
+027 button||F9 → no change · restore: in place · 6.0s
+028 button||F10 → no change · restore: in place · 5.5s
+029 button||[ → no change · restore: in place · 4.1s
+030 button||] → no change · restore: in place · 4.1s
+031 button||{ → no change · restore: in place · 4.1s
+032 button||} → no change · restore: in place · 5.5s
+033 button||< → no change · restore: in place · 5.6s
+034 button||> → no change · restore: in place · 4.9s
+035 button||& → no change · restore: in place · 4.9s
+036 button||ins → no change · restore: in place · 4.1s
+037 button||home → no change · restore: in place · 4.0s
+038 button||pgup → no change · restore: in place · 4.4s
+second pass (fresh start)
+tapped 37 controls; disabled: 
+NOT COVERED: cell|……|……; cell|、|、; cell|！|！; cell|？|？
+page time 389s

@@ -1,0 +1,61 @@
+# vm-wizard-2-adv (dark, full tour)
+004 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 48.9s
+005 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 2.8s
+006 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 4.9s
+007 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 4.9s
+008 button|wizard-step-2|3、系统 → wizard step changed · restore: in place · 2.1s
+  opt button||默认
+  opt button||标准 VGA
+  ! menu opener button||显卡、默认 gone
+011 button||显卡、默认 → menu [默认 | 标准 VGA | VMware 兼容 | SPICE | SPICE 双显示器 | SPICE 三显示器 | SPICE 四显示器 | 串行终端 0 | 串行终端 1 | 串行终端 2 | 串行终端 3 | VirtIO-GPU | VirGL GPU | 无] · restore: in place · 13.9s
+  opt button||默认
+  ! menu opener button||显卡、标准 VGA gone
+013 button||显卡、标准 VGA → menu [默认 | 标准 VGA | VMware 兼容 | SPICE | SPICE 双显示器 | SPICE 三显示器 | SPICE 四显示器 | 串行终端 0 | 串行终端 1 | 串行终端 2 | 串行终端 3 | VirtIO-GPU | VirGL GPU | 无] · restore: in place · 7.3s
+  opt button||默认 (i440fx)
+  opt button||q35
+016 button||机型、默认 (i440fx) → menu [默认 (i440fx) | q35] · restore: in place · 13.3s
+  opt button||默认 (i440fx)
+  ! menu opener button||机型、q35 gone
+018 button||机型、q35 → menu [默认 (i440fx) | q35] · restore: in place · 7.1s
+  opt button||默认 (LSI 53C895A)
+  ! menu opener button||SCSI 控制器、VirtIO SCSI single gone
+020 button||SCSI 控制器、VirtIO SCSI single → menu [默认 (LSI 53C895A) | LSI 53C895A | LSI 53C810 | MegaRAID SAS 8708EM2 | VirtIO SCSI | VirtIO SCSI single | VMware PVSCSI] · restore: in place · 7.1s
+  opt button||默认 (LSI 53C895A)
+  opt button||LSI 53C895A
+  ! menu opener button||SCSI 控制器、默认 (LSI 53C895A) gone
+023 button||SCSI 控制器、默认 (LSI 53C895A) → menu [默认 (LSI 53C895A) | LSI 53C895A | LSI 53C810 | MegaRAID SAS 8708EM2 | VirtIO SCSI | VirtIO SCSI single | VMware PVSCSI] · restore: in place · 13.7s
+  opt button||默认 (LSI 53C895A)
+  ! menu opener button||SCSI 控制器、LSI 53C895A gone
+025 button||SCSI 控制器、LSI 53C895A → menu [默认 (LSI 53C895A) | LSI 53C895A | LSI 53C810 | MegaRAID SAS 8708EM2 | VirtIO SCSI | VirtIO SCSI single | VMware PVSCSI] · restore: in place · 7.1s
+026 switch|| → no change · restore: in place · 3.4s
+027 cell|| → no change · restore: in place · 2.1s
+  opt button||默认 (SeaBIOS)
+  opt button||SeaBIOS
+  ! menu opener button||BIOS、默认 (SeaBIOS) gone
+030 button||BIOS、默认 (SeaBIOS) → menu [默认 (SeaBIOS) | SeaBIOS | OVMF (UEFI)] · restore: in place · 13.7s
+  opt button||默认 (SeaBIOS)
+  ! step 2 "open" did not arrive
+  opt button||SeaBIOS
+  opt button||OVMF (UEFI)
+034 button||BIOS、SeaBIOS → menu [默认 (SeaBIOS) | SeaBIOS | OVMF (UEFI)] · restore: in place · 51.2s
+  opt button||默认 (SeaBIOS)
+  ! menu opener button||BIOS、OVMF (UEFI) gone
+036 button||BIOS、OVMF (UEFI) → menu [默认 (SeaBIOS) | SeaBIOS | OVMF (UEFI)] · restore: in place · 7.2s
+037 switch||#1 → revealed 3 controls · restore: in place · 3.6s
+  opt button||local-zfs
+039 button||TPM 存储、local-zfs → menu [local-zfs] · restore: in place · 6.8s
+040 cell||#1 → no change · restore: in place · 2.1s
+  opt button||v1.2
+  ! menu opener button||版本、v2.0 gone
+042 button||版本、v2.0 → menu [v1.2 | v2.0] · restore: in place · 7.3s
+  opt button||v1.2
+  opt button||v2.0
+045 button||版本、v1.2 → menu [v1.2 | v2.0] · restore: in place · 13.5s
+046 button|wizard-back|上一步 → wizard step changed · restore: step bar · 4.9s
+047 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.2s
+048 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 5.1s
+viewport 1
+second pass (fresh start)
+tapped 25 controls; disabled: button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU; button|wizard-step-5|6、内存
+NOT COVERED: button||EFI 存储、local-zfs; switch||#2
+page time 366s

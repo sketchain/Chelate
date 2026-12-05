@@ -1,0 +1,12 @@
+# snapshot-create (dark, full tour)
+002 button||取消 → opened "快照" · restore: replay from 4 · 10.2s
+003 field||名称 → keyboard · restore: keyboard · 5.6s
+004 field||描述（可选） → keyboard · restore: keyboard · 9.9s
+005 field|| → keyboard · restore: keyboard,keyboard,keyboard stays · 18.5s
+006 switch|| → no change · restore: keyboard · 11.2s
+viewport 1
+008 cell|| → no change · restore: in place · 2.8s
+second pass (fresh start)
+tapped 6 controls; disabled: button||创建
+NOT COVERED: cell|一|一, 一二三的一; cell|不|不, 不是的不; cell|他|他, 男他的他; cell|你|你, 你们的你; cell|在|在, 现在的在; cell|好|好, 好友的好; cell|我|我, 我们的我; cell|是|是, 还是的是; cell|这|这, 这个的这
+page time 148s
