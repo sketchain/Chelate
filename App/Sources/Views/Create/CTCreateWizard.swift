@@ -205,9 +205,11 @@ struct CTCreateWizard: View {
         }
         Section {
             SecureField("密码", text: $wizard.password)
-                .textContentType(.newPassword)
+                .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password")
             SecureField("确认密码", text: $wizard.confirmPassword)
-                .textContentType(.newPassword)
+                .textContentType(.oneTimeCode)
+                .accessibilityIdentifier("ct-password-confirm")
         } header: {
             Text("密码")
         } footer: {
@@ -245,6 +247,7 @@ struct CTCreateWizard: View {
                     Text(verbatim: item.fileName).tag(item.volid)
                 }
             }
+            .accessibilityIdentifier("ct-template")
             .task(id: "\(wizard.node)|\(wizard.templateStorage)") {
                 await data.loadVolumes(node: wizard.node, storage: wizard.templateStorage, content: "vztmpl")
             }

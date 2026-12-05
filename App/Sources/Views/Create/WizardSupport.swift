@@ -145,7 +145,9 @@ struct WizardStepBar: View {
                         .disabled(index > reached)
                         .id(index)
                         .accessibilityIdentifier("wizard-step-\(index)")
+                        // Remove as well as add: an added trait otherwise stays after the step changes.
                         .accessibilityAddTraits(index == current ? .isSelected : [])
+                        .accessibilityRemoveTraits(index == current ? [] : .isSelected)
                     }
                 }
                 .padding(.horizontal, 16)

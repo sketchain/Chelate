@@ -101,13 +101,23 @@ print(udid)
   endgroup
 
   group "xcodebuild test"
-  # UI test classes (light / dark per screen) run on parallel simulator clones.
+  # TEST_SELECT: extra -only-testing / -skip-testing flags (CI shards the UI tests over jobs).
+  # TEST_WORKERS: parallel simulator clones; more than 1 overloads the hosted runner
+  # (launch timeouts), so CI shards over jobs instead.
+  read -r -a SELECT <<< "${TEST_SELECT:-}"
+  PARALLEL=(-parallel-testing-enabled NO)
+  if [ "${TEST_WORKERS:-1}" -gt 1 ]; then
+    PARALLEL=(-parallel-testing-enabled YES -parallel-testing-worker-count "$TEST_WORKERS")
+  fi
   xcodebuild test \
     "${COMMON_FLAGS[@]}" \
     -configuration Debug \
     -destination "id=$SIMULATOR_ID" \
-    -parallel-testing-enabled YES \
-    -parallel-testing-worker-count "${TEST_WORKERS:-3}" \
+    "${PARALLEL[@]}" \
+    ${SELECT[@]+"${SELECT[@]}"} \
+    -test-timeouts-enabled YES \
+    -default-test-execution-time-allowance 600 \
+    -maximum-test-execution-time-allowance 3000 \
     -derivedDataPath "$BUILD_DIR/DerivedData-test" \
     -resultBundlePath "$BUILD_DIR/TestResults.xcresult" \
     "${COMMON_SETTINGS[@]}"

@@ -34,6 +34,7 @@ struct SnapshotListView: View {
             Section {
                 ForEach(snapshots) { snapshot in
                     SnapshotRow(snapshot: snapshot, isCurrentParent: snapshot.name == currentParent)
+                        .accessibilityIdentifier("snapshot-row")
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button("删除", systemImage: "trash", role: .destructive) { deleteTarget = snapshot }
                                 .disabled(!canSnapshot)

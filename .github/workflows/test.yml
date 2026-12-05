@@ -2,12 +2,23 @@ name: Test widget variant
 
 # Unit tests + UI tests (screenshot walkthrough and the all-controls tour) on the widget variant.
 # Runs on every push to dev and claude/* branches, or by hand (Actions → this workflow → Run
-# workflow). Screenshots and a summary are pushed to the orphan branch `ci-shots`
-# (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
+# workflow). scripts/ci-plan.py picks the shards: all by default, or only some (workflow inputs, or a
+# `CI-Shards:` / `CI-Only:` line in the commit message) while fixing tests. The UI tests are
+# sharded over parallel jobs, one simulator each (parallel clones on one hosted runner time out). Each shard pushes its screenshots and a summary to the orphan
+# branch `ci-shots` (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
 on:
   push:
     branches: [dev, 'claude/**']
   workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-10 (see scripts/ci-plan.py)'
+        required: false
+        default: ''
+      only:
+        description: 'Run only these tests in one shard, e.g. ChelateUITests/TourCTWizard (overrides shards)'
+        required: false
+        default: ''
 
 concurrency:
   group: test-${{ github.ref }}
@@ -24,10 +35,34 @@ env:
   GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
+  plan:
+    name: Pick shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - id: plan
+        env:
+          INPUT_SHARDS: ${{ inputs.shards }}
+          INPUT_ONLY: ${{ inputs.only }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: python3 scripts/ci-plan.py | tee -a "$GITHUB_OUTPUT"
+
   test:
-    name: Test widget variant (iOS)
+    name: Test (${{ matrix.shard }})
+    needs: plan
     runs-on: macos-latest
-    timeout-minutes: 170
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
     outputs:
       sha: ${{ steps.version.outputs.sha }}
     steps:
@@ -58,7 +93,9 @@ jobs:
 
       - name: Test
         id: test
+        shell: bash
         env:
+          TEST_SELECT: ${{ matrix.select }}
           STEPS: test
           VARIANT: widget
           MARKETING_VERSION: ${{ steps.version.outputs.marketing }}
@@ -90,7 +127,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: Chelate-screenshots-${{ steps.version.outputs.sha }}
+          name: Chelate-screenshots-${{ steps.version.outputs.sha }}-${{ matrix.shard }}
           path: build/screenshots/*.png
           if-no-files-found: warn
           retention-days: 30
@@ -99,16 +136,16 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v6
         with:
-          name: TestResults-${{ github.run_number }}
+          name: TestResults-${{ github.run_number }}-${{ matrix.shard }}
           path: build/TestResults.xcresult
           if-no-files-found: ignore
           retention-days: 7
 
-  # If the macOS job died before publishing (timeout, cancel, crash), leave an error marker.
+  # If a macOS job died before publishing (timeout, cancel, crash), leave an error marker.
   fallback:
     name: Mark missing results
-    needs: test
-    if: always() && needs.test.result != 'success'
+    needs: [plan, test]
+    if: always() && needs.plan.result == 'success' && needs.test.result != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -118,6 +155,7 @@ jobs:
       - name: Mark run as error if it published nothing
         env:
           SHA: ${{ needs.test.outputs.sha }}
+          SHARDS: ${{ needs.plan.outputs.shards }}
         run: |
           [ -n "$SHA" ] || SHA="$(git rev-parse --short HEAD)"
           SHA="$SHA" scripts/publish-ci-shots.sh fallback "${{ needs.test.result }}"

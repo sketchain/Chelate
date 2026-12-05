@@ -139,6 +139,7 @@ struct SettingsView: View {
                     Label("关于", systemImage: "info.circle")
                 }
             }
+            .accessibilityIdentifier("settings-about")
         } header: {
             Text("数据")
         } footer: {

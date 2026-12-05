@@ -46,6 +46,7 @@ class ScreenshotTestCase: XCTestCase {
         app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
                               "-ChelateDemoTheme", appearance == .dark ? "dark" : "light"] + extra
         app.launch()
+        dismissSystemBanners()
         if openOverview { openOverviewIfNeeded() }
     }
 
@@ -53,8 +54,26 @@ class ScreenshotTestCase: XCTestCase {
     func openOverviewIfNeeded() {
         let node = element("node-pve")
         let overview = app.buttons["总览"].firstMatch
-        if overview.waitForExistence(timeout: 10), !node.exists { overview.tap() }
-        XCTAssertTrue(node.waitForExistence(timeout: 15), "overview did not load")
+        for _ in 0..<3 where !node.exists {
+            dismissSystemBanners()
+            if overview.waitForExistence(timeout: 10), !node.exists { overview.tap() }
+            if node.waitForExistence(timeout: 8) { break }
+        }
+        XCTAssertTrue(node.waitForExistence(timeout: 5), "overview did not load")
+    }
+
+    /// Hosted simulators can show a system banner after boot ("Ready for Apple Intelligence");
+    /// while it is up, taps in the app get lost. Swipes such banners away.
+    func dismissSystemBanners() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<3 {
+            let banner = springboard.descendants(matching: .any).matching(identifier: "NotificationShortLookView").firstMatch
+            guard banner.exists, let frame = try? banner.snapshot().frame, frame.height > 1 else { return }
+            let origin = springboard.coordinate(withNormalizedOffset: .zero)
+            origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY))
+                .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: frame.midX, dy: max(frame.minY - 60, 2))))
+            _ = banner.waitForNonExistence(timeout: 3)
+        }
     }
 
     func element(_ identifier: String) -> XCUIElement {
@@ -73,6 +92,14 @@ class ScreenshotTestCase: XCTestCase {
         let expectation = expectation(description: "settle")
         DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { expectation.fulfill() }
         wait(for: [expectation], timeout: seconds + 5)
+    }
+
+    /// A short drag on the content (up: content moves up, like swipeUp but about a quarter screen).
+    func dragContent(up: Bool) {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: up ? 0.62 : 0.38))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: up ? 0.38 : 0.62))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.3)
+        settle(0.5)
     }
 
     func tap(_ identifier: String, scrolling: Bool = true) {
@@ -95,9 +122,44 @@ class ScreenshotTestCase: XCTestCase {
                 attempts += 1
             }
         }
+        // A row can count as hittable while its centre sits under the bottom toolbar or tab bar,
+        // and the tap then lands on the bar. Nudge it above the bars.
+        if scrolling {
+            var nudges = 0
+            while nudges < 3, let frame = try? target.snapshot().frame, frame.midY > app.frame.maxY - 100 {
+                dragContent(up: true)
+                guard let moved = try? target.snapshot().frame, abs(moved.midY - frame.midY) >= 1 else { break }
+                nudges += 1
+            }
+        }
+        dismissSystemBanners()
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "\(identifier) is disabled")
+        waitUntilStill(target)
         target.tap()
+    }
+
+    /// Waits until the element stops moving (lists shift while rows load or the home title is
+    /// measured, and a tap at a stale position lands on the row next to it).
+    func waitUntilStill(_ target: XCUIElement, timeout: TimeInterval = 5) {
+        let deadline = Date().addingTimeInterval(timeout)
+        var last = try? target.snapshot().frame
+        while Date() < deadline {
+            settle(0.3)
+            let now = try? target.snapshot().frame
+            if let now, now == last { return }
+            last = now
+        }
+    }
+
+    /// Taps a control and waits for what it opens; taps again (up to three times) if a tap got
+    /// lost, e.g. on a row that moved while the page was still loading.
+    func tap(_ identifier: String, opening expected: @autoclosure () -> XCUIElement, _ message: String) {
+        for attempt in 0..<3 {
+            if attempt == 0 || element(identifier).exists { tap(identifier) }
+            if expected().waitForExistence(timeout: 8) { return }
+        }
+        XCTFail(message)
     }
 
     func goBack() {
@@ -198,8 +260,13 @@ class HomeScreenshots: ScreenshotTestCase {
             // match, which is the title text itself.
             let matches = app.descendants(matching: .any).matching(identifier: "home-title").allElementsBoundByIndex
             let titleTop = (matches.min { $0.frame.height < $1.frame.height } ?? title).frame.minY
+            dismissSystemBanners()
             app.buttons["总览"].firstMatch.tap()
             let bar = app.navigationBars.firstMatch
+            if !bar.waitForExistence(timeout: 6) {
+                dismissSystemBanners()
+                if app.buttons["总览"].firstMatch.exists { app.buttons["总览"].firstMatch.tap() }
+            }
             XCTAssertTrue(bar.waitForExistence(timeout: 10))
             let gap = titleTop - bar.frame.minY
             let note = XCTAttachment(string: "home title top \(titleTop), safe area top \(bar.frame.minY), gap \(gap)")
@@ -308,21 +375,24 @@ class WizardScreenshots: ScreenshotTestCase {
             app.buttons["新建容器"].firstMatch.tap()
             XCTAssertTrue(element("wizard-step-0").waitForExistence(timeout: 10), "CT wizard did not open")
             settle(2)
-            let password = app.secureTextFields["密码"].firstMatch
-            XCTAssertTrue(password.waitForExistence(timeout: 5))
-            password.tap()
-            password.typeText("demo-password")
-            let confirm = app.secureTextFields["确认密码"].firstMatch
+            // Confirm first: with the keyboard up the list can unload the row under it, while the
+            // password row above the focused one stays in view.
+            let confirm = element("ct-password-confirm")
+            XCTAssertTrue(confirm.waitForExistence(timeout: 5), "missing ct-password-confirm")
+            waitUntilStill(confirm)
             confirm.tap()
             confirm.typeText("demo-password")
+            let password = element("ct-password")
+            XCTAssertTrue(password.waitForExistence(timeout: 5), "missing ct-password")
+            waitUntilStill(password)
+            password.tap()
+            password.typeText("demo-password")
             snapshot("14-ct-wizard-general")
             nextStep()
-            let picker = app.buttons["模板"].firstMatch
-            if picker.waitForExistence(timeout: 5) {
-                picker.tap()
-                let item = app.buttons["debian-13-standard_13.1-2_amd64.tar.zst"].firstMatch
-                if item.waitForExistence(timeout: 5) { item.tap() }
-            }
+            let template = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'debian-13-standard'")).firstMatch
+            XCTAssertTrue(element("ct-template").waitForExistence(timeout: 10), "missing ct-template")
+            tap("ct-template", opening: template, "template menu did not open")
+            template.tap()
             settle()
             snapshot("14-ct-wizard-template")
             nextStep()
@@ -350,8 +420,7 @@ class GuestManagementScreenshots: ScreenshotTestCase {
             launch()
             tap("guest-100")
             XCTAssertTrue(element("guest-charts").waitForExistence(timeout: 10))
-            tap("backup-row")
-            XCTAssertTrue(element("restore-start").waitForExistence(timeout: 10), "restore form did not open")
+            tap("backup-row", opening: element("restore-start"), "restore form did not open")
             settle(2)
             snapshot("17-restore")
             cancelSheet()
@@ -417,8 +486,9 @@ class NodeAndDatacenterScreenshots: ScreenshotTestCase {
             app.terminate()
 
             launch(openOverview: false)
-            tap("home-datacenter")
-            XCTAssertTrue(element("datacenter-firewall").waitForExistence(timeout: 15), "datacenter did not open")
+            XCTAssertTrue(element("home-title").waitForExistence(timeout: 15), "home did not load")
+            // The firewall row is the last one and can sit below the fold, so wait for the page title.
+            tap("home-datacenter", opening: app.navigationBars["数据中心"], "datacenter did not open")
             settle(2)
             snapshot("24-datacenter")
             tap("datacenter-firewall")
