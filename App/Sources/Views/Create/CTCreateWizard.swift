@@ -247,6 +247,7 @@ struct CTCreateWizard: View {
                     Text(verbatim: item.fileName).tag(item.volid)
                 }
             }
+            .accessibilityIdentifier("ct-template")
             .task(id: "\(wizard.node)|\(wizard.templateStorage)") {
                 await data.loadVolumes(node: wizard.node, storage: wizard.templateStorage, content: "vztmpl")
             }

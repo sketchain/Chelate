@@ -24,7 +24,7 @@ env:
   RUN_ATTEMPT: ${{ github.run_attempt }}
   GITHUB_TOKEN: ${{ github.token }}
   # Keep in sync with the matrix below.
-  SHARDS: shots tour-1 tour-2 tour-3 tour-4
+  SHARDS: shots tour-1 tour-2 tour-3 tour-4 tour-5
 
 jobs:
   test:
@@ -49,9 +49,9 @@ jobs:
           - shard: tour-3
             select: -only-testing:ChelateUITests/TourOtherGuestsStorage -only-testing:ChelateUITests/TourLightPages
           - shard: tour-4
-            select: >-
-              -only-testing:ChelateUITests/TourVMWizard -only-testing:ChelateUITests/TourCTWizard
-              -only-testing:ChelateUITests/TourLightWizards
+            select: -only-testing:ChelateUITests/TourVMWizard -only-testing:ChelateUITests/TourCTWizard
+          - shard: tour-5
+            select: -only-testing:ChelateUITests/TourLightWizards
     env:
       SHARD: ${{ matrix.shard }}
     outputs:

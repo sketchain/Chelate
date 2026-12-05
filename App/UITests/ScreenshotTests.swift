@@ -351,12 +351,10 @@ class WizardScreenshots: ScreenshotTestCase {
             password.typeText("demo-password")
             snapshot("14-ct-wizard-general")
             nextStep()
-            let picker = app.buttons["模板"].firstMatch
-            if picker.waitForExistence(timeout: 5) {
-                picker.tap()
-                let item = app.buttons["debian-13-standard_13.1-2_amd64.tar.zst"].firstMatch
-                if item.waitForExistence(timeout: 5) { item.tap() }
-            }
+            let template = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'debian-13-standard'")).firstMatch
+            XCTAssertTrue(element("ct-template").waitForExistence(timeout: 10), "missing ct-template")
+            tap("ct-template", opening: template, "template menu did not open")
+            template.tap()
             settle()
             snapshot("14-ct-wizard-template")
             nextStep()

@@ -922,10 +922,10 @@ enum TourPages {
                     if tour.app.keyboards.firstMatch.exists { tour.dismissKeyboard() }
                 }
                 if target == 2 {
-                    let picker = tour.app.buttons["模板"].firstMatch
-                    if picker.waitForExistence(timeout: 5) {
+                    let picker = tour.app.descendants(matching: .any)["ct-template"].firstMatch
+                    if picker.waitForExistence(timeout: 8) {
                         tour.tapCenter(picker)
-                        let item = tour.app.buttons["debian-13-standard_13.1-2_amd64.tar.zst"].firstMatch
+                        let item = tour.app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'debian-13-standard'")).firstMatch
                         if item.waitForExistence(timeout: 5) { tour.tapCenter(item) }
                         tour.pause(0.6)
                     }
