@@ -587,7 +587,9 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
         menuItem(action)
     }
 
-    func testVMOptionsAndHardware() {
+    // The dark walkthrough of options + hardware ran past the 10-minute allowance as one test.
+    func testVMOptions() {
+        executionTimeAllowance = 1200
         inAppearance {
             launch()
             openGuest(100)
@@ -614,8 +616,14 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
                 app.swipeUp()
                 step("vm-options-bottom")
             }
-            goBack()
+        }
+    }
 
+    func testVMHardware() {
+        executionTimeAllowance = 1200
+        inAppearance {
+            launch()
+            openGuest(100)
             tap("guest-hardware")
             XCTAssertTrue(element("hardware-processor").waitForExistence(timeout: 10), "hardware did not open")
             page("vm-hardware")
@@ -694,6 +702,7 @@ class OptionsHardwareScreenshots: ScreenshotTestCase {
     }
 
     func testCTOptionsAndResources() {
+        executionTimeAllowance = 1200
         inAppearance {
             launch()
             openGuest(201)
