@@ -65,6 +65,9 @@ struct TourScreen {
     var frontNavFrame: CGRect = .zero
     var window: CGRect = .zero
     var fingerprint = ""
+    /// The system file picker (Files' document browser) is up: not the app's, closed unexplored.
+    var documentPicker = false
+    var pickerCancel: TourControl?
     var hasAlert: Bool { !alertButtons.isEmpty || !alertTitle.isEmpty }
 }
 
@@ -191,8 +194,13 @@ class TourTestCase: ScreenshotTestCase {
     /// Fresh launch and every navigation step of the page.
     @discardableResult
     func reach(_ page: TourPage) -> Bool {
-        freshLaunch()
-        return replay(page, from: 0)
+        // A cold launch on the hosted simulator now and then misses its first taps: one retry.
+        for attempt in 0..<2 {
+            freshLaunch()
+            if replay(page, from: 0) { return true }
+            if attempt == 0 { note("  ! retrying from a fresh launch") }
+        }
+        return false
     }
 
     func replay(_ page: TourPage, from start: Int) -> Bool {
@@ -347,6 +355,14 @@ class TourTestCase: ScreenshotTestCase {
         guard parts.count == 3, let name = control.label.components(separatedBy: "、").first,
               name != control.label, !name.isEmpty else { return control.key }
         return "\(parts[0])|\(parts[1])|\(name)"
+    }
+
+    /// Tour order within a viewport: 0 the rest, 1 deletes, 2 closes the page.
+    static func rank(_ control: TourControl) -> Int {
+        if control.type == .button, ["完成", "取消", "关闭", "Done", "Cancel", "Close"].contains(control.label) { return 2 }
+        let id = control.key.split(separator: "|", omittingEmptySubsequences: false).dropFirst().first.map(String.init) ?? ""
+        if ["删除", "移除", "Delete", "Remove"].contains(control.label) || id.contains("remove") || id.contains("delete") { return 1 }
+        return 0
     }
 
     /// Opens the menu `menu` (a `menuKey`) on the page and picks `option` in it.
@@ -507,8 +523,11 @@ class TourTestCase: ScreenshotTestCase {
             if node.identifier == "BackButton" { continue }
             if frame.width * frame.height > windowArea * 0.5 { continue }
             let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
-            // Candidates of the system Chinese keyboard ("一, 一二三的一") are not the app's.
-            if node.elementType == .cell, !node.identifier.isEmpty, label.hasPrefix(node.identifier + ", ") { continue }
+            // Candidates of the system Chinese keyboard ("一, 一二三的一", and punctuation such as
+            // "！" whose label is its identifier) are not the app's.
+            if node.elementType == .cell, !node.identifier.isEmpty,
+               label.hasPrefix(node.identifier + ", ") || (screen.hasKeyboard && label == node.identifier) { continue }
+            if node.identifier.hasPrefix("DOC.") { screen.documentPicker = true }
             let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(Self.keyLabel(label, identifier: node.identifier))"
             let ordinal = counts[base, default: 0]
             counts[base] = ordinal + 1
@@ -520,6 +539,7 @@ class TourTestCase: ScreenshotTestCase {
                 if node.elementType == .button { screen.alertButtons.append(control) }
                 continue
             }
+            if node.elementType == .button, ["取消", "Cancel"].contains(label) { screen.pickerCancel = control }
             screen.allControls.append(control)
             let inFrontNav = screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
             let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
@@ -528,6 +548,10 @@ class TourTestCase: ScreenshotTestCase {
             if inFrontNav || fits || tall {
                 screen.controls.append(control)
             }
+        }
+        if screen.documentPicker {
+            screen.controls = []
+            screen.allControls = []
         }
         return screen
     }
@@ -657,6 +681,7 @@ class TourTestCase: ScreenshotTestCase {
         var tapped = 0
         var viewport = 0
         var passes: [[String: String]]?
+        var pickerCloses = 0
         seen = [:]
         recipes = [:]
         let budget = page.budget ?? pageBudget
@@ -686,8 +711,26 @@ class TourTestCase: ScreenshotTestCase {
             for control in screen.controls where !done.contains(control.key) && menus.contains(Self.menuKey(control)) {
                 done.insert(control.key)
             }
+            if screen.documentPicker {
+                pickerCloses += 1
+                note("  system file picker: closed unexplored")
+                if pickerCloses > 3 { break pageLoop }
+                if let cancel = screen.pickerCancel { tapAt(cancel) } else { swipeSheetDown(screen) }
+                pause(1.2)
+                continue
+            }
+            // Buttons that close the page come last, after scrolling, and buttons that delete
+            // come after the rest of their viewport: either takes the other controls away.
             let open = screen.controls.filter { $0.enabled && !done.contains($0.key) }
-            if let control = open.first(where: { priority.contains($0.key) }) ?? open.first {
+                .enumerated().sorted { (Self.rank($0.element), $0.offset) < (Self.rank($1.element), $1.offset) }.map(\.element)
+            if let first = open.first, Self.rank(first) == 2, viewport < 14, scrollDown(screen) {
+                viewport += 1
+                scrolls += 1
+                shot("v\(viewport)-base")
+                note("viewport \(viewport)")
+                continue
+            }
+            if let control = open.first(where: { priority.contains($0.key) && Self.rank($0) == 0 }) ?? open.first {
                 done.insert(control.key)
                 if tapped >= page.maxControls {
                     note("  cap of \(page.maxControls) controls reached")
@@ -829,7 +872,9 @@ class TourTestCase: ScreenshotTestCase {
         for (index, item) in items.enumerated() {
             if index > 0 {
                 restore(page)
-                guard let opener = capture().controls.first(where: { $0.key == control.key }) else {
+                // The opener now shows the option just picked: find it by its menu, not its key.
+                guard let opener = capture().controls.first(where: { $0.key == control.key })
+                        ?? capture().controls.first(where: { $0.enabled && Self.menuKey($0) == menu }) else {
                     note("  ! menu opener \(control.key) gone")
                     return
                 }
