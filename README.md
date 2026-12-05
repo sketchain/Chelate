@@ -107,7 +107,7 @@ UI 测试 `ChelateUITests`（只在小组件版上跑）在演示模式下依次
 | 触发 | Workflow | 内容 |
 | --- | --- | --- |
 | push 到 `dev`、所有 PR | `CI` | 三个 job 并行：Linux：生成器测试 + 检查生成代码是否最新 + PVEKit `swift build && swift test`；macOS 打包（标准版、小组件版各一个 job）：无签名 archive + 打包 ipa。不跑 XCTest |
-| push 到 `dev`、`claude/*`，或手动 | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试、截图 UI 测试和全按钮巡检）。分成 9 个并行 job（`shots` = 单元测试 + 截图测试，`tour-1`…`tour-8` = 巡检，分法见 `scripts/ci-plan.py`），每个 job 只用一台模拟器（同一台机器上开多个模拟器分身会启动超时）。各自导出截图，推送到 `ci-shots` 分支；每个巡检 job 的 summary.md 末尾列出「没点到的按钮」。修测试时可以只跑一部分：手动触发时填 `shards` / `only`，或在提交说明里写一行 `CI-Shards: tour-4` / `CI-Only: ChelateUITests/TourCTWizard` |
+| push 到 `dev`、`claude/*`，或手动 | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试、截图 UI 测试和全按钮巡检）。分成 11 个并行 job（`shots` = 单元测试 + 截图测试，`tour-1`…`tour-10` = 巡检，向导每步一张长表单，按步骤拆在两组 job 里，分法见 `scripts/ci-plan.py`），每个 job 只用一台模拟器（同一台机器上开多个模拟器分身会启动超时）。各自导出截图，推送到 `ci-shots` 分支；每个巡检 job 的 summary.md 末尾列出「没点到的按钮」。修测试时可以只跑一部分：手动触发时填 `shards` / `only`，或在提交说明里写一行 `CI-Shards: tour-5 tour-10` / `CI-Only: ChelateUITests/TourCTWizard` |
 | push 到 `main`，或在 `main` 上手动运行 | `Release` | 按 `VERSION` 计算 `vX.Y.Z` → 两个变体构建、无签名 archive、打包 → 校验和 → release notes → 全部成功后才打 tag 并推送 → 创建 GitHub Release。不跑任何 XCTest；手动运行与 push 触发逻辑相同，已发布过的 commit 复用已有 tag |
 
 - **dev 构建**：在 Actions 对应运行的 *Artifacts* 中下载 `Chelate-dev-<short sha>-unsigned.ipa`（标准版）和 `Chelate-dev-<short sha>-widget-unsigned.ipa`（小组件版），保留 30 天。其 `CFBundleShortVersionString` 为最近一个已发布 tag 的版本（还没有 tag 时为 `0.0.0`）。

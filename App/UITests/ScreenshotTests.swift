@@ -35,6 +35,7 @@ class ScreenshotTestCase: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"] + extra
         app.launch()
+        dismissSystemBanners()
         if openOverview { openOverviewIfNeeded() }
     }
 
@@ -42,8 +43,26 @@ class ScreenshotTestCase: XCTestCase {
     func openOverviewIfNeeded() {
         let node = element("node-pve")
         let overview = app.buttons["总览"].firstMatch
-        if overview.waitForExistence(timeout: 10), !node.exists { overview.tap() }
-        XCTAssertTrue(node.waitForExistence(timeout: 15), "overview did not load")
+        for _ in 0..<3 where !node.exists {
+            dismissSystemBanners()
+            if overview.waitForExistence(timeout: 10), !node.exists { overview.tap() }
+            if node.waitForExistence(timeout: 8) { break }
+        }
+        XCTAssertTrue(node.waitForExistence(timeout: 5), "overview did not load")
+    }
+
+    /// Hosted simulators can show a system banner after boot ("Ready for Apple Intelligence");
+    /// while it is up, taps in the app get lost. Swipes such banners away.
+    func dismissSystemBanners() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<3 {
+            let banner = springboard.descendants(matching: .any).matching(identifier: "NotificationShortLookView").firstMatch
+            guard banner.exists, let frame = try? banner.snapshot().frame, frame.height > 1 else { return }
+            let origin = springboard.coordinate(withNormalizedOffset: .zero)
+            origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY))
+                .press(forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: frame.midX, dy: max(frame.minY - 60, 2))))
+            _ = banner.waitForNonExistence(timeout: 3)
+        }
     }
 
     func element(_ identifier: String) -> XCUIElement {
@@ -100,6 +119,7 @@ class ScreenshotTestCase: XCTestCase {
                 nudges += 1
             }
         }
+        dismissSystemBanners()
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
         XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "\(identifier) is disabled")
         waitUntilStill(target)
@@ -227,8 +247,13 @@ class HomeScreenshots: ScreenshotTestCase {
             // match, which is the title text itself.
             let matches = app.descendants(matching: .any).matching(identifier: "home-title").allElementsBoundByIndex
             let titleTop = (matches.min { $0.frame.height < $1.frame.height } ?? title).frame.minY
+            dismissSystemBanners()
             app.buttons["总览"].firstMatch.tap()
             let bar = app.navigationBars.firstMatch
+            if !bar.waitForExistence(timeout: 6) {
+                dismissSystemBanners()
+                if app.buttons["总览"].firstMatch.exists { app.buttons["总览"].firstMatch.tap() }
+            }
             XCTAssertTrue(bar.waitForExistence(timeout: 10))
             let gap = titleTop - bar.frame.minY
             let note = XCTAttachment(string: "home title top \(titleTop), safe area top \(bar.frame.minY), gap \(gap)")

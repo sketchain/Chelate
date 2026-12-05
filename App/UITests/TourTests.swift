@@ -37,6 +37,8 @@ struct TourPage {
     let name: String
     let steps: [TourStep]
     var maxControls = 100
+    /// Seconds of taps for this page, when it needs more than the test's `pageBudget`.
+    var budget: TimeInterval?
     /// Extra gestures (long press, swipe actions) run after the tap tour, on the page at rest.
     var extras: ((TourTestCase, TourPage) -> Void)?
 }
@@ -76,6 +78,15 @@ class TourTestCase: ScreenshotTestCase {
     private var shotIndex = 0
     private var scrolls = 0
     private var currentPage: TourPage?
+    /// The page keeps a keyboard up (a terminal): leave it instead of trying to dismiss it.
+    private var keyboardStays = false
+    /// Menu choices in effect on the page (opener → option), and the choices the current pass set
+    /// up on purpose (reapplied when the page has to be reached again).
+    private var menuState: [String: String] = [:]
+    private var passState: [String: String] = [:]
+    /// Controls seen on the page, and the menu choices in effect when each was first seen.
+    private var seen: [String: TourControl] = [:]
+    private var recipes: [String: [String: String]] = [:]
     /// Front navigation bar of the page at rest (title, frame).
     private var pageNavTitle = ""
     private var pageNavFrame: CGRect = .zero
@@ -114,6 +125,9 @@ class TourTestCase: ScreenshotTestCase {
             pageIndex = index
             shotIndex = 0
             scrolls = 0
+            keyboardStays = false
+            menuState = [:]
+            passState = [:]
             currentPage = page
             log = ["# \(page.name) (\(appearanceSuffix), \(crawl ? "full tour" : "base only"))"]
             let pageStart = Date()
@@ -169,6 +183,7 @@ class TourTestCase: ScreenshotTestCase {
         app.launchArguments = ["-ChelateDemo", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
         app.launch()
         _ = element("home-title").waitForExistence(timeout: 15)
+        dismissSystemBanners()
         pause(1)
     }
 
@@ -246,15 +261,19 @@ class TourTestCase: ScreenshotTestCase {
             }
             if screen.hasKeyboard {
                 // Some pages keep a keyboard up (a terminal, a multi-line field that takes Return):
-                // after two tries, a keyboard over the page at rest is fine.
-                if keyboardTries >= 2 && !covered && isAt(last) {
+                // after two tries, a keyboard over the page at rest is fine (and stays fine).
+                if (keyboardStays || keyboardTries >= 2) && !covered && isAt(last) {
+                    keyboardStays = true
                     how.append("keyboard stays")
                     return how.joined(separator: ",")
                 }
-                keyboardTries += 1
-                dismissKeyboard()
-                how.append("keyboard")
-                continue
+                if keyboardTries < 2 && !keyboardStays {
+                    keyboardTries += 1
+                    dismissKeyboard()
+                    how.append("keyboard")
+                    continue
+                }
+                // The keyboard won't go and something covers the page: deal with that below.
             }
             if isAt(last) && !covered {
                 return how.isEmpty ? "in place" : how.joined(separator: ",")
@@ -272,9 +291,13 @@ class TourTestCase: ScreenshotTestCase {
             // A step further up the path is showing: replay the rest (then the scroll position).
             if let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
                 if replay(page, from: reached + 1) {
-                    reapplyScrolls()
+                    reapplyPosition()
                     how.append("replay from \(reached + 1)")
                     if isAt(last) { return how.joined(separator: ",") }
+                } else {
+                    // The app's state no longer leads to the page (e.g. the server was deleted).
+                    how.append("replay failed")
+                    break
                 }
             }
             let isSheet = screen.frontNavFrame.minY > pageNavFrame.minY + 20
@@ -303,14 +326,69 @@ class TourTestCase: ScreenshotTestCase {
                 how.append("swipe down")
             }
             pause(0.8)
+            // Taps beside and swipes that change nothing: start over instead of trying on.
+            if attempt >= 2, how.suffix(3).allSatisfy({ $0 == "neutral tap" || $0 == "swipe down" }) { break }
         }
         how.append("relaunch")
         if !reach(page) {
             problems.append("\(page.name): lost the page and could not reach it again")
             note("  ! could not reach the page again")
         }
-        reapplyScrolls()
+        reapplyPosition()
         return how.joined(separator: ",")
+    }
+
+    /// The menu (or picker) a control opens, independent of the value it shows:
+    /// "button||压缩、ZSTD（快且好）" and "button||压缩、无" are the same menu.
+    static func menuKey(_ control: TourControl) -> String {
+        // Pickers read "name、value"; anything else is its own control.
+        let parts = control.key.split(separator: "|", maxSplits: 2, omittingEmptySubsequences: false)
+        guard parts.count == 3, let name = control.label.components(separatedBy: "、").first,
+              name != control.label, !name.isEmpty else { return control.key }
+        return "\(parts[0])|\(parts[1])|\(name)"
+    }
+
+    /// Opens the menu `menu` (a `menuKey`) on the page and picks `option` in it.
+    func applyMenu(_ menu: String, _ option: String) {
+        for _ in 0..<8 {
+            let screen = capture()
+            if let opener = screen.controls.first(where: { $0.enabled && Self.menuKey($0) == menu }) {
+                if opener.label.hasSuffix("、\(option)") {
+                    menuState[menu] = option
+                    return
+                }
+                let before = Set(screen.allControls.map(\.key))
+                tapAt(opener)
+                pause(0.9)
+                let open = capture().allControls
+                if let item = open.first(where: { $0.label == option && !before.contains($0.key) }) ?? open.first(where: { $0.label == option && $0.key != opener.key }) {
+                    tapAt(item)
+                    pause(1.0)
+                    menuState[menu] = option
+                } else {
+                    note("  ! option \(option) of \(menu) not found")
+                    neutralTap(capture())
+                    pause(0.6)
+                }
+                return
+            }
+            guard scrollDown(screen) else { break }
+            scrolls += 1
+        }
+        note("  ! menu \(menu) not found")
+    }
+
+    /// Back to the scroll position, and the menu choices the current pass works under.
+    func reapplyPosition() {
+        guard !passState.isEmpty else {
+            reapplyScrolls()
+            return
+        }
+        let target = scrolls
+        scrolls = 0
+        menuState = [:]
+        for (menu, option) in passState.sorted(by: { $0.key < $1.key }) { applyMenu(menu, option) }
+        while scrolls < target, scrollDown(capture()) { scrolls += 1 }
     }
 
     func neutralTap(_ screen: TourScreen) {
@@ -428,6 +506,8 @@ class TourTestCase: ScreenshotTestCase {
             if node.identifier == "BackButton" { continue }
             if frame.width * frame.height > windowArea * 0.5 { continue }
             let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
+            // Candidates of the system Chinese keyboard ("一, 一二三的一") are not the app's.
+            if node.elementType == .cell, !node.identifier.isEmpty, label.hasPrefix(node.identifier + ", ") { continue }
             let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(Self.keyLabel(label, identifier: node.identifier))"
             let ordinal = counts[base, default: 0]
             counts[base] = ordinal + 1
@@ -455,6 +535,10 @@ class TourTestCase: ScreenshotTestCase {
     /// stepper values change while the tour runs and must not make the same control look new.
     static func keyLabel(_ label: String, identifier: String) -> String {
         var text = label.replacingOccurrences(of: #"\d{1,2}:\d{2}(:\d{2})?"#, with: "hh:mm", options: .regularExpression)
+        if identifier == "backup-row", let mode = text.range(of: " · ", options: .backwards) {
+            // The backup mode ("停机" / "模式未知") loads after the row appears.
+            text = String(text[..<mode.lowerBound])
+        }
         if identifier == "Increment" || identifier == "Decrement" {
             // "核心、6, 增量" → "核心, 增量"
             text = text.replacingOccurrences(of: #"、[^,]*,"#, with: ",", options: .regularExpression)
@@ -565,33 +649,52 @@ class TourTestCase: ScreenshotTestCase {
 
     func explore(_ page: TourPage) {
         var done = Set<String>()
-        var seen: [String: TourControl] = [:]
         var disabled = Set<String>()
+        var menus = Set<String>()       // menus already explored (by menuKey)
+        var priority: [String] = []     // controls the last tap revealed: toured next
+        var previousKeys: Set<String>?  // controls on screen before the last tap
         var tapped = 0
         var viewport = 0
-        var secondPass = false
-        let deadline = min(Date().addingTimeInterval(pageBudget), testEnd)
+        var passes: [[String: String]]?
+        seen = [:]
+        recipes = [:]
+        let budget = page.budget ?? pageBudget
+        let deadline = min(Date().addingTimeInterval(budget), testEnd)
         shot("v0-base")
         pageLoop: while true {
             if Date() > deadline {
-                note("  time budget of \(Int(pageBudget))s reached")
+                note("  time budget of \(Int(budget))s reached")
                 problems.append("\(page.name): time budget reached")
                 break pageLoop
             }
             let screen = capture()
             // A page with a cap of 0 only runs its extras; its controls are toured elsewhere.
             for control in screen.controls where page.maxControls > 0 {
+                if seen[control.key] == nil, !menuState.isEmpty { recipes[control.key] = menuState }
                 seen[control.key] = control
                 if !control.enabled { disabled.insert(control.key) }
             }
-            if let control = screen.controls.first(where: { $0.enabled && !done.contains($0.key) }) {
+            if let before = previousKeys {
+                // A tap that adds controls (a toggle, an added row) is followed through first:
+                // a later tap on its neighbours can take them away again.
+                let revealed = screen.controls.filter { !before.contains($0.key) }.map(\.key)
+                priority = revealed + priority.filter { !revealed.contains($0) }
+                previousKeys = nil
+            }
+            // A menu's opener shows the value picked last; its other values are the same menu.
+            for control in screen.controls where !done.contains(control.key) && menus.contains(Self.menuKey(control)) {
+                done.insert(control.key)
+            }
+            let open = screen.controls.filter { $0.enabled && !done.contains($0.key) }
+            if let control = open.first(where: { priority.contains($0.key) }) ?? open.first {
                 done.insert(control.key)
                 if tapped >= page.maxControls {
                     note("  cap of \(page.maxControls) controls reached")
                     break pageLoop
                 }
                 tapped += 1
-                handle(control, screen: screen, page: page, done: &done)
+                previousKeys = Set(screen.allControls.map(\.key))
+                if handle(control, screen: screen, page: page, done: &done) { menus.insert(Self.menuKey(control)) }
                 continue
             }
             if viewport < 14, scrollDown(screen) {
@@ -601,19 +704,36 @@ class TourTestCase: ScreenshotTestCase {
                 note("viewport \(viewport)")
                 continue
             }
-            // A tap can change the page's state for good (a segmented control, a stepper) so that
-            // controls seen earlier are gone: one more pass from a fresh start of the page.
-            let missing = seen.keys.contains { !done.contains($0) && !disabled.contains($0) }
-            guard missing, !secondPass, Date() < deadline else { break }
-            secondPass = true
-            note("second pass (fresh start)")
+            // Controls seen but not tapped: a tap changed the page's state for good (a stepper, a
+            // deleted row), or they only show under another menu choice. One more pass from a fresh
+            // start of the page, and one under each menu choice they were seen with.
+            let missing = seen.keys.filter { !done.contains($0) && !disabled.contains($0) }.sorted()
+            if passes == nil {
+                var states: [[String: String]] = []
+                if missing.contains(where: { recipes[$0] == nil }) { states.append([:]) }
+                for key in missing {
+                    if let state = recipes[key], !states.contains(state) { states.append(state) }
+                }
+                passes = Array(states.prefix(4))
+            }
+            guard !missing.isEmpty, Date() < deadline, let state = passes?.first else { break }
+            passes?.removeFirst()
+            note(state.isEmpty ? "second pass (fresh start)"
+                : "pass under " + state.sorted { $0.key < $1.key }.map { "\($0.key) = \($0.value)" }.joined(separator: ", "))
             scrolls = 0
             viewport = 0
+            priority = []
+            menuState = [:]
+            passState = state
             guard reach(page) else {
                 note("  ! could not reach the page again")
                 break
             }
+            for (menu, option) in state.sorted(by: { $0.key < $1.key }) { applyMenu(menu, option) }
+            // Choices made on purpose are not explored again in this pass.
+            for menu in state.keys { menus.insert(menu) }
         }
+        passState = [:]
         if let extras = page.extras {
             if scrolls > 0 {
                 // Extras work on the page at its top.
@@ -627,13 +747,17 @@ class TourTestCase: ScreenshotTestCase {
         if !skipped.isEmpty { note("NOT COVERED: \(skipped.joined(separator: "; "))") }
     }
 
-    func handle(_ control: TourControl, screen before: TourScreen, page: TourPage, done: inout Set<String>) {
+    /// Taps the control, records what happened and restores the page. Returns whether it opened a
+    /// picker (a menu that shows the chosen value on its opener).
+    @discardableResult
+    func handle(_ control: TourControl, screen before: TourScreen, page: TourPage, done: inout Set<String>) -> Bool {
         let started = Date()
         let beforeKeys = Set(before.allControls.map(\.key))
         tapAt(control)
         pause(0.9)
         let after = capture()
         var outcome = "no change"
+        var openedMenu = false
 
         if after.hasAlert {
             let buttons = after.alertButtons
@@ -669,18 +793,22 @@ class TourTestCase: ScreenshotTestCase {
             let last = page.steps.last!.marker
             // A menu or picker list covers the bar: no title, new controls (not a page).
             // The wizard's step bar and buttons move to another step (each step is a page of its own).
-            let stepBar = control.key.contains("|wizard-")
+            // (Not 添加 / 删除 of the wizard's disks and mount points: those change the step itself.)
+            let stepBar = ["|wizard-step-", "|wizard-back|", "|wizard-next|", "|wizard-create|", "|wizard-advanced|", "|confirm-group-"]
+                .contains { control.key.contains($0) }
             let menu = !stepBar && after.frontNavTitle.isEmpty && !fresh.isEmpty
             if stepBar {
                 outcome = "wizard step changed"
             } else if menu {
                 outcome = "menu [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
-                exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
+                // A picker shows its value ("压缩、ZSTD（快且好）"): picking another one changes the page.
+                openedMenu = fresh.contains { control.label.hasSuffix("、\($0.label)") }
+                exploreMenu(control, items: Array(fresh.prefix(12)), baseline: beforeKeys, isMenu: openedMenu, page: page, done: &done)
             } else if navChanged {
                 outcome = "opened \"\(after.frontNavTitle)\""
             } else if !fresh.isEmpty && !isAt(last) && !stepBar {
                 outcome = "popup [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
-                exploreMenu(control, items: Array(fresh.prefix(12)), page: page, done: &done)
+                exploreMenu(control, items: Array(fresh.prefix(12)), baseline: beforeKeys, isMenu: false, page: page, done: &done)
             } else if !fresh.isEmpty {
                 outcome = "revealed \(fresh.count) controls"
             } else if after.fingerprint != before.fingerprint {
@@ -689,10 +817,14 @@ class TourTestCase: ScreenshotTestCase {
         }
         let how = restore(page)
         note(String(format: "%03d %@ → %@ · restore: %@ · %.1fs", shotIndex, control.key, outcome, how, Date().timeIntervalSince(started)))
+        return openedMenu
     }
 
     /// Taps each item of a menu / picker that the control opened, reopening it in between.
-    func exploreMenu(_ control: TourControl, items: [TourControl], page: TourPage, done: inout Set<String>) {
+    /// Controls that show up under an item (e.g. 版本 under 类型 Windows) are remembered with the
+    /// choice, so a later pass can pick it again and tour them.
+    func exploreMenu(_ control: TourControl, items: [TourControl], baseline: Set<String>, isMenu: Bool, page: TourPage, done: inout Set<String>) {
+        let menu = Self.menuKey(control)
         for (index, item) in items.enumerated() {
             if index > 0 {
                 restore(page)
@@ -712,6 +844,12 @@ class TourTestCase: ScreenshotTestCase {
             done.insert(item.key)
             note("  opt \(item.key)")
             shot("\(control.slug)-opt-\(item.slug)")
+            guard isMenu, page.maxControls > 0 else { continue }
+            menuState[menu] = item.label
+            for shown in capture().controls where !baseline.contains(shown.key) && seen[shown.key] == nil {
+                seen[shown.key] = shown
+                recipes[shown.key] = menuState
+            }
         }
     }
 
@@ -881,8 +1019,9 @@ enum TourPages {
     // The firewall row is the last one and can sit below the fold (unloaded), so go by the title.
     static let datacenter = step("datacenter", .nav("数据中心")) { $0.tapID("home-datacenter") }
 
-    static func page(_ name: String, _ steps: [TourStep], max: Int = 100, extras: ((TourTestCase, TourPage) -> Void)? = nil) -> TourPage {
-        TourPage(name: name, steps: steps, maxControls: max, extras: extras)
+    static func page(_ name: String, _ steps: [TourStep], max: Int = 100, budget: TimeInterval? = nil,
+                     extras: ((TourTestCase, TourPage) -> Void)? = nil) -> TourPage {
+        TourPage(name: name, steps: steps, maxControls: max, budget: budget, extras: extras)
     }
 
     static let homeAndSettings: [TourPage] = [
@@ -957,8 +1096,8 @@ enum TourPages {
         page("guest-9000", [home, overview, guest(9000)], max: 90),
         page("guest-9001", [home, overview, guest(9001)], max: 90),
         page("guest-200-hardware", [home, overview, guest(200), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
-        page("vnc-100", [home, overview, guest(100), step("vnc", .gone("guest-charts")) { $0.tapButton("图形控制台（VNC）") }], max: 20),
-        page("console-200", [home, overview, guest(200), step("console", .gone("guest-charts")) { $0.tapButton("控制台") }], max: 20),
+        page("vnc-100", [home, overview, guest(100), step("vnc", .gone("guest-charts")) { $0.tapButton("图形控制台（VNC）") }], max: 80),
+        page("console-200", [home, overview, guest(200), step("console", .gone("guest-charts")) { $0.tapButton("控制台") }], max: 80),
     ]
 
     static let storage: [TourPage] = [
@@ -967,7 +1106,7 @@ enum TourPages {
         page("download-url", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
                               step("download", .id("download-url-field")) { $0.tapID("storage-download-url") }]),
         page("templates", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
-                           step("templates", .id("template-row")) { $0.tapID("storage-templates") }], max: 30) { tour, page in
+                           step("templates", .id("template-row")) { $0.tapID("storage-templates") }], max: 30, budget: 1200) { tour, page in
             tour.longPressMenu("template-row", page: page, items: [])
         },
     ]
@@ -1094,16 +1233,32 @@ final class TourStorage: TourTestCase {
 
 final class TourVMWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
+    // Every step is a long form (each picker, field and alert is tried): more time per page, two
+    // pages per test, and the tests spread over two CI shards (scripts/ci-plan.py).
+    override func setUp() {
+        super.setUp()
+        pageBudget = 900
+    }
     private var pages: [TourPage] { (0..<8).map { TourPages.vmWizard($0, advanced: true) } }
-    func test1Steps0to3() { runTour(slice(pages, 0..<4)) }
-    func test2Steps4to7() { runTour(slice(pages, 4..<8)) }
+    func test1Steps0to1() { runTour(slice(pages, 0..<2)) }
+    func test2Steps2to3() { runTour(slice(pages, 2..<4)) }
+    func test3Steps4to5() { runTour(slice(pages, 4..<6)) }
+    func test4Steps6to7() { runTour(slice(pages, 6..<8)) }
 }
 
 final class TourCTWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
+    // Every step is a long form (each picker, field and alert is tried): more time per page, two
+    // pages per test, and the tests spread over two CI shards (scripts/ci-plan.py).
+    override func setUp() {
+        super.setUp()
+        pageBudget = 900
+    }
     private var pages: [TourPage] { (0..<8).map { TourPages.ctWizard($0, advanced: true) } }
-    func test1Steps0to3() { runTour(slice(pages, 0..<4)) }
-    func test2Steps4to7() { runTour(slice(pages, 4..<8)) }
+    func test1Steps0to1() { runTour(slice(pages, 0..<2)) }
+    func test2Steps2to3() { runTour(slice(pages, 2..<4)) }
+    func test3Steps4to5() { runTour(slice(pages, 4..<6)) }
+    func test4Steps6to7() { runTour(slice(pages, 6..<8)) }
 }
 
 final class TourLightPages: TourTestCase {

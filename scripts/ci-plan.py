@@ -5,10 +5,10 @@ Prints `matrix=<json>` and `shards=<names>` for $GITHUB_OUTPUT.
 
 Every shard runs by default (a full run takes about two hours). While fixing a few tests, run
 only what is needed, then do one full run before merging:
-  - Actions → "Test widget variant" → Run workflow, inputs `shards` (e.g. "tour-4") and/or
+  - Actions → "Test widget variant" → Run workflow, inputs `shards` (e.g. "tour-5 tour-10") and/or
     `only` (e.g. "ChelateUITests/TourCTWizard ChelateUITests/ScreenshotTests/testCTWizardScreenshots");
   - or a line in the pushed head commit's message:
-        CI-Shards: tour-4
+        CI-Shards: tour-5 tour-10
         CI-Only: ChelateUITests/TourCTWizard
 `only` runs just the named tests, in one shard called "only".
 """
@@ -20,13 +20,16 @@ TOURS = {
     "tour-1": ["TourHomeSettings", "TourGuestSheets"],
     "tour-2": ["TourOverviewNodes"],
     "tour-3": ["TourGuestVM", "TourStorage"],
-    "tour-4": ["TourVMWizard"],
-    "tour-5": ["TourCTWizard"],
+    "tour-4": ["TourVMWizard/test1Steps0to1", "TourVMWizard/test2Steps2to3"],
+    "tour-5": ["TourCTWizard/test1Steps0to1", "TourCTWizard/test2Steps2to3"],
     "tour-6": ["TourLightPages"],
     "tour-7": ["TourLightWizards"],
     "tour-8": ["TourOtherGuests"],
+    "tour-9": ["TourVMWizard/test3Steps4to5", "TourVMWizard/test4Steps6to7"],
+    "tour-10": ["TourCTWizard/test3Steps4to5", "TourCTWizard/test4Steps6to7"],
 }
-SHARDS = {"shots": " ".join(f"-skip-testing:ChelateUITests/{t}" for tours in TOURS.values() for t in tours)}
+TOUR_CLASSES = sorted({t.split("/")[0] for tours in TOURS.values() for t in tours})
+SHARDS = {"shots": " ".join(f"-skip-testing:ChelateUITests/{t}" for t in TOUR_CLASSES)}
 SHARDS.update({name: " ".join(f"-only-testing:ChelateUITests/{t}" for t in tours) for name, tours in TOURS.items()})
 
 
