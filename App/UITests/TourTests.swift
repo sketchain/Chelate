@@ -706,6 +706,8 @@ class TourTestCase: ScreenshotTestCase {
         var passes: [[String: String]]?
         var pickerCloses = 0
         var keyboardDismissedAt = -1
+        var passRounds = 0          // rounds of extra passes started
+        var tappedAtPasses = 0      // `tapped` when the last round started
         seen = [:]
         recipes = [:]
         let budget = page.budget ?? pageBudget
@@ -743,6 +745,11 @@ class TourTestCase: ScreenshotTestCase {
                 pause(1.2)
                 continue
             }
+            // Not-yet-tapped controls on screen that the viewport filter left out (for the log).
+            let shown = Set(screen.controls.map(\.key))
+            let leftBehind = screen.allControls
+                .filter { !done.contains($0.key) && !shown.contains($0.key) && $0.frame.intersects(screen.window) }
+                .prefix(4).map { "\($0.label)@\(Int($0.frame.minY))-\(Int($0.frame.maxY))" }.joined(separator: "; ")
             // Buttons that close the page come last, after scrolling, and buttons that delete
             // come after the rest of their viewport: either takes the other controls away.
             let open = screen.controls.filter { $0.enabled && !done.contains($0.key) }
@@ -752,6 +759,7 @@ class TourTestCase: ScreenshotTestCase {
                 scrolls += 1
                 shot("v\(viewport)-base")
                 note("viewport \(viewport)")
+                if !leftBehind.isEmpty { note("  left untapped above: \(leftBehind)") }
                 continue
             }
             if let control = open.first(where: { priority.contains($0.key) && Self.rank($0) == 0 }) ?? open.first {
@@ -776,13 +784,19 @@ class TourTestCase: ScreenshotTestCase {
                 scrolls += 1
                 shot("v\(viewport)-base")
                 note("viewport \(viewport)")
+                if !leftBehind.isEmpty { note("  left untapped above: \(leftBehind)") }
                 continue
             }
             // Controls seen but not tapped: a tap changed the page's state for good (a stepper, a
             // deleted row), or they only show under another menu choice. One more pass from a fresh
             // start of the page, and one under each menu choice they were seen with.
             let missing = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
+            // Another round of passes while the last one still tapped something new: a pass can
+            // lose its viewport after a tap (a replayed restore), and a fresh start reaches the next rows.
+            if passes?.isEmpty == true, tapped > tappedAtPasses, passRounds < 3 { passes = nil }
             if passes == nil {
+                passRounds += 1
+                tappedAtPasses = tapped
                 var states: [[String: String]] = []
                 if missing.contains(where: { recipes[$0] == nil }) { states.append([:]) }
                 for key in missing {
