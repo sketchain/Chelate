@@ -58,6 +58,24 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
         button.tap()
     }
 
+    /// Scrolls the list back to the top: after visiting lower rows, the first rows sit under the
+    /// navigation bar and a tap there lands on the bar.
+    private func toTop() {
+        app.swipeDown()
+        app.swipeDown()
+        settle(0.8)
+    }
+
+    /// A menu-style Picker in a Form reports `isEnabled == false` to XCUITest although it works:
+    /// tap the right side of its row by coordinate.
+    private func openPicker(_ identifier: String) {
+        let picker = element(identifier)
+        XCTAssertTrue(picker.waitForExistence(timeout: 10), "missing \(identifier)")
+        waitUntilStill(picker)
+        picker.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+        settle(1)
+    }
+
     private func replaceText(_ identifier: String, _ text: String) {
         let field = element(identifier)
         XCTAssertTrue(field.waitForExistence(timeout: 8), "missing \(identifier)")
@@ -89,13 +107,15 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
                 peek("cloudinit-sshkeys", "ci-sshkeys")
                 peek("cloudinit-ipconfig0", "ci-ipconfig0")
 
-                tap("cloudinit-user")
+                toTop()
+                tap("cloudinit-user", opening: element("cloudinit-user-field"), "user editor did not open")
                 replaceText("cloudinit-user-field", "admin")
                 step("ci-user-typed")
                 save()
                 step("ci-after-user")
 
-                tap("cloudinit-password")
+                toTop()
+                tap("cloudinit-password", opening: element("cloudinit-password-field"), "password editor did not open")
                 replaceText("cloudinit-password-field", "secret")
                 replaceText("cloudinit-password-confirm", "secreT")
                 step("ci-password-mismatch")
@@ -120,6 +140,7 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
                 save()
                 step("ci-after-ipconfig")
 
+                toTop()
                 swipe(element("cloudinit-password"), "移除")
                 step("ci-remove-password-alert")
                 answer("取消")
@@ -162,12 +183,12 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
             guard full else { return }
 
             // Checksum: wrong length, then none.
-            tap("upload-checksum-algorithm")
+            openPicker("upload-checksum-algorithm")
             let sha = app.buttons["SHA256"].firstMatch
             if sha.waitForExistence(timeout: 5) { sha.tap() }
             replaceText("upload-checksum", "abc123")
             step("upload-checksum-invalid")
-            tap("upload-checksum-algorithm")
+            openPicker("upload-checksum-algorithm")
             let none = app.buttons["不校验"].firstMatch
             if none.waitForExistence(timeout: 5) { none.tap() }
             settle(1)
