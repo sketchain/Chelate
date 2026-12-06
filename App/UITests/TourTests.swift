@@ -544,8 +544,20 @@ class TourTestCase: ScreenshotTestCase {
             counts[base] = ordinal + 1
             let key = ordinal == 0 ? base : "\(base)#\(ordinal)"
             let slugSource = !node.identifier.isEmpty ? node.identifier : (label.isEmpty ? Self.typeName(node.elementType) : label)
+            // A row partly under a floating search bar: a tap at its centre lands on the search
+            // field, so it is tapped in the part clear of the bar, or not at all if too little shows.
+            var tapFrame = frame
+            var underSearch = false
+            if node.elementType != .searchField {
+                for bar in searchBars where bar.width > 0 && bar.insetBy(dx: 0, dy: 2).intersects(frame) && !bar.contains(frame) {
+                    let below = CGRect(x: frame.minX, y: bar.maxY + 2, width: frame.width, height: frame.maxY - bar.maxY - 2)
+                    let above = CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: bar.minY - 2 - frame.minY)
+                    let clear = below.height >= above.height ? below : above
+                    if clear.height >= 24 { tapFrame = clear } else { underSearch = true }
+                }
+            }
             let control = TourControl(key: key, slug: Self.slug(slugSource) + (ordinal == 0 ? "" : "\(ordinal + 1)"),
-                                      type: node.elementType, frame: frame, enabled: node.isEnabled, label: label)
+                                      type: node.elementType, frame: tapFrame, enabled: node.isEnabled, label: label)
             if inAlert {
                 if node.elementType == .button { screen.alertButtons.append(control) }
                 continue
@@ -554,11 +566,8 @@ class TourTestCase: ScreenshotTestCase {
             screen.allControls.append(control)
             let inFrontNav = screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
             let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
-            let fits = frame.minY >= top - 2 && frame.maxY <= bottom + 2 && (isOverlay || frame.maxY <= overlayTop + 2)
-            let tall = frame.height > (bottom - top) * 0.8 && frame.midY > top && frame.midY < bottom
-            // A row scrolled under a floating search bar: a tap there lands on the search field.
-            let underSearch = node.elementType != .searchField
-                && searchBars.contains { $0.width > 0 && $0.insetBy(dx: 0, dy: 2).intersects(frame) && !$0.contains(frame) }
+            let fits = tapFrame.minY >= top - 2 && tapFrame.maxY <= bottom + 2 && (isOverlay || tapFrame.maxY <= overlayTop + 2)
+            let tall = tapFrame.height > (bottom - top) * 0.8 && tapFrame.midY > top && tapFrame.midY < bottom
             if (inFrontNav || fits || tall) && !underSearch {
                 screen.controls.append(control)
             }
@@ -696,6 +705,7 @@ class TourTestCase: ScreenshotTestCase {
         var viewport = 0
         var passes: [[String: String]]?
         var pickerCloses = 0
+        var keyboardDismissedAt = -1
         seen = [:]
         recipes = [:]
         let budget = page.budget ?? pageBudget
@@ -755,6 +765,12 @@ class TourTestCase: ScreenshotTestCase {
                 if handle(control, screen: screen, page: page, done: &done) { menus.insert(Self.menuKey(control)) }
                 continue
             }
+            // A keyboard kept up (see `keyboardStays`) hides the rows under it and stops scrolling.
+            if screen.hasKeyboard, viewport < 14, keyboardDismissedAt != viewport {
+                keyboardDismissedAt = viewport
+                dismissKeyboard()
+                if !capture().hasKeyboard { continue }
+            }
             if viewport < 14, scrollDown(screen) {
                 viewport += 1
                 scrolls += 1
@@ -780,6 +796,7 @@ class TourTestCase: ScreenshotTestCase {
                 : "pass under " + state.sorted { $0.key < $1.key }.map { "\($0.key) = \($0.value)" }.joined(separator: ", "))
             scrolls = 0
             viewport = 0
+            keyboardDismissedAt = -1
             priority = []
             menuState = [:]
             passState = state
