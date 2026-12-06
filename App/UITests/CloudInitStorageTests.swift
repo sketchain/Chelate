@@ -28,7 +28,20 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
         tap(identifier)
         XCTAssertTrue(app.buttons["edit-cancel"].firstMatch.waitForExistence(timeout: 10), "\(identifier) did not open")
         step(name)
-        cancelSheet()
+        closeEditor()
+    }
+
+    /// Closes an editor sheet with 取消, tapping again if it is still up: on a slow runner the
+    /// first tap can be lost, and the rows under the sheet then read as disabled.
+    private func closeEditor() {
+        let cancel = app.buttons["edit-cancel"].firstMatch
+        for _ in 0..<3 where cancel.exists {
+            if cancel.isHittable { cancel.tap() }
+            let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: cancel)
+            if XCTWaiter.wait(for: [gone], timeout: 8) == .completed { break }
+        }
+        XCTAssertFalse(cancel.exists, "editor did not close")
+        settle(1)
     }
 
     private func save() {
@@ -128,7 +141,7 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
                 editor.tap()
                 editor.typeText("\nnot a key")
                 step("ci-sshkeys-invalid")
-                cancelSheet()
+                closeEditor()
 
                 tap("cloudinit-ipconfig0")
                 let v4 = element("cloudinit-ipv4-mode")
