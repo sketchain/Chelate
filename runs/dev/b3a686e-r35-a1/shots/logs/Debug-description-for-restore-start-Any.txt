@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'org.sketchain.chelate'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"restore-start" IN identifiers'
+      ↪︎Find: First Match

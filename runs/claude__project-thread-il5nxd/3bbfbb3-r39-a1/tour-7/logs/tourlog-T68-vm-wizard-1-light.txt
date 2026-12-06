@@ -1,0 +1,5 @@
+# vm-wizard-1 (light, base only)
+  ! step 2 "open" did not arrive
+  ! retrying from a fresh launch
+viewport 0: 19 controls
+page time 81s

@@ -1,0 +1,14 @@
+{
+ "branch": "claude/project-thread-4lecvb-tour",
+ "sha": "e2a8875",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/46918085736",
+ "status": "error",
+ "step_outcome": "cancelled",
+ "error": "xcresulttool failed: Command ['xcrun', 'xcresulttool', 'get', 'test-results', 'tests', '--path', 'build/TestResults.xcresult', '--format', 'json'] returned non-zero exit status 64.",
+ "tests": [],
+ "screenshots": [],
+ "logs": [],
+ "log_excerpts": [
+  "2026-12-02 16:13:50.891 xcodebuild[4330:89545]  IDELaunchReport: 47676f89a1e629c0:47676f89a1311f40:Launch Chelate Finished with error: Failed to send signal 19 to process 26844: 3"
+ ]
+}

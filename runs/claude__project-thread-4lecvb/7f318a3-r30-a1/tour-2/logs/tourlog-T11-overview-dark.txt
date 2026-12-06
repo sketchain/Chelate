@@ -1,0 +1,23 @@
+# overview (dark, full tour)
+  opt button|desktopcomputer.and.arrow.down|新建虚拟机
+  opt button|shippingbox|新建容器
+  opt button||显示存储
+005 button|| → menu [新建虚拟机 | 新建容器 | 显示存储] · restore: in place · 89.0s
+006 cell|| → changed · restore: in place · 2.4s
+007 button|node-pve|节点、pve、CPU、内存、运行时间 → opened "pve" · restore: back · 6.4s
+008 button|guest-100|100、debian-web、CPU、内存、运行时间 → opened "debian-web" · restore: back · 6.0s
+009 button|guest-101|101、win11-desktop、已停止 → opened "win11-desktop" · restore: back · 5.8s
+010 button|guest-102|102、homeassistant、CPU、内存、运行时间 → opened "homeassistant" · restore: back · 5.8s
+011 button|guest-200|200、pihole、CPU、内存、运行时间 → opened "pihole" · restore: back · 5.6s
+012 button|guest-201|201、build-runner、已停止 → opened "build-runner" · restore: back · 5.5s
+013 button|guest-9000|9000、tpl-debian-13、模板 → opened "tpl-debian-13" · restore: back · 5.8s
+014 button|guest-9001|9001、tpl-alpine、模板 → opened "tpl-alpine" · restore: back · 6.0s
+015 cell||#1 → no change · restore: in place · 2.4s
+016 button|node-pve2|节点、pve2、CPU、内存、运行时间 → opened "pve2" · restore: back · 6.0s
+017 cell||#2 → no change · restore: in place · 2.4s
+second pass (fresh start)
+018 button|storage-local|存储、local、21.4 GiB / 93.9 GiB · 23% → opened "local" · restore: back · 5.9s
+019 button|storage-local-zfs|存储、local-zfs、412 GiB / 1.72 TiB · 23% → opened "local-zfs" · restore: back · 5.5s
+viewport 1
+tapped 15 controls; disabled: 
+page time 211s

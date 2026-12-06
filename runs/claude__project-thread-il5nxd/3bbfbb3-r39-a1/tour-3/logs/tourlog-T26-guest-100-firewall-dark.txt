@@ -1,0 +1,9 @@
+# guest-100-firewall (dark, full tour)
+002 switch|| → no change · restore: in place · 5.2s
+003 cell|| → no change · restore: in place · 3.8s
+004 cell||#1 → no change · restore: in place · 2.9s
+005 cell||#2 → no change · restore: in place · 2.7s
+006 cell||#3 → no change · restore: in place · 2.6s
+007 cell||#4 → no change · restore: in place · 2.6s
+tapped 6 controls; disabled: 
+page time 89s

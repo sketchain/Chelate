@@ -1,0 +1,37 @@
+# vm-wizard-1-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.2s
+003 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 7.6s
+004 button|wizard-step-1|2、操作系统 → wizard step changed · restore: in place · 3.0s
+005 cell|| → no change · restore: in place · 3.3s
+006 button||使用 CD/DVD 光盘镜像文件（ISO） → no change · restore: in place · 3.4s
+007 button||使用物理 CD/DVD 驱动器 → changed · restore: in place · 3.4s
+008 button||不使用任何介质 → no change · restore: in place · 3.6s
+009 cell||#1 → no change · restore: in place · 2.9s
+  opt button||Linux
+  opt button||Microsoft Windows
+  opt button||Solaris Kernel
+  opt button||其他
+014 button||类型、Linux → menu [Linux | Microsoft Windows | Solaris Kernel | 其他] · restore: in place · 33.7s
+015 button|wizard-back|上一步 → wizard step changed · restore: step bar · 8.1s
+016 button|wizard-next|下一步 → wizard step changed · restore: step bar · 8.4s
+017 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 7.8s
+020 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 52.6s
+  opt button||local
+022 button||存储、local → menu [local] · restore: in place · 8.8s
+  opt button||请选择
+  opt button||debian-13.2.0-amd64-netinst.iso
+  opt button||ubuntu-26.04-live-server-amd64.iso
+  opt button||virtio-win-0.1.285.iso
+  opt button||Win11_25H2_Chinese_Simplified_x64_and_some_long_suffix.iso
+028 button||ISO 镜像、请选择 → menu [请选择 | debian-13.2.0-amd64-netinst.iso | ubuntu-26.04-live-server-amd64.iso | virtio-win-0.1.285.iso | Win11_25H2_Chinese_Simplified_x64_and_some_long_suffix.iso] · restore: in place · 44.6s
+  opt button||Linux 7.x - 2.6 Kernel
+  opt button||Linux 2.4 Kernel
+031 button||版本、Linux 7.x - 2.6 Kernel → menu [Linux 7.x - 2.6 Kernel | Linux 2.4 Kernel] · restore: in place · 18.4s
+second pass (fresh start)
+032 cell||#2 → no change · restore: in place · 3.3s
+pass under button||类型 = Microsoft Windows
+033 switch|| → revealed 2 controls · restore: in place · 5.0s
+viewport 1
+  left untapped above: ISO 镜像、请选择@756-791
+tapped 18 controls; disabled: button|wizard-next|下一步; button|wizard-step-2|3、系统; button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU
+page time 427s

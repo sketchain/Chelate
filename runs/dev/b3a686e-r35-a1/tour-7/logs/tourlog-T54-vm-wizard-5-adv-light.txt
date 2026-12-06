@@ -1,0 +1,5 @@
+# vm-wizard-5-adv (light, base only)
+  ! step 7 "step 4" did not arrive
+  ! retrying from a fresh launch
+viewport 0: 15 controls
+page time 185s

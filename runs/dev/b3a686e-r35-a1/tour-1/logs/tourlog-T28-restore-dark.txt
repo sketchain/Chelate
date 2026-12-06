@@ -1,0 +1,34 @@
+# restore (dark, full tour)
+  ! step 3 "restore" did not arrive
+002 button|restore-start|恢复 → opened "任务进度" · restore: replay failed,relaunch · 141.0s
+003 button||来源、local:backup/vzdump-qemu-100-2026_11_22-03_00_02.vma.zst → opened "来源" · restore: replay from 3 · 20.0s
+004 button||复制 → revealed 1 controls · restore: replay from 3 · 26.1s
+005 button||已复制 → no change · restore: replay from 3 · 24.7s
+006 cell|| → no change · restore: replay from 3 · 24.5s
+007 button||完成 → opened "恢复备份" · restore: in place · 3.7s
+  opt button||覆盖原 VMID 100
+  opt button||新的虚拟机
+010 button|restore-destination|恢复到、新的虚拟机 → menu [覆盖原 VMID 100 | 新的虚拟机] · restore: in place · 16.7s
+  opt button||使用备份中的配置
+  opt button||local-zfs
+  opt button||nas
+014 button||目标存储、使用备份中的配置 → menu [使用备份中的配置 | local-zfs | nas] · restore: in place · 27.5s
+015 switch|| → no change · restore: in place · 4.6s
+016 switch||#1 → no change · restore: in place · 4.4s
+017 switch||#2 → no change · restore: in place · 4.6s
+018 cell||#1 → no change · restore: in place · 4.1s
+019 cell||#2 → no change · restore: in place · 3.6s
+020 field||VM ID → keyboard · restore: keyboard · 14.7s
+021 field||带宽限制 (KiB/s) → keyboard · restore: keyboard · 9.0s
+022 field||名称 → keyboard · restore: keyboard · 7.8s
+023 field||核心 → keyboard · restore: keyboard · 9.3s
+024 field||内存 (MiB) → keyboard · restore: keyboard · 8.8s
+025 field||CPU 插槽数 → keyboard · restore: keyboard · 10.0s
+026 button||取消 → opened "debian-web" · restore: replay from 3 · 19.4s
+viewport 1
+pass under button|restore-destination|恢复到 = 覆盖原 VMID 100
+028 switch||#3 → no change · restore: in place · 4.3s
+029 cell||#3 → no change · restore: in place · 2.9s
+viewport 1
+tapped 22 controls; disabled: button|restore-start|恢复
+page time 581s

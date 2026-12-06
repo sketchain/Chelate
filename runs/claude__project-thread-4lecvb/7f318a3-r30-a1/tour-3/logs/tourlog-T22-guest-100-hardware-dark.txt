@@ -1,0 +1,42 @@
+# guest-100-hardware (dark, full tour)
+  opt button|internaldrive|硬盘
+  opt button|opticaldisc|CD/DVD 驱动器
+  opt button|network|网络设备
+  opt button|lock.shield|TPM 状态
+  opt button|cable.connector|USB 设备
+  opt button|terminal|串行端口
+  opt button|speaker.wave.2|音频设备
+009 button|hardware-add|添加 → menu [硬盘 | CD/DVD 驱动器 | 网络设备 | TPM 状态 | USB 设备 | 串行端口 | 音频设备] · restore: close:取消 · 113.1s
+010 cell|| → no change · restore: in place · 3.1s
+011 button|hardware-processor|处理器、重启后生效、6 (1 插槽, 6 核心) [host] → opened "处理器" · restore: close:取消 · 13.7s
+012 button|hardware-memory|内存、重启后生效、12.0 GiB [balloon=0] → opened "内存" · restore: close:取消 · 12.2s
+013 cell||#1 → no change · restore: in place · 6.1s
+014 button|hardware-bios|BIOS、OVMF (UEFI) → opened "BIOS" · restore: close:取消 · 13.0s
+015 button|hardware-display|显示、默认 → opened "显示" · restore: close:取消 · 10.7s
+016 button|hardware-machine|机型、q35 → opened "机型" · restore: close:取消 · 8.3s
+017 button|hardware-scsihw|SCSI 控制器、VirtIO SCSI single → opened "SCSI 控制器" · restore: close:取消 · 9.4s
+018 cell||#2 → no change · restore: in place · 2.6s
+  opt button|hardware-edit|更换介质
+  opt button|hardware-eject|弹出
+  opt button|hardware-remove|移除
+022 button|| → menu [更换介质 | 弹出 | 移除] · restore: alert:取消 · 41.7s
+viewport 1
+  left untapped above: @786-847
+  opt button|hardware-edit|编辑选项
+  opt button|hardware-resize|扩容
+  opt button|hardware-move|移动存储
+  opt button|hardware-remove|分离
+028 button||#1 → menu [编辑选项 | 扩容 | 移动存储 | 分离] · restore: alert:取消 · 56.1s
+  opt button|hardware-edit|编辑
+030 button||#2 → menu [编辑 | 移除] · restore: back · 15.6s
+031 button||#3 → menu [移动存储 | 移除] · restore: neutral tap · 10.8s
+032 button||#4 → menu [移除] · restore: neutral tap · 8.7s
+033 button||#5 → menu [移除] · restore: neutral tap · 8.6s
+viewport 2
+  left untapped above: @864-905
+035 button||#6 → menu [编辑 | 移除] · restore: neutral tap · 8.3s
+  opt button|hardware-attach|附加
+037 button||#7 → menu [附加 | 移除] · restore: back · 15.3s
+viewport 3
+tapped 18 controls; disabled: 
+page time 437s

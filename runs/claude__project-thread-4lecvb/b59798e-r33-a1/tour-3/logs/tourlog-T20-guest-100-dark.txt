@@ -1,0 +1,38 @@
+# guest-100 (dark, full tour)
+002 cell|| → no change · restore: in place · 5.1s
+003 cell||#1 → no change · restore: in place · 3.0s
+004 cell||#2 → no change · restore: in place · 2.6s
+005 cell||#3 → no change · restore: in place · 3.0s
+006 cell||#4 → no change · restore: in place · 4.6s
+007 cell||#5 → no change · restore: in place · 7.0s
+008 cell||#6 → no change · restore: in place · 3.0s
+009 cell||#7 → no change · restore: in place · 2.4s
+010 cell||#8 → no change · restore: in place · 2.3s
+013 button||关机 → alert "关机" [取消 | 关机] · restore: swipe down · 49.8s
+016 button||重启 → alert "重启" [取消 | 重启] · restore: swipe down · 17.4s
+019 button||强制停止 → alert "强制停止" [取消 | 强制停止] · restore: swipe down · 16.9s
+022 button||暂停 → alert "暂停" [取消 | 暂停] · restore: swipe down · 26.9s
+viewport 1
+  left untapped above: @819-859; 监控图表@859-912
+024 button|guest-charts|监控图表 → opened "监控" · restore: back · 7.9s
+025 button|guest-hardware|硬件 → opened "硬件" · restore: back · 8.2s
+026 button|guest-options|选项 → opened "选项" · restore: back · 6.5s
+027 button||防火墙 → opened "100 防火墙" · restore: back · 5.6s
+028 button||配置 → opened "配置" · restore: back · 6.5s
+029 button||快照 → opened "快照" · restore: back · 6.8s
+viewport 2
+  left untapped above: 任务历史@834-887
+031 button||任务历史 → opened "任务 · 100" · restore: back · 6.0s
+032 button||图形控制台（VNC） → opened "控制台 · 100" · restore: back · 7.9s
+033 button|backup-now|立即备份 → no change · restore: in place · 3.4s
+034 button|backup-row|2026/12/05 hh:mm、2.00 GiB · local → opened "恢复备份" · restore: back · 9.2s
+viewport 3
+  left untapped above: 2026/11/28 06:23、1.90 GiB · local · 模式未知、debian-web@786-873
+036 button|backup-row|2026/11/28 hh:mm、1.90 GiB · local → opened "恢复备份" · restore: back,swipe down,neutral tap,swipe down,relaunch · 52.6s
+037 button|notes-edit|编辑 → no change · restore: neutral tap,swipe down,neutral tap,relaunch · 43.4s
+viewport 4
+  left untapped above: 克隆@801-854; 迁移@854-906
+039 button|guest-clone|克隆 → opened "克隆 debian-web" · restore: back,swipe down,neutral tap,swipe down,relaunch · 51.3s
+040 button|guest-migrate|迁移 → opened "迁移 debian-web" · restore: back,swipe down,neutral tap,swipe down,relaunch · 52.0s
+tapped 27 controls; disabled: button|guest-destroy|删除; button|guest-template|转换为模板
+page time 499s

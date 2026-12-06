@@ -1,0 +1,31 @@
+# download-url (dark, full tour)
+  ! step 3 "download" did not arrive
+002 button||下载 → opened "任务进度" · restore: replay failed,relaunch · 52.4s
+003 button||ISO 镜像 → no change · restore: in place · 4.0s
+004 button||CT 模板 → changed · restore: in place · 4.1s
+005 cell|| → no change · restore: in place · 2.7s
+006 cell||#1 → no change · restore: in place · 3.0s
+007 switch|| → changed · restore: in place · 4.5s
+008 cell||#2 → no change · restore: in place · 3.1s
+009 cell||#3 → no change · restore: in place · 2.6s
+010 cell||#4 → no change · restore: in place · 2.8s
+011 cell||#5 → no change · restore: in place · 3.0s
+012 cell||#6 → no change · restore: in place · 3.0s
+  opt button||不校验
+  opt button||MD5
+  opt button||SHA1
+  opt button||SHA224
+  opt button||SHA256
+  opt button||SHA384
+  opt button||SHA512
+020 button||校验算法、不校验 → menu [不校验 | MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512] · restore: in place · 56.0s
+021 field|download-url-field| → keyboard · restore: keyboard,keyboard,keyboard stays · 25.6s
+022 field|download-filename-field|文件名 → no change · restore: keyboard stays · 3.6s
+viewport 1
+  left untapped above: 听写@805-874; 下一个键盘@805-874; 校验和@819-842
+viewport 2
+  left untapped above: 校验和@608-631; 听写@805-874; 下一个键盘@805-874
+025 field||校验和 → revealed 1 controls · restore: keyboard stays · 5.6s
+026 button||取消 → opened "local" · restore: replay from 3 · 18.0s
+tapped 16 controls; disabled: button||下载
+page time 242s

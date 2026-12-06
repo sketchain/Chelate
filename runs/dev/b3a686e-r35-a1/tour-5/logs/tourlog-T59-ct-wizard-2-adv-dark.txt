@@ -1,0 +1,39 @@
+# ct-wizard-2-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.3s
+003 cell||#3 → no change · restore: in place · 3.3s
+  opt button||默认
+  opt button||已启用
+  opt button||已禁用
+007 button||ACLs、默认 → menu [默认 | 已启用 | 已禁用] · restore: in place · 27.7s
+008 switch||#1 → no change · restore: in place · 4.4s
+009 cell||#4 → no change · restore: in place · 2.9s
+010 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 6.4s
+011 button|wizard-step-1|模板 → wizard step changed · restore: step bar · 8.0s
+012 button|wizard-step-2|3、磁盘 → wizard step changed · restore: in place · 3.2s
+013 cell|| → no change · restore: in place · 3.7s
+014 button||rootfs → no change · restore: in place · 3.4s
+015 button|wizard-add-mount|添加挂载点 → revealed 4 controls · restore: in place · 4.2s
+016 button||mp0 → no change · restore: in place · 3.0s
+017 switch|| → no change · restore: in place · 4.7s
+018 cell||#1 → no change · restore: in place · 3.4s
+  opt button||local-zfs
+  opt button||nas
+021 button||存储、local-zfs → menu [local-zfs | nas] · restore: in place · 17.9s
+022 cell||#2 → no change · restore: in place · 3.1s
+023 button|wizard-back|上一步 → wizard step changed · restore: step bar · 8.9s
+024 field||挂载点 ID → keyboard · restore: keyboard · 11.7s
+025 field||磁盘大小 (GiB) → keyboard · restore: keyboard · 10.2s
+026 switch||#2 → no change · restore: in place · 4.4s
+027 field||路径 → keyboard · restore: keyboard · 9.8s
+028 button||删除 → revealed 4 controls · restore: in place · 4.0s
+029 switch||#3 → no change · restore: in place · 4.2s
+030 button|wizard-next|下一步 → wizard step changed · restore: step bar · 7.1s
+031 button|wizard-step-3|CPU → wizard step changed · restore: step bar · 7.3s
+viewport 1
+033 switch||#4 → no change · restore: in place · 4.2s
+034 switch||#5 → no change · restore: in place · 4.3s
+035 switch||#6 → revealed 1 controls · restore: in place · 5.1s
+viewport 2
+039 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 127.8s
+tapped 29 controls; disabled: button|wizard-next|下一步; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; switch||; switch||#1
+page time 466s

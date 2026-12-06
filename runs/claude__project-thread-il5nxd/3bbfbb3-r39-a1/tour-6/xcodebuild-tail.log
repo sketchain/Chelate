@@ -1,0 +1,400 @@
+2026-12-06 11:29:32.086 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1011.09s         Setting up automation session
+    t =  1012.61s         Wait for org.sketchain.chelate to idle
+    t =  1014.45s Waiting 15.0s for "home-title" Any to exist
+    t =  1015.50s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1015.50s         Checking existence of `"home-title" Any`
+    t =  1015.67s Checking existence of `"NotificationShortLookView" Any`
+    t =  1016.76s Checking existence of `"home-title" Any`
+    t =  1016.88s Find the "home-title" Any
+    t =  1017.01s Waiting 6.0s for "总览" Button to exist
+    t =  1018.06s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1018.06s         Checking existence of `"总览" Button`
+    t =  1018.16s Checking existence of `"总览" Button`
+    t =  1018.22s Find the Target Application 'org.sketchain.chelate'
+    t =  1018.28s Checking existence of `"总览" Button`
+    t =  1018.33s Find the "总览" Button
+    t =  1018.40s Checking existence of `"总览" Button`
+    t =  1018.47s Find the "总览" Button
+    t =  1018.52s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1018.53s     Wait for org.sketchain.chelate to idle
+    t =  1018.53s     Find the Target Application 'org.sketchain.chelate'
+    t =  1018.55s     Check for interrupting elements affecting "Chelate" Application
+    t =  1018.58s     Synthesize event
+    t =  1018.58s         Find the Target Application 'org.sketchain.chelate'
+    t =  1018.60s         Find the Target Application 'org.sketchain.chelate'
+    t =  1018.62s         Find the Target Application 'org.sketchain.chelate'
+    t =  1018.94s     Wait for org.sketchain.chelate to idle
+    t =  1019.57s Checking existence of `"node-pve" Any`
+    t =  1019.93s Find the "node-pve" Any
+    t =  1020.21s Waiting 6.0s for "storage-local-zfs" Any to exist
+    t =  1021.23s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-local-zfs" Any`
+    t =  1021.23s         Checking existence of `"storage-local-zfs" Any`
+    t =  1021.53s Checking existence of `"storage-local-zfs" Any`
+    t =  1021.80s Find the Target Application 'org.sketchain.chelate'
+    t =  1021.97s Checking existence of `"storage-local-zfs" Any`
+    t =  1022.31s Find the "storage-local-zfs" Any
+    t =  1022.60s Checking existence of `"storage-local-zfs" Button`
+    t =  1022.86s Find the "storage-local-zfs" Button
+    t =  1023.16s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 656.7)
+    t =  1023.16s     Wait for org.sketchain.chelate to idle
+    t =  1023.16s     Find the Target Application 'org.sketchain.chelate'
+    t =  1023.23s     Check for interrupting elements affecting "Chelate" Application
+    t =  1023.30s     Synthesize event
+    t =  1023.30s         Find the Target Application 'org.sketchain.chelate'
+    t =  1023.36s         Find the Target Application 'org.sketchain.chelate'
+    t =  1023.42s         Find the Target Application 'org.sketchain.chelate'
+    t =  1023.76s     Wait for org.sketchain.chelate to idle
+    t =  1024.31s Checking existence of `"local-zfs" NavigationBar`
+    t =  1024.41s Find the "local-zfs" NavigationBar
+    t =  1024.48s Find the Target Application 'org.sketchain.chelate'
+    t =  1025.76s Find the Target Application 'org.sketchain.chelate'
+    t =  1025.95s Added attachment named 'T47-storage-local-zfs-001-v0-base-light'
+    t =  1025.95s Find the Target Application 'org.sketchain.chelate'
+    t =  1026.03s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1026.03s     Wait for org.sketchain.chelate to idle
+    t =  1026.03s     Find the Target Application 'org.sketchain.chelate'
+    t =  1026.07s     Check for interrupting elements affecting "Chelate" Application
+    t =  1026.12s     Synthesize event
+    t =  1026.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1026.15s         Find the Target Application 'org.sketchain.chelate'
+    t =  1026.19s         Find the Target Application 'org.sketchain.chelate'
+    t =  1026.22s         Find the Target Application 'org.sketchain.chelate'
+    t =  1026.26s         Find the Target Application 'org.sketchain.chelate'
+    t =  1028.40s     Wait for org.sketchain.chelate to idle
+    t =  1029.41s Find the Target Application 'org.sketchain.chelate'
+    t =  1029.50s Find the Target Application 'org.sketchain.chelate'
+    t =  1029.69s Added attachment named 'T47-storage-local-zfs-002-v1-base-light'
+    t =  1029.69s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1029.69s     Wait for org.sketchain.chelate to idle
+    t =  1029.69s     Find the Target Application 'org.sketchain.chelate'
+    t =  1029.73s     Check for interrupting elements affecting "Chelate" Application
+    t =  1029.77s     Synthesize event
+    t =  1029.77s         Find the Target Application 'org.sketchain.chelate'
+    t =  1029.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1029.85s         Find the Target Application 'org.sketchain.chelate'
+    t =  1029.88s         Find the Target Application 'org.sketchain.chelate'
+    t =  1029.92s         Find the Target Application 'org.sketchain.chelate'
+    t =  1032.07s     Wait for org.sketchain.chelate to idle
+    t =  1033.09s Find the Target Application 'org.sketchain.chelate'
+    t =  1033.18s Added attachment named 'tourlog-T47-storage-local-zfs-light'
+    t =  1033.18s Terminate org.sketchain.chelate:8716
+    t =  1034.20s Open org.sketchain.chelate
+    t =  1034.20s     Launch org.sketchain.chelate
+2026-12-06 11:29:55.660 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 11:29:55.660 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1034.76s         Setting up automation session
+    t =  1036.04s         Wait for org.sketchain.chelate to idle
+    t =  1037.87s Waiting 15.0s for "home-title" Any to exist
+    t =  1038.90s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1038.90s         Checking existence of `"home-title" Any`
+    t =  1039.08s Checking existence of `"NotificationShortLookView" Any`
+    t =  1040.17s Checking existence of `"home-title" Any`
+    t =  1040.29s Find the "home-title" Any
+    t =  1040.43s Waiting 6.0s for "总览" Button to exist
+    t =  1041.50s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1041.50s         Checking existence of `"总览" Button`
+    t =  1041.56s Checking existence of `"总览" Button`
+    t =  1041.62s Find the Target Application 'org.sketchain.chelate'
+    t =  1041.68s Checking existence of `"总览" Button`
+    t =  1041.74s Find the "总览" Button
+    t =  1041.80s Checking existence of `"总览" Button`
+    t =  1041.85s Find the "总览" Button
+    t =  1041.93s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1041.93s     Wait for org.sketchain.chelate to idle
+    t =  1041.93s     Find the Target Application 'org.sketchain.chelate'
+    t =  1041.96s     Check for interrupting elements affecting "Chelate" Application
+    t =  1041.99s     Synthesize event
+    t =  1041.99s         Find the Target Application 'org.sketchain.chelate'
+    t =  1042.02s         Find the Target Application 'org.sketchain.chelate'
+    t =  1042.04s         Find the Target Application 'org.sketchain.chelate'
+    t =  1042.34s     Wait for org.sketchain.chelate to idle
+    t =  1043.05s Checking existence of `"node-pve" Any`
+    t =  1043.60s Find the "node-pve" Any
+    t =  1043.87s Waiting 6.0s for "storage-local" Any to exist
+    t =  1044.90s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-local" Any`
+    t =  1044.90s         Checking existence of `"storage-local" Any`
+    t =  1045.16s Checking existence of `"storage-local" Any`
+    t =  1045.39s Find the Target Application 'org.sketchain.chelate'
+    t =  1045.54s Checking existence of `"storage-local" Any`
+    t =  1045.78s Find the "storage-local" Any
+    t =  1046.02s Checking existence of `"storage-local" Button`
+    t =  1046.26s Find the "storage-local" Button
+    t =  1046.52s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 604.0)
+    t =  1046.52s     Wait for org.sketchain.chelate to idle
+    t =  1046.52s     Find the Target Application 'org.sketchain.chelate'
+    t =  1046.58s     Check for interrupting elements affecting "Chelate" Application
+    t =  1046.66s     Synthesize event
+    t =  1046.66s         Find the Target Application 'org.sketchain.chelate'
+    t =  1046.72s         Find the Target Application 'org.sketchain.chelate'
+    t =  1046.79s         Find the Target Application 'org.sketchain.chelate'
+    t =  1047.14s     Wait for org.sketchain.chelate to idle
+    t =  1047.74s Checking existence of `"storage-download-url" Any`
+    t =  1048.06s Find the "storage-download-url" Any
+    t =  1048.29s Waiting 6.0s for "storage-upload" Any to exist
+    t =  1049.32s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-upload" Any`
+    t =  1049.32s         Checking existence of `"storage-upload" Any`
+    t =  1049.47s Checking existence of `"storage-upload" Any`
+    t =  1049.63s Find the Target Application 'org.sketchain.chelate'
+    t =  1049.72s Checking existence of `"storage-upload" Any`
+    t =  1049.87s Find the "storage-upload" Any
+    t =  1050.04s Checking existence of `"storage-upload" Button`
+    t =  1050.21s Find the "storage-upload" Button
+    t =  1050.39s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (113.5, 259.5)
+    t =  1050.39s     Wait for org.sketchain.chelate to idle
+    t =  1050.40s     Find the Target Application 'org.sketchain.chelate'
+    t =  1050.44s     Check for interrupting elements affecting "Chelate" Application
+    t =  1050.49s     Synthesize event
+    t =  1050.49s         Find the Target Application 'org.sketchain.chelate'
+    t =  1050.52s         Find the Target Application 'org.sketchain.chelate'
+    t =  1050.56s         Find the Target Application 'org.sketchain.chelate'
+    t =  1050.87s     Wait for org.sketchain.chelate to idle
+    t =  1051.09s Checking existence of `"upload-pick" Any`
+    t =  1051.99s Find the "upload-pick" Any
+    t =  1053.84s Find the Target Application 'org.sketchain.chelate'
+    t =  1054.05s Added attachment named 'T48-upload-001-v0-base-light'
+    t =  1054.05s Find the Target Application 'org.sketchain.chelate'
+    t =  1054.15s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1054.15s     Wait for org.sketchain.chelate to idle
+    t =  1054.15s     Find the Target Application 'org.sketchain.chelate'
+    t =  1054.21s     Check for interrupting elements affecting "Chelate" Application
+    t =  1054.28s     Synthesize event
+    t =  1054.29s         Find the Target Application 'org.sketchain.chelate'
+    t =  1054.36s         Find the Target Application 'org.sketchain.chelate'
+    t =  1054.41s         Find the Target Application 'org.sketchain.chelate'
+    t =  1054.47s         Find the Target Application 'org.sketchain.chelate'
+    t =  1054.53s         Find the Target Application 'org.sketchain.chelate'
+    t =  1056.67s     Wait for org.sketchain.chelate to idle
+    t =  1057.97s Find the Target Application 'org.sketchain.chelate'
+    t =  1058.05s Added attachment named 'tourlog-T48-upload-light'
+    t =  1058.05s Terminate org.sketchain.chelate:9572
+    t =  1059.08s Open org.sketchain.chelate
+    t =  1059.08s     Launch org.sketchain.chelate
+2026-12-06 11:30:20.539 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 11:30:20.539 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1059.54s         Setting up automation session
+    t =  1061.06s         Wait for org.sketchain.chelate to idle
+    t =  1063.02s Waiting 15.0s for "home-title" Any to exist
+    t =  1064.03s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1064.03s         Checking existence of `"home-title" Any`
+    t =  1064.19s Checking existence of `"NotificationShortLookView" Any`
+    t =  1065.26s Checking existence of `"home-title" Any`
+    t =  1065.40s Find the "home-title" Any
+    t =  1065.54s Waiting 6.0s for "总览" Button to exist
+    t =  1066.59s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1066.59s         Checking existence of `"总览" Button`
+    t =  1066.67s Checking existence of `"总览" Button`
+    t =  1066.73s Find the Target Application 'org.sketchain.chelate'
+    t =  1066.79s Checking existence of `"总览" Button`
+    t =  1066.85s Find the "总览" Button
+    t =  1066.91s Checking existence of `"总览" Button`
+    t =  1066.97s Find the "总览" Button
+    t =  1067.04s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1067.04s     Wait for org.sketchain.chelate to idle
+    t =  1067.04s     Find the Target Application 'org.sketchain.chelate'
+    t =  1067.06s     Check for interrupting elements affecting "Chelate" Application
+    t =  1067.09s     Synthesize event
+    t =  1067.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1067.11s         Find the Target Application 'org.sketchain.chelate'
+    t =  1067.14s         Find the Target Application 'org.sketchain.chelate'
+    t =  1067.46s     Wait for org.sketchain.chelate to idle
+    t =  1068.10s Checking existence of `"node-pve" Any`
+    t =  1068.56s Find the "node-pve" Any
+    t =  1069.03s Waiting 6.0s for "storage-local" Any to exist
+    t =  1070.06s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-local" Any`
+    t =  1070.06s         Checking existence of `"storage-local" Any`
+    t =  1070.34s Checking existence of `"storage-local" Any`
+    t =  1070.63s Find the Target Application 'org.sketchain.chelate'
+    t =  1070.80s Checking existence of `"storage-local" Any`
+    t =  1071.10s Find the "storage-local" Any
+    t =  1071.39s Checking existence of `"storage-local" Button`
+    t =  1071.66s Find the "storage-local" Button
+    t =  1071.94s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 604.0)
+    t =  1071.94s     Wait for org.sketchain.chelate to idle
+    t =  1071.95s     Find the Target Application 'org.sketchain.chelate'
+    t =  1072.01s     Check for interrupting elements affecting "Chelate" Application
+    t =  1072.08s     Synthesize event
+    t =  1072.08s         Find the Target Application 'org.sketchain.chelate'
+    t =  1072.13s         Find the Target Application 'org.sketchain.chelate'
+    t =  1072.19s         Find the Target Application 'org.sketchain.chelate'
+    t =  1072.54s     Wait for org.sketchain.chelate to idle
+    t =  1073.12s Checking existence of `"storage-download-url" Any`
+    t =  1073.45s Find the "storage-download-url" Any
+    t =  1073.66s Waiting 6.0s for "storage-download-url" Any to exist
+    t =  1074.69s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-download-url" Any`
+    t =  1074.69s         Checking existence of `"storage-download-url" Any`
+    t =  1074.85s Checking existence of `"storage-download-url" Any`
+    t =  1075.02s Find the Target Application 'org.sketchain.chelate'
+    t =  1075.09s Checking existence of `"storage-download-url" Any`
+    t =  1075.26s Find the "storage-download-url" Any
+    t =  1075.41s Checking existence of `"storage-download-url" Button`
+    t =  1075.57s Find the "storage-download-url" Button
+    t =  1075.74s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (288.5, 259.5)
+    t =  1075.74s     Wait for org.sketchain.chelate to idle
+    t =  1075.74s     Find the Target Application 'org.sketchain.chelate'
+    t =  1075.78s     Check for interrupting elements affecting "Chelate" Application
+    t =  1075.82s     Synthesize event
+    t =  1075.82s         Find the Target Application 'org.sketchain.chelate'
+    t =  1075.86s         Find the Target Application 'org.sketchain.chelate'
+    t =  1075.89s         Find the Target Application 'org.sketchain.chelate'
+    t =  1076.21s     Wait for org.sketchain.chelate to idle
+    t =  1076.70s Checking existence of `"download-url-field" Any`
+    t =  1077.41s Find the "download-url-field" Any
+    t =  1079.33s Find the Target Application 'org.sketchain.chelate'
+    t =  1079.57s Added attachment named 'T49-download-url-001-v0-base-light'
+    t =  1079.57s Find the Target Application 'org.sketchain.chelate'
+    t =  1079.68s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1079.68s     Wait for org.sketchain.chelate to idle
+    t =  1079.68s     Find the Target Application 'org.sketchain.chelate'
+    t =  1079.75s     Check for interrupting elements affecting "Chelate" Application
+    t =  1079.83s     Synthesize event
+    t =  1079.83s         Find the Target Application 'org.sketchain.chelate'
+    t =  1079.89s         Find the Target Application 'org.sketchain.chelate'
+    t =  1079.96s         Find the Target Application 'org.sketchain.chelate'
+    t =  1080.02s         Find the Target Application 'org.sketchain.chelate'
+    t =  1080.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1082.22s     Wait for org.sketchain.chelate to idle
+    t =  1083.57s Find the Target Application 'org.sketchain.chelate'
+    t =  1083.69s Added attachment named 'tourlog-T49-download-url-light'
+    t =  1083.69s Terminate org.sketchain.chelate:11533
+    t =  1084.70s Open org.sketchain.chelate
+    t =  1084.70s     Launch org.sketchain.chelate
+2026-12-06 11:30:46.151 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 11:30:46.151 xcodebuild[2508:11280] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1085.45s         Setting up automation session
+    t =  1086.69s         Wait for org.sketchain.chelate to idle
+    t =  1088.58s Waiting 15.0s for "home-title" Any to exist
+    t =  1089.60s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1089.60s         Checking existence of `"home-title" Any`
+    t =  1089.75s Checking existence of `"NotificationShortLookView" Any`
+    t =  1090.83s Checking existence of `"home-title" Any`
+    t =  1090.94s Find the "home-title" Any
+    t =  1091.07s Waiting 6.0s for "总览" Button to exist
+    t =  1092.12s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =  1092.12s         Checking existence of `"总览" Button`
+    t =  1092.18s Checking existence of `"总览" Button`
+    t =  1092.25s Find the Target Application 'org.sketchain.chelate'
+    t =  1092.31s Checking existence of `"总览" Button`
+    t =  1092.37s Find the "总览" Button
+    t =  1092.43s Checking existence of `"总览" Button`
+    t =  1092.49s Find the "总览" Button
+    t =  1092.56s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 199.2)
+    t =  1092.56s     Wait for org.sketchain.chelate to idle
+    t =  1092.56s     Find the Target Application 'org.sketchain.chelate'
+    t =  1092.59s     Check for interrupting elements affecting "Chelate" Application
+    t =  1092.61s     Synthesize event
+    t =  1092.61s         Find the Target Application 'org.sketchain.chelate'
+    t =  1092.63s         Find the Target Application 'org.sketchain.chelate'
+    t =  1092.66s         Find the Target Application 'org.sketchain.chelate'
+    t =  1092.97s     Wait for org.sketchain.chelate to idle
+    t =  1093.56s Checking existence of `"node-pve" Any`
+    t =  1093.96s Find the "node-pve" Any
+    t =  1094.23s Waiting 6.0s for "storage-local" Any to exist
+    t =  1095.30s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-local" Any`
+    t =  1095.30s         Checking existence of `"storage-local" Any`
+    t =  1095.55s Checking existence of `"storage-local" Any`
+    t =  1095.78s Find the Target Application 'org.sketchain.chelate'
+    t =  1095.95s Checking existence of `"storage-local" Any`
+    t =  1096.18s Find the "storage-local" Any
+    t =  1096.43s Checking existence of `"storage-local" Button`
+    t =  1096.66s Find the "storage-local" Button
+    t =  1096.91s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 604.0)
+    t =  1096.91s     Wait for org.sketchain.chelate to idle
+    t =  1096.91s     Find the Target Application 'org.sketchain.chelate'
+    t =  1096.97s     Check for interrupting elements affecting "Chelate" Application
+    t =  1097.03s     Synthesize event
+    t =  1097.04s         Find the Target Application 'org.sketchain.chelate'
+    t =  1097.09s         Find the Target Application 'org.sketchain.chelate'
+    t =  1097.14s         Find the Target Application 'org.sketchain.chelate'
+    t =  1097.48s     Wait for org.sketchain.chelate to idle
+    t =  1098.03s Checking existence of `"storage-download-url" Any`
+    t =  1098.24s Find the "storage-download-url" Any
+    t =  1098.43s Waiting 6.0s for "storage-templates" Any to exist
+    t =  1099.50s     Checking `Expect predicate `existsNoRetry == 1` for object "storage-templates" Any`
+    t =  1099.50s         Checking existence of `"storage-templates" Any`
+    t =  1099.74s Checking existence of `"storage-templates" Any`
+    t =  1099.92s Find the Target Application 'org.sketchain.chelate'
+    t =  1100.02s Checking existence of `"storage-templates" Any`
+    t =  1100.21s Find the "storage-templates" Any
+    t =  1100.39s Checking existence of `"storage-templates" Button`
+    t =  1100.57s Find the "storage-templates" Button
+    t =  1100.77s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 302.2)
+    t =  1100.77s     Wait for org.sketchain.chelate to idle
+    t =  1100.78s     Find the Target Application 'org.sketchain.chelate'
+    t =  1100.83s     Check for interrupting elements affecting "Chelate" Application
+    t =  1100.87s     Synthesize event
+    t =  1100.87s         Find the Target Application 'org.sketchain.chelate'
+    t =  1100.91s         Find the Target Application 'org.sketchain.chelate'
+    t =  1100.95s         Find the Target Application 'org.sketchain.chelate'
+    t =  1101.27s     Wait for org.sketchain.chelate to idle
+    t =  1101.71s Checking existence of `"template-row" Any`
+    t =  1102.59s Find the "template-row" Any
+    t =  1104.27s Find the Target Application 'org.sketchain.chelate'
+    t =  1104.53s Added attachment named 'T50-templates-001-v0-base-light'
+    t =  1104.53s Find the Target Application 'org.sketchain.chelate'
+    t =  1104.64s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 739.4) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 428.4) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1104.64s     Wait for org.sketchain.chelate to idle
+    t =  1104.64s     Find the Target Application 'org.sketchain.chelate'
+    t =  1104.72s     Check for interrupting elements affecting "Chelate" Application
+    t =  1104.81s     Synthesize event
+    t =  1104.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1104.87s         Find the Target Application 'org.sketchain.chelate'
+    t =  1104.93s         Find the Target Application 'org.sketchain.chelate'
+    t =  1104.99s         Find the Target Application 'org.sketchain.chelate'
+    t =  1105.07s         Find the Target Application 'org.sketchain.chelate'
+    t =  1107.06s     Wait for org.sketchain.chelate to idle
+    t =  1107.68s Find the Target Application 'org.sketchain.chelate'
+    t =  1107.84s Find the Target Application 'org.sketchain.chelate'
+    t =  1108.12s Added attachment named 'T50-templates-002-v1-base-light'
+    t =  1108.12s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 739.4) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 428.4) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1108.12s     Wait for org.sketchain.chelate to idle
+    t =  1108.16s     Find the Target Application 'org.sketchain.chelate'
+    t =  1108.23s     Check for interrupting elements affecting "Chelate" Application
+    t =  1108.31s     Synthesize event
+    t =  1108.32s         Find the Target Application 'org.sketchain.chelate'
+    t =  1108.39s         Find the Target Application 'org.sketchain.chelate'
+    t =  1108.46s         Find the Target Application 'org.sketchain.chelate'
+    t =  1108.53s         Find the Target Application 'org.sketchain.chelate'
+    t =  1108.60s         Find the Target Application 'org.sketchain.chelate'
+    t =  1110.61s     Wait for org.sketchain.chelate to idle
+    t =  1111.59s Find the Target Application 'org.sketchain.chelate'
+    t =  1111.71s Find the Target Application 'org.sketchain.chelate'
+    t =  1111.95s Added attachment named 'T50-templates-003-v2-base-light'
+    t =  1111.95s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 739.4) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 428.4) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1111.95s     Wait for org.sketchain.chelate to idle
+    t =  1111.95s     Find the Target Application 'org.sketchain.chelate'
+    t =  1112.02s     Check for interrupting elements affecting "Chelate" Application
+    t =  1112.11s     Synthesize event
+    t =  1112.11s         Find the Target Application 'org.sketchain.chelate'
+    t =  1112.17s         Find the Target Application 'org.sketchain.chelate'
+    t =  1112.24s         Find the Target Application 'org.sketchain.chelate'
+    t =  1112.30s         Find the Target Application 'org.sketchain.chelate'
+    t =  1112.37s         Find the Target Application 'org.sketchain.chelate'
+    t =  1114.37s     Wait for org.sketchain.chelate to idle
+    t =  1115.60s Find the Target Application 'org.sketchain.chelate'
+    t =  1115.74s Added attachment named 'tourlog-T50-templates-light'
+    t =  1115.74s Terminate org.sketchain.chelate:12679
+    t =  1116.75s Setting appearance mode to Light
+    t =  1116.76s     Wait for com.apple.springboard to idle
+    t =  1116.76s Added attachment named 'tourlog-summary-TourLightPages-test2'
+    t =  1116.79s Tear Down
+    t =  1116.79s     Setting appearance mode to Light
+    t =  1116.80s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.TourLightPages test2]' passed (1117.514 seconds).
+Test Suite 'TourLightPages' passed at 2026-12-06 11:31:18.969.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2124.928 (2124.947) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-06 11:31:18.970.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2124.928 (2124.950) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 11:31:18.971.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 2124.928 (2124.952) seconds
+2026-12-06 11:31:24.806 xcodebuild[2508:11280] [MT] IDETestOperationsObserverDebug: 2475.856 elapsed -- Testing started completed.
+2026-12-06 11:31:24.806 xcodebuild[2508:11280] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 11:31:24.806 xcodebuild[2508:11280] [MT] IDETestOperationsObserverDebug: 2475.856 sec, +2475.856 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

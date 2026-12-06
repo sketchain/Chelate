@@ -1,0 +1,7 @@
+# backups-menu (dark, full tour)
+  cap of 0 controls reached
+extras: long press backup-row
+extras: long press backup-row → 恢复…
+extras: long press backup-row → 删除备份
+tapped 0 controls; disabled: 
+page time 90s

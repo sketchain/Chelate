@@ -1,0 +1,13 @@
+# updates (dark, full tour)
+002 button|apt-refresh|刷新 → opened "任务进度" · restore: swipe down · 7.3s
+003 cell|| → no change · restore: in place · 2.0s
+004 cell||#1 → no change · restore: in place · 2.0s
+005 button|apt-package|proxmox-kernel-7.0.15-1-pve-signed、Proxmox、7.0.15-1 → opened "proxmox-kernel-7.0.15-1-pve-signed" · restore: back,back,back,back,back,back,relaunch · 51.4s
+006 button|apt-package|pve-manager、Proxmox、9.2.21 → 9.2.22 → opened "pve-manager" · restore: back,back,back,back,back,back,relaunch · 49.3s
+007 button|apt-package|qemu-server、Proxmox、9.1.8 → 9.1.9 → opened "qemu-server" · restore: back,back,back,back,back,back,relaunch · 49.1s
+008 button|apt-package|zfsutils-linux、Proxmox、2.3.4-pve1 → 2.3.5-pve1 → opened "zfsutils-linux" · restore: back,back,back,back,back,back,relaunch · 47.7s
+009 button|apt-package|curl、Debian、8.14.1-2 → 8.14.1-2+deb13u1 → opened "curl" · restore: back,back,back,back,back,back,relaunch · 48.0s
+010 button|apt-package|openssh-server、Debian、hh:mm.0p1-7 → hh:mm.0p1-7+deb13u1 → opened "openssh-server" · restore: back,back,back,back,back,back,relaunch · 48.0s
+011 cell||#2 → no change · restore: in place · 1.9s
+tapped 10 controls; disabled: button|apt-upgrade|升级
+page time 345s

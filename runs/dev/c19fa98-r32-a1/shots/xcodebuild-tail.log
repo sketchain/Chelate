@@ -1,0 +1,400 @@
+    t =    36.98s Find the Target Application 'org.sketchain.chelate'
+    t =    37.03s Checking existence of `"NotificationShortLookView" Any`
+    t =    38.18s Checking `Expect predicate `isEnabled == 1` for object "option-startup" Button`
+    t =    38.19s     Find the "option-startup" Button
+    t =    38.89s Find the "option-startup" Button
+    t =    40.19s Find the "option-startup" Button
+    t =    41.20s Tap "option-startup" Button
+    t =    41.20s     Wait for org.sketchain.chelate to idle
+    t =    41.21s     Find the "option-startup" Button
+    t =    41.63s     Check for interrupting elements affecting "option-startup" Button
+    t =    41.79s     Synthesize event
+    t =    42.11s     Wait for org.sketchain.chelate to idle
+    t =    42.80s Waiting 10.0s for "取消" Button to exist
+    t =    43.80s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    43.80s         Checking existence of `"取消" Button`
+    t =    45.25s Added attachment named '602-ct-option-startup-dark'
+    t =    45.25s Waiting 5.0s for "取消" Button to exist
+    t =    46.27s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    46.27s         Checking existence of `"取消" Button`
+    t =    46.42s Tap "取消" Button
+    t =    46.42s     Wait for org.sketchain.chelate to idle
+    t =    46.42s     Find the "取消" Button
+    t =    46.55s     Check for interrupting elements affecting "edit-cancel" Button
+    t =    46.76s     Synthesize event
+    t =    47.12s     Wait for org.sketchain.chelate to idle
+    t =    48.98s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =    48.98s     Checking existence of `"edit-cancel" Button`
+    t =    50.53s Waiting 5.0s for "option-tty" Any to exist
+    t =    51.58s     Checking `Expect predicate `existsNoRetry == 1` for object "option-tty" Any`
+    t =    51.58s         Checking existence of `"option-tty" Any`
+    t =    53.31s Waiting 15.0s for "option-tty" Any to exist
+    t =    54.33s     Checking `Expect predicate `existsNoRetry == 1` for object "option-tty" Any`
+    t =    54.33s         Checking existence of `"option-tty" Any`
+    t =    55.21s Find the Window (First Match)
+    t =    55.23s Find the "option-tty" Any
+    t =    55.79s Find the "option-tty" Button
+    t =    56.13s Find the "option-tty" Button
+    t =    56.49s Find the Target Application 'org.sketchain.chelate'
+    t =    56.55s Checking existence of `"NotificationShortLookView" Any`
+    t =    57.78s Checking `Expect predicate `isEnabled == 1` for object "option-tty" Button`
+    t =    57.78s     Find the "option-tty" Button
+    t =    58.08s Find the "option-tty" Button
+    t =    58.67s Find the "option-tty" Button
+    t =    58.95s Tap "option-tty" Button
+    t =    58.95s     Wait for org.sketchain.chelate to idle
+    t =    58.95s     Find the "option-tty" Button
+    t =    59.25s     Check for interrupting elements affecting "option-tty" Button
+    t =    59.40s     Synthesize event
+    t =    59.74s     Wait for org.sketchain.chelate to idle
+    t =    59.99s Waiting 10.0s for "取消" Button to exist
+    t =    61.07s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    61.07s         Checking existence of `"取消" Button`
+    t =    62.45s Added attachment named '603-ct-option-tty-dark'
+    t =    62.45s Waiting 5.0s for "取消" Button to exist
+    t =    63.47s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    63.47s         Checking existence of `"取消" Button`
+    t =    63.64s Tap "取消" Button
+    t =    63.64s     Wait for org.sketchain.chelate to idle
+    t =    63.65s     Find the "取消" Button
+    t =    63.81s     Check for interrupting elements affecting "edit-cancel" Button
+    t =    64.01s     Synthesize event
+    t =    64.37s     Wait for org.sketchain.chelate to idle
+    t =    66.16s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =    66.17s     Checking existence of `"edit-cancel" Button`
+    t =    67.41s Waiting 5.0s for "option-cmode" Any to exist
+    t =    68.41s     Checking `Expect predicate `existsNoRetry == 1` for object "option-cmode" Any`
+    t =    68.42s         Checking existence of `"option-cmode" Any`
+    t =    68.76s Waiting 15.0s for "option-cmode" Any to exist
+    t =    69.78s     Checking `Expect predicate `existsNoRetry == 1` for object "option-cmode" Any`
+    t =    69.78s         Checking existence of `"option-cmode" Any`
+    t =    70.06s Find the Window (First Match)
+    t =    70.09s Find the "option-cmode" Any
+    t =    70.38s Find the "option-cmode" Button
+    t =    70.81s Find the "option-cmode" Button
+    t =    71.12s Find the Target Application 'org.sketchain.chelate'
+    t =    71.18s Checking existence of `"NotificationShortLookView" Any`
+    t =    72.38s Checking `Expect predicate `isEnabled == 1` for object "option-cmode" Button`
+    t =    72.39s     Find the "option-cmode" Button
+    t =    72.94s Find the "option-cmode" Button
+    t =    73.53s Find the "option-cmode" Button
+    t =    73.82s Tap "option-cmode" Button
+    t =    73.82s     Wait for org.sketchain.chelate to idle
+    t =    73.83s     Find the "option-cmode" Button
+    t =    74.15s     Check for interrupting elements affecting "option-cmode" Button
+    t =    74.31s     Synthesize event
+    t =    74.62s     Wait for org.sketchain.chelate to idle
+    t =    74.86s Waiting 10.0s for "取消" Button to exist
+    t =    75.92s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    75.92s         Checking existence of `"取消" Button`
+    t =    77.22s Added attachment named '604-ct-option-cmode-dark'
+    t =    77.22s Waiting 5.0s for "取消" Button to exist
+    t =    78.27s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    78.27s         Checking existence of `"取消" Button`
+    t =    78.36s Tap "取消" Button
+    t =    78.36s     Wait for org.sketchain.chelate to idle
+    t =    78.36s     Find the "取消" Button
+    t =    78.46s     Check for interrupting elements affecting "edit-cancel" Button
+    t =    78.59s     Synthesize event
+    t =    78.93s     Wait for org.sketchain.chelate to idle
+    t =    80.74s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =    80.74s     Checking existence of `"edit-cancel" Button`
+    t =    82.00s Waiting 5.0s for "option-features" Any to exist
+    t =    83.00s     Checking `Expect predicate `existsNoRetry == 1` for object "option-features" Any`
+    t =    83.01s         Checking existence of `"option-features" Any`
+    t =    83.40s Waiting 15.0s for "option-features" Any to exist
+    t =    84.40s     Checking `Expect predicate `existsNoRetry == 1` for object "option-features" Any`
+    t =    84.40s         Checking existence of `"option-features" Any`
+    t =    84.64s Find the Window (First Match)
+    t =    84.65s Find the "option-features" Any
+    t =    85.00s Find the "option-features" Button
+    t =    85.26s Find the "option-features" Button
+    t =    85.63s Find the Target Application 'org.sketchain.chelate'
+    t =    85.68s Checking existence of `"NotificationShortLookView" Any`
+    t =    86.80s Checking `Expect predicate `isEnabled == 1` for object "option-features" Button`
+    t =    86.80s     Find the "option-features" Button
+    t =    87.23s Find the "option-features" Button
+    t =    87.87s Find the "option-features" Button
+    t =    88.18s Tap "option-features" Button
+    t =    88.18s     Wait for org.sketchain.chelate to idle
+    t =    88.19s     Find the "option-features" Button
+    t =    88.45s     Check for interrupting elements affecting "option-features" Button
+    t =    88.56s     Synthesize event
+    t =    88.88s     Wait for org.sketchain.chelate to idle
+    t =    89.19s Waiting 10.0s for "取消" Button to exist
+    t =    90.20s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    90.20s         Checking existence of `"取消" Button`
+    t =    91.60s Added attachment named '605-ct-option-features-dark'
+    t =    91.60s Waiting 5.0s for "取消" Button to exist
+    t =    92.65s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =    92.65s         Checking existence of `"取消" Button`
+    t =    92.77s Tap "取消" Button
+    t =    92.78s     Wait for org.sketchain.chelate to idle
+    t =    92.78s     Find the "取消" Button
+    t =    92.89s     Check for interrupting elements affecting "edit-cancel" Button
+    t =    93.08s     Synthesize event
+    t =    93.39s     Wait for org.sketchain.chelate to idle
+    t =    95.20s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =    95.20s     Checking existence of `"edit-cancel" Button`
+    t =    96.51s Waiting 5.0s for "option-entrypoint" Any to exist
+    t =    97.55s     Checking `Expect predicate `existsNoRetry == 1` for object "option-entrypoint" Any`
+    t =    97.55s         Checking existence of `"option-entrypoint" Any`
+    t =    97.82s Waiting 15.0s for "option-entrypoint" Any to exist
+    t =    98.85s     Checking `Expect predicate `existsNoRetry == 1` for object "option-entrypoint" Any`
+    t =    98.85s         Checking existence of `"option-entrypoint" Any`
+    t =    99.10s Find the Window (First Match)
+    t =    99.11s Find the "option-entrypoint" Any
+    t =    99.34s Find the "option-entrypoint" Button
+    t =    99.57s Find the "option-entrypoint" Button
+    t =    99.81s Find the Target Application 'org.sketchain.chelate'
+    t =    99.87s Checking existence of `"NotificationShortLookView" Any`
+    t =   100.98s Checking `Expect predicate `isEnabled == 1` for object "option-entrypoint" Button`
+    t =   100.98s     Find the "option-entrypoint" Button
+    t =   101.23s Find the "option-entrypoint" Button
+    t =   101.83s Find the "option-entrypoint" Button
+    t =   102.17s Tap "option-entrypoint" Button
+    t =   102.17s     Wait for org.sketchain.chelate to idle
+    t =   102.18s     Find the "option-entrypoint" Button
+    t =   102.50s     Check for interrupting elements affecting "option-entrypoint" Button
+    t =   102.63s     Synthesize event
+    t =   102.95s     Wait for org.sketchain.chelate to idle
+    t =   103.08s Waiting 10.0s for "取消" Button to exist
+    t =   104.11s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   104.12s         Checking existence of `"取消" Button`
+    t =   105.45s Added attachment named '606-ct-option-entrypoint-dark'
+    t =   105.45s Waiting 5.0s for "取消" Button to exist
+    t =   106.47s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   106.48s         Checking existence of `"取消" Button`
+    t =   106.60s Tap "取消" Button
+    t =   106.60s     Wait for org.sketchain.chelate to idle
+    t =   106.60s     Find the "取消" Button
+    t =   106.69s     Check for interrupting elements affecting "edit-cancel" Button
+    t =   106.82s     Synthesize event
+    t =   107.17s     Wait for org.sketchain.chelate to idle
+    t =   108.94s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =   108.94s     Checking existence of `"edit-cancel" Button`
+    t =   110.20s Waiting 5.0s for "option-env" Any to exist
+    t =   111.23s     Checking `Expect predicate `existsNoRetry == 1` for object "option-env" Any`
+    t =   111.23s         Checking existence of `"option-env" Any`
+    t =   111.56s Waiting 15.0s for "option-env" Any to exist
+    t =   112.58s     Checking `Expect predicate `existsNoRetry == 1` for object "option-env" Any`
+    t =   112.58s         Checking existence of `"option-env" Any`
+    t =   113.32s Find the Window (First Match)
+    t =   113.35s Find the "option-env" Any
+    t =   113.96s Find the "option-env" Button
+    t =   114.42s Find the "option-env" Button
+    t =   114.81s Find the Target Application 'org.sketchain.chelate'
+    t =   114.87s Press Target Application 'org.sketchain.chelate'[0.22, 0.62] for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.22, 0.38] with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   114.87s     Wait for org.sketchain.chelate to idle
+    t =   114.87s     Find the Target Application 'org.sketchain.chelate'
+    t =   114.94s     Check for interrupting elements affecting "Chelate" Application
+    t =   115.02s     Synthesize event
+    t =   115.02s         Find the Target Application 'org.sketchain.chelate'
+    t =   115.08s         Find the Target Application 'org.sketchain.chelate'
+    t =   115.14s         Find the Target Application 'org.sketchain.chelate'
+    t =   115.19s         Find the Target Application 'org.sketchain.chelate'
+    t =   115.24s         Find the Target Application 'org.sketchain.chelate'
+    t =   116.75s     Wait for org.sketchain.chelate to idle
+    t =   117.32s Find the "option-env" Button
+    t =   117.80s Find the "option-env" Button
+    t =   118.19s Find the Target Application 'org.sketchain.chelate'
+    t =   118.30s Checking existence of `"NotificationShortLookView" Any`
+    t =   119.52s Checking `Expect predicate `isEnabled == 1` for object "option-env" Button`
+    t =   119.52s     Find the "option-env" Button
+    t =   120.39s Find the "option-env" Button
+    t =   121.40s Find the "option-env" Button
+    t =   121.88s Tap "option-env" Button
+    t =   121.88s     Wait for org.sketchain.chelate to idle
+    t =   121.89s     Find the "option-env" Button
+    t =   122.38s     Check for interrupting elements affecting "option-env" Button
+    t =   122.58s     Synthesize event
+    t =   122.92s     Wait for org.sketchain.chelate to idle
+    t =   124.75s Added attachment named '607-ct-option-env-dark'
+    t =   124.75s Waiting 15.0s for "env-add" Any to exist
+    t =   125.80s     Checking `Expect predicate `existsNoRetry == 1` for object "env-add" Any`
+    t =   125.80s         Checking existence of `"env-add" Any`
+    t =   127.24s Checking existence of `"NotificationShortLookView" Any`
+    t =   128.52s Checking `Expect predicate `isEnabled == 1` for object "env-add" Any`
+    t =   128.52s     Find the "env-add" Any
+    t =   129.71s Find the "env-add" Button
+    t =   131.68s Find the "env-add" Button
+    t =   133.78s Tap "env-add" Button
+    t =   133.78s     Wait for org.sketchain.chelate to idle
+    t =   133.79s     Find the "env-add" Button
+    t =   136.56s     Check for interrupting elements affecting "env-add" Button
+    t =   137.02s     Synthesize event
+    t =   137.40s     Wait for org.sketchain.chelate to idle
+    t =   139.13s Added attachment named '608-ct-option-env-added-row-dark'
+    t =   139.13s Waiting 5.0s for "取消" Button to exist
+    t =   140.13s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   140.14s         Checking existence of `"取消" Button`
+    t =   140.32s Tap "取消" Button
+    t =   140.32s     Wait for org.sketchain.chelate to idle
+    t =   140.33s     Find the "取消" Button
+    t =   140.50s     Check for interrupting elements affecting "edit-cancel" Button
+    t =   140.71s     Synthesize event
+    t =   141.09s     Wait for org.sketchain.chelate to idle
+    t =   142.93s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =   142.93s     Checking existence of `"edit-cancel" Button`
+    t =   144.46s Waiting 5.0s for "option-hostname" Any to exist
+    t =   145.47s     Checking `Expect predicate `existsNoRetry == 1` for object "option-hostname" Any`
+    t =   145.47s         Checking existence of `"option-hostname" Any`
+    t =   146.50s Waiting 15.0s for "option-hostname" Any to exist
+    t =   147.51s     Checking `Expect predicate `existsNoRetry == 1` for object "option-hostname" Any`
+    t =   147.52s         Checking existence of `"option-hostname" Any`
+    t =   148.22s Find the Window (First Match)
+    t =   148.27s Find the "option-hostname" Any
+    t =   149.00s Find the "option-hostname" Button
+    t =   149.67s Find the "option-hostname" Button
+    t =   150.41s Find the Target Application 'org.sketchain.chelate'
+    t =   150.49s Checking existence of `"NotificationShortLookView" Any`
+    t =   151.71s Checking `Expect predicate `isEnabled == 1` for object "option-hostname" Button`
+    t =   151.72s     Find the "option-hostname" Button
+    t =   152.33s Find the "option-hostname" Button
+    t =   153.24s Find the "option-hostname" Button
+    t =   153.71s Tap "option-hostname" Button
+    t =   153.71s     Wait for org.sketchain.chelate to idle
+    t =   153.72s     Find the "option-hostname" Button
+    t =   154.23s     Check for interrupting elements affecting "option-hostname" Button
+    t =   154.40s     Synthesize event
+    t =   154.73s     Wait for org.sketchain.chelate to idle
+    t =   154.96s Waiting 10.0s for "取消" Button to exist
+    t =   156.01s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   156.01s         Checking existence of `"取消" Button`
+    t =   157.28s Added attachment named '609-ct-option-hostname-dark'
+    t =   157.28s Waiting 5.0s for "取消" Button to exist
+    t =   158.33s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   158.33s         Checking existence of `"取消" Button`
+    t =   158.44s Tap "取消" Button
+    t =   158.44s     Wait for org.sketchain.chelate to idle
+    t =   158.44s     Find the "取消" Button
+    t =   158.52s     Check for interrupting elements affecting "edit-cancel" Button
+    t =   158.66s     Synthesize event
+    t =   159.02s     Wait for org.sketchain.chelate to idle
+    t =   160.78s Checking `Expect predicate `exists == 0` for object "edit-cancel" Button`
+    t =   160.78s     Checking existence of `"edit-cancel" Button`
+    t =   162.05s Waiting 5.0s for "option-dns-domain" Any to exist
+    t =   163.05s     Checking `Expect predicate `existsNoRetry == 1` for object "option-dns-domain" Any`
+    t =   163.05s         Checking existence of `"option-dns-domain" Any`
+    t =   163.36s Waiting 15.0s for "option-dns-domain" Any to exist
+    t =   164.42s     Checking `Expect predicate `existsNoRetry == 1` for object "option-dns-domain" Any`
+    t =   164.42s         Checking existence of `"option-dns-domain" Any`
+    t =   164.73s Find the Window (First Match)
+    t =   164.74s Find the "option-dns-domain" Any
+    t =   165.16s Find the "option-dns-domain" Button
+    t =   165.57s Find the "option-dns-domain" Button
+    t =   166.12s Find the Target Application 'org.sketchain.chelate'
+    t =   166.18s Press Target Application 'org.sketchain.chelate'[0.22, 0.62] for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.22, 0.38] with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   166.18s     Wait for org.sketchain.chelate to idle
+    t =   166.19s     Find the Target Application 'org.sketchain.chelate'
+    t =   166.24s     Check for interrupting elements affecting "Chelate" Application
+    t =   166.32s     Synthesize event
+    t =   166.32s         Find the Target Application 'org.sketchain.chelate'
+    t =   166.41s         Find the Target Application 'org.sketchain.chelate'
+    t =   166.48s         Find the Target Application 'org.sketchain.chelate'
+    t =   166.53s         Find the Target Application 'org.sketchain.chelate'
+    t =   166.59s         Find the Target Application 'org.sketchain.chelate'
+    t =   168.10s     Wait for org.sketchain.chelate to idle
+    t =   168.62s Find the "option-dns-domain" Button
+    t =   169.23s Find the "option-dns-domain" Button
+    t =   169.86s Find the Target Application 'org.sketchain.chelate'
+    t =   169.95s Checking existence of `"NotificationShortLookView" Any`
+    t =   171.07s Checking `Expect predicate `isEnabled == 1` for object "option-dns-domain" Button`
+    t =   171.07s     Find the "option-dns-domain" Button
+    t =   171.49s Find the "option-dns-domain" Button
+    t =   172.34s Find the "option-dns-domain" Button
+    t =   172.70s Tap "option-dns-domain" Button
+    t =   172.70s     Wait for org.sketchain.chelate to idle
+    t =   172.70s     Find the "option-dns-domain" Button
+    t =   173.01s     Check for interrupting elements affecting "option-dns-domain" Button
+    t =   173.13s     Synthesize event
+    t =   173.44s     Wait for org.sketchain.chelate to idle
+    t =   174.85s Added attachment named '610-ct-option-dns-dark'
+    t =   174.85s Tap "dns-server-field" Any
+    t =   174.85s     Wait for org.sketchain.chelate to idle
+    t =   174.86s     Find the "dns-server-field" Any
+    t =   175.20s     Check for interrupting elements affecting "dns-server-field" TextField
+    t =   175.35s     Synthesize event
+    t =   175.66s     Wait for org.sketchain.chelate to idle
+    t =   179.79s Type '1.1.1.1, 9.9.9.9' into "dns-server-field" TextField
+    t =   179.79s     Wait for org.sketchain.chelate to idle
+    t =   180.63s     Find the "dns-server-field" TextField
+    t =   182.61s     Check for interrupting elements affecting "dns-server-field" TextField
+    t =   182.92s     Synthesize event
+    t =   183.40s     Wait for org.sketchain.chelate to idle
+    t =   185.00s Added attachment named '611-ct-option-dns-typed-dark'
+    t =   185.00s Waiting 15.0s for "edit-save" Any to exist
+    t =   186.05s     Checking `Expect predicate `existsNoRetry == 1` for object "edit-save" Any`
+    t =   186.05s         Checking existence of `"edit-save" Any`
+    t =   187.30s Checking existence of `"NotificationShortLookView" Any`
+    t =   188.53s Checking `Expect predicate `isEnabled == 1` for object "edit-save" Any`
+    t =   188.53s     Find the "edit-save" Any
+    t =   188.90s Find the "edit-save" Other
+    t =   189.73s Find the "edit-save" Other
+    t =   190.09s Tap "edit-save" Other
+    t =   190.09s     Wait for org.sketchain.chelate to idle
+    t =   190.09s     Find the "edit-save" Other
+    t =   190.42s     Check for interrupting elements affecting "edit-save" Other
+    t =   190.57s     Synthesize event
+    t =   190.90s     Wait for org.sketchain.chelate to idle
+    t =   194.71s Added attachment named '612-ct-options-after-dns-dark'
+    t =   194.71s Waiting 2.0s for "option-toggle-onboot" Any to exist
+    t =   195.73s     Checking `Expect predicate `existsNoRetry == 1` for object "option-toggle-onboot" Any`
+    t =   195.73s         Checking existence of `"option-toggle-onboot" Any`
+    t =   196.08s         Capturing element debug description
+    t =   196.71s     Checking `Expect predicate `existsNoRetry == 1` for object "option-toggle-onboot" Any`
+    t =   196.72s         Checking existence of `"option-toggle-onboot" Any`
+    t =   197.01s         Capturing element debug description
+    t =   197.01s     Checking existence of `"option-toggle-onboot" Any`
+    t =   197.43s Collecting debug information to assist test failure triage
+    t =   197.43s     Requesting snapshot of accessibility hierarchy for app with pid 53597
+    t =   197.52s Swipe down Target Application 'org.sketchain.chelate'
+    t =   197.52s     Wait for org.sketchain.chelate to idle
+    t =   197.52s     Find the Target Application 'org.sketchain.chelate'
+    t =   197.59s     Check for interrupting elements affecting "Chelate" Application
+    t =   197.65s     Synthesize event
+    t =   198.07s     Wait for org.sketchain.chelate to idle
+    t =   199.04s Waiting 2.0s for "option-toggle-onboot" Any to exist
+    t =   200.05s     Checking `Expect predicate `existsNoRetry == 1` for object "option-toggle-onboot" Any`
+    t =   200.05s         Checking existence of `"option-toggle-onboot" Any`
+    t =   200.30s Waiting 10.0s for "option-toggle-onboot" Any to exist
+    t =   201.32s     Checking `Expect predicate `existsNoRetry == 1` for object "option-toggle-onboot" Any`
+    t =   201.32s         Checking existence of `"option-toggle-onboot" Any`
+    t =   201.53s Tap "option-toggle-onboot" Any[0.92, 0.50]
+    t =   201.53s     Wait for org.sketchain.chelate to idle
+    t =   201.53s     Find the "option-toggle-onboot" Any
+    t =   201.79s     Check for interrupting elements affecting "option-toggle-onboot" Switch
+    t =   201.89s     Synthesize event
+    t =   201.90s         Find the "option-toggle-onboot" Switch
+    t =   202.26s         Find the "option-toggle-onboot" Switch
+    t =   202.48s         Find the "option-toggle-onboot" Switch
+    t =   202.99s     Wait for org.sketchain.chelate to idle
+    t =   205.54s Added attachment named '613-ct-options-after-onboot-dark'
+    t =   205.54s Swipe up Target Application 'org.sketchain.chelate'
+    t =   205.54s     Wait for org.sketchain.chelate to idle
+    t =   205.55s     Find the Target Application 'org.sketchain.chelate'
+    t =   205.62s     Check for interrupting elements affecting "Chelate" Application
+    t =   205.77s     Synthesize event
+    t =   206.21s     Wait for org.sketchain.chelate to idle
+    t =   208.74s Added attachment named '614-ct-options-bottom-dark'
+    t =   208.74s Waiting 5.0s for Button (Element at index 0) to exist
+    t =   209.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =   209.78s         Checking existence of `Button (Element at index 0)`
+    t =   209.90s Tap Button (Element at index 0)
+    t =   209.90s     Wait for org.sketchain.chelate to idle
+    t =   209.90s     Find the Button (Element at index 0)
+    t =   210.00s     Check for interrupting elements affecting "BackButton" Button
+    t =   210.11s     Synthesize event
+    t =   210.45s     Wait for org.sketchain.chelate to idle
+    t =   211.02s Waiting 5.0s for "guest-hardware" Any to exist
+    t =   212.07s     Checking `Expect predicate `existsNoRetry == 1` for object "guest-hardware" Any`
+    t =   212.07s         Checking existence of `"guest-hardware" Any`
+    t =   213.13s Waiting 15.0s for "guest-hardware" Any to exist
+    t =   214.14s     Checking `Expect predicate `existsNoRetry == 1` for object "guest-hardware" Any`
+    t =   214.14s         Checking existence of `"guest-hardware" Any`
+    t =   214.91s Find the Window (First Match)
+    t =   214.93s Find the "guest-hardware" Any
+    t =   215.93s Find the "guest-hardware" Button
+    t =   216.71s Find the "guest-hardware" Button
+    t =   217.27s Find the Target Application 'org.sketchain.chelate'
+    t =   217.35s Checking existence of `"NotificationShortLookView" Any`

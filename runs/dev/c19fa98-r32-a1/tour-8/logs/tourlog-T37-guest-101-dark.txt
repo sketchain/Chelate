@@ -1,0 +1,28 @@
+# guest-101 (dark, full tour)
+002 cell|| → no change · restore: in place · 6.9s
+003 cell||#1 → no change · restore: in place · 5.0s
+004 cell||#2 → no change · restore: in place · 3.9s
+005 cell||#3 → no change · restore: in place · 5.4s
+006 cell||#4 → no change · restore: in place · 13.9s
+007 cell||#5 → no change · restore: in place · 13.0s
+008 cell||#6 → no change · restore: in place · 4.1s
+009 button||启动 → opened "任务进度" · restore: swipe down · 25.9s
+010 cell||#7 → no change · restore: in place · 3.2s
+011 button|guest-charts|监控图表 → opened "监控" · restore: back · 11.0s
+012 button|guest-hardware|硬件 → opened "硬件" · restore: back · 7.6s
+013 button|guest-options|选项 → opened "选项" · restore: back · 7.6s
+014 button||防火墙 → opened "101 防火墙" · restore: back · 6.9s
+viewport 1
+  left untapped above: 配置@795-847; 快照@847-900
+016 button||配置 → opened "配置" · restore: back · 8.2s
+017 button||快照 → opened "快照" · restore: back · 8.4s
+018 button||任务历史 → opened "任务 · 101" · restore: back · 9.2s
+019 button|backup-now|立即备份 → no change · restore: in place · 4.7s
+020 button|notes-edit|编辑 → no change · restore: in place · 4.6s
+viewport 2
+022 button|guest-clone|克隆 → opened "克隆 win11-desktop" · restore: back · 83.8s
+023 button|guest-migrate|迁移 → opened "迁移 win11-desktop" · restore: back · 12.2s
+026 button|guest-template|转换为模板 → alert "转换为模板" [取消 | 转换为模板] · restore: swipe down · 19.4s
+027 button|guest-destroy|删除 → opened "删除 win11-desktop" · restore: back · 9.5s
+tapped 22 controls; disabled: 
+page time 343s

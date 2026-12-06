@@ -1,0 +1,18 @@
+# ct-wizard-1-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.4s
+003 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 10.9s
+004 button|wizard-step-1|2、模板 → wizard step changed · restore: in place · 2.9s
+  opt button||local
+006 button||存储、local → menu [local] · restore: in place · 7.3s
+  opt button||请选择
+  opt button||alpine-3.22-default_20250617_amd64.tar.xz
+  opt button||debian-13-standard_13.1-2_amd64.tar.zst
+010 button|ct-template|模板、请选择 → menu [请选择 | alpine-3.22-default_20250617_amd64.tar.xz | debian-13-standard_13.1-2_amd64.tar.zst] · restore: in place · 24.5s
+011 switch|| → no change · restore: in place · 9.4s
+012 button|wizard-back|上一步 → wizard step changed · restore: step bar · 17.7s
+013 button|wizard-next|下一步 → wizard step changed · restore: step bar · 17.9s
+014 button|wizard-step-2|磁盘 → wizard step changed · restore: step bar · 13.2s
+017 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 163.1s
+018 cell|| → no change · restore: in place · 2.3s
+tapped 11 controls; disabled: button|wizard-next|下一步; button|wizard-step-2|3、磁盘; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存
+page time 355s

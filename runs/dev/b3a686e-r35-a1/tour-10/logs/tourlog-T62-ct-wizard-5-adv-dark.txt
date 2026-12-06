@@ -1,0 +1,35 @@
+# ct-wizard-5-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.7s
+003 button|wizard-step-3|CPU → wizard step changed · restore: step bar · 9.3s
+004 button|wizard-step-4|内存 → wizard step changed · restore: step bar · 8.5s
+005 button|wizard-step-5|6、网络 → wizard step changed · restore: in place · 3.9s
+  opt button||vmbr0
+  opt button||vmbr1
+008 button||桥接、vmbr0 → menu [vmbr0 | vmbr1] · restore: in place · 18.7s
+009 switch|| → no change · restore: in place · 4.9s
+010 cell|| → no change · restore: in place · 3.9s
+011 button||静态 → no change · restore: in place · 4.6s
+012 button||DHCP → no change · restore: in place · 5.3s
+013 cell||#1 → no change · restore: in place · 5.3s
+014 button|wizard-back|上一步 → wizard step changed · restore: step bar · 16.4s
+015 button|wizard-next|下一步 → wizard step changed · restore: step bar · 11.1s
+016 button|wizard-step-6|DNS → wizard step changed · restore: step bar · 8.8s
+017 field||名称 → keyboard · restore: keyboard · 11.0s
+018 field||MAC 地址 → keyboard · restore: keyboard · 12.1s
+019 field||VLAN 标签 → keyboard · restore: keyboard · 10.2s
+viewport 1
+  left untapped above: 静态@771-803; DHCP@771-803; SLAAC@771-803
+021 button||静态#1 → no change · restore: in place · 4.4s
+022 button||DHCP#1 → no change · restore: in place · 4.9s
+023 button||SLAAC → no change · restore: in place · 5.0s
+024 cell||#2 → no change · restore: in place · 3.3s
+025 field||MTU → keyboard · restore: keyboard · 9.8s
+026 switch||#1 → no change · restore: in place · 4.6s
+027 field||速率限制 (MB/s) → keyboard · restore: keyboard · 10.7s
+030 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 159.1s
+031 field||IPv4/CIDR → keyboard · restore: keyboard · 8.5s
+032 field||网关 (IPv4) → keyboard · restore: keyboard · 9.7s
+033 field||IPv6/CIDR → keyboard · restore: keyboard · 7.6s
+034 field||网关 (IPv6) → keyboard · restore: keyboard · 7.6s
+tapped 28 controls; disabled: button|wizard-step-6|7、DNS; button|wizard-step-7|8、确认; field||IPv4/CIDR; field||IPv6/CIDR; field||网关 (IPv4); field||网关 (IPv6)
+page time 539s

@@ -1,0 +1,40 @@
+# ct-wizard-2-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.1s
+003 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 9.2s
+004 button|wizard-step-1|模板 → wizard step changed · restore: step bar · 6.3s
+005 button|wizard-step-2|3、磁盘 → wizard step changed · restore: in place · 2.4s
+006 cell|| → no change · restore: in place · 2.5s
+007 button||rootfs → no change · restore: in place · 2.5s
+008 button|wizard-add-mount|添加挂载点 → revealed 6 controls · restore: in place · 3.2s
+009 button||mp0 → no change · restore: in place · 2.4s
+010 switch|| → no change · restore: in place · 3.8s
+011 cell||#3 → no change · restore: in place · 2.7s
+012 cell||#1 → no change · restore: in place · 2.6s
+  opt button||local-zfs
+  opt button||nas
+015 button||存储、local-zfs → menu [local-zfs | nas] · restore: in place · 15.3s
+016 cell||#2 → no change · restore: in place · 2.8s
+017 button|wizard-back|上一步 → wizard step changed · restore: step bar · 6.2s
+018 field||挂载点 ID → keyboard · restore: keyboard · 7.0s
+019 field||磁盘大小 (GiB) → keyboard · restore: keyboard · 6.8s
+020 field||路径 → keyboard · restore: keyboard · 6.5s
+021 button||删除 → revealed 1 controls · restore: in place · 2.5s
+022 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.5s
+023 button|wizard-step-3|CPU → wizard step changed · restore: step bar · 5.5s
+026 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 84.4s
+  opt button||默认
+  opt button||已启用
+  opt button||已禁用
+030 button||ACLs、默认 → menu [默认 | 已启用 | 已禁用] · restore: in place · 25.0s
+031 switch||#1 → no change · restore: in place · 3.8s
+032 cell||#4 → no change · restore: in place · 2.7s
+viewport 1
+  left untapped above: @790-818; @843-871
+034 switch||#2 → no change · restore: in place · 4.0s
+035 switch||#3 → no change · restore: in place · 3.9s
+036 switch||#4 → no change · restore: in place · 4.1s
+037 switch||#5 → no change · restore: in place · 3.9s
+038 switch||#6 → revealed 1 controls · restore: in place · 4.0s
+viewport 2
+tapped 29 controls; disabled: button|wizard-next|下一步; button|wizard-step-3|4、CPU; button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; switch||
+page time 407s

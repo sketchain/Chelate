@@ -1,0 +1,5 @@
+# widget-gallery (light, base only)
+  ! step 1 "settings" did not arrive
+  ! retrying from a fresh launch
+viewport 0: 4 controls
+page time 191s

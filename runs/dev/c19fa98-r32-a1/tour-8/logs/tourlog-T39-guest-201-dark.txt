@@ -1,0 +1,28 @@
+# guest-201 (dark, full tour)
+002 cell|| → no change · restore: in place · 2.9s
+003 cell||#1 → no change · restore: in place · 2.5s
+004 cell||#2 → no change · restore: in place · 2.5s
+005 cell||#3 → no change · restore: in place · 2.6s
+006 cell||#4 → no change · restore: in place · 2.4s
+007 cell||#5 → no change · restore: in place · 2.3s
+008 cell||#6 → no change · restore: in place · 2.9s
+009 button||启动 → opened "任务进度" · restore: swipe down · 8.4s
+010 cell||#7 → no change · restore: in place · 2.6s
+011 button|guest-charts|监控图表 → opened "监控" · restore: back · 6.0s
+012 button|guest-hardware|资源 → opened "资源" · restore: back · 6.0s
+013 button|guest-options|选项 → opened "选项" · restore: back · 5.6s
+014 button||防火墙 → opened "201 防火墙" · restore: back · 6.4s
+viewport 1
+  left untapped above: 配置@801-853; 快照@853-906
+016 button||配置 → opened "配置" · restore: back · 5.4s
+017 button||快照 → opened "快照" · restore: back · 5.7s
+018 button||任务历史 → opened "任务 · 201" · restore: back · 5.0s
+019 button|backup-now|立即备份 → no change · restore: in place · 3.1s
+020 button|notes-edit|编辑 → no change · restore: in place · 3.0s
+viewport 2
+022 button|guest-clone|克隆 → opened "克隆 build-runner" · restore: back · 9.3s
+023 button|guest-migrate|迁移 → opened "迁移 build-runner" · restore: back · 7.3s
+026 button|guest-template|转换为模板 → alert "转换为模板" [取消 | 转换为模板] · restore: in place · 9.3s
+027 button|guest-destroy|删除 → opened "删除 build-runner" · restore: back · 7.9s
+tapped 22 controls; disabled: 
+page time 140s

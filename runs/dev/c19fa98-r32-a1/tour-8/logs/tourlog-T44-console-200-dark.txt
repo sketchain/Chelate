@@ -1,0 +1,39 @@
+# console-200 (dark, full tour)
+002 button||重新连接 → no change · restore: keyboard,keyboard,keyboard stays · 16.1s
+003 textview|| → no change · restore: keyboard stays · 2.5s
+004 button||重新连接#1 → no change · restore: keyboard stays · 2.7s
+005 button||esc → no change · restore: keyboard stays · 3.0s
+006 button||ctrl → no change · restore: keyboard stays · 2.6s
+007 button||跳至定位点 → no change · restore: keyboard stays · 2.8s
+008 button||~ → changed · restore: keyboard stays · 2.8s
+009 button||| → changed · restore: keyboard stays · 2.5s
+010 button||/ → no change · restore: keyboard stays · 2.8s
+011 button||- → changed · restore: keyboard stays · 2.6s
+012 button||向左 → no change · restore: keyboard stays · 2.7s
+013 button||向下 → no change · restore: keyboard stays · 2.7s
+014 button||向上 → no change · restore: keyboard stays · 2.9s
+015 button||向右 → no change · restore: keyboard stays · 2.7s
+016 button||hand.draw → no change · restore: keyboard stays · 2.6s
+017 button||隐藏键盘 → revealed 30 controls · restore: in place · 3.3s
+018 button||F1 → no change · restore: in place · 3.1s
+019 button||F2 → no change · restore: in place · 2.9s
+020 button||F3 → no change · restore: in place · 2.7s
+021 button||F4 → no change · restore: in place · 2.5s
+022 button||F5 → no change · restore: in place · 2.6s
+023 button||F6 → no change · restore: in place · 2.7s
+024 button||F7 → no change · restore: in place · 2.5s
+025 button||F8 → no change · restore: in place · 2.8s
+026 button||F9 → no change · restore: in place · 3.2s
+027 button||F10 → no change · restore: in place · 2.5s
+028 button||[ → no change · restore: in place · 2.4s
+029 button||] → no change · restore: in place · 2.4s
+030 button||{ → no change · restore: in place · 2.4s
+031 button||} → no change · restore: in place · 2.7s
+032 button||< → no change · restore: in place · 2.8s
+033 button||> → no change · restore: in place · 2.4s
+034 button||& → no change · restore: in place · 2.4s
+035 button||ins → no change · restore: in place · 2.5s
+036 button||home → no change · restore: in place · 2.4s
+037 button||pgup → no change · restore: in place · 2.7s
+tapped 36 controls; disabled: 
+page time 160s

@@ -1,0 +1,16 @@
+# about (dark, full tour)
+002 cell|| → no change · restore: in place · 2.0s
+003 cell||#1 → no change · restore: in place · 2.0s
+004 cell||#2 → no change · restore: in place · 1.9s
+005 cell||#3 → no change · restore: in place · 2.1s
+006 cell||#4 → no change · restore: in place · 2.1s
+007 cell||#5 → no change · restore: in place · 2.1s
+008 cell||#6 → no change · restore: in place · 2.0s
+009 cell||#7 → no change · restore: in place · 2.0s
+010 cell||#8 → no change · restore: in place · 1.9s
+011 cell||#9 → no change · restore: in place · 1.9s
+viewport 1
+  left untapped above: @830-894
+013 cell||#10 → no change · restore: in place · 2.3s
+tapped 11 controls; disabled: 
+page time 68s

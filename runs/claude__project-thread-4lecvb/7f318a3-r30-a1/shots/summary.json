@@ -1,0 +1,508 @@
+{
+ "branch": "claude/project-thread-4lecvb",
+ "sha": "7f318a3",
+ "shard": "shots",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47599502149",
+ "status": "passed",
+ "step_outcome": "success",
+ "error": null,
+ "tests": [
+  {
+   "suite": "App model",
+   "name": "serverConfigRoundTripAndTolerantDecoding()",
+   "result": "Passed",
+   "duration": "0.0091s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "storePersistsServers()",
+   "result": "Passed",
+   "duration": "0.0015s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "addEditDelete()",
+   "result": "Passed",
+   "duration": "0.034s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "keychainRoundTrip()",
+   "result": "Passed",
+   "duration": "0.016s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "errorMessagesAreHumanReadable()",
+   "result": "Passed",
+   "duration": "0.0062s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "buildInfoSummaryFormat()",
+   "result": "Passed",
+   "duration": "0.00031s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "mimeTypes()",
+   "result": "Passed",
+   "duration": "0.39s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "bundledNoVNC()",
+   "result": "Passed",
+   "duration": "0.003s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "byteFormattingUsesBinaryUnits()",
+   "result": "Passed",
+   "duration": "0.0012s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskProgressFromLog()",
+   "result": "Passed",
+   "duration": "0.0024s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "storageContentNames()",
+   "result": "Passed",
+   "duration": "0.00027s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskTypeNames()",
+   "result": "Passed",
+   "duration": "0.0003s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "deepLinkRoundTrip()",
+   "result": "Passed",
+   "duration": "0.0016s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "snapshotSummary()",
+   "result": "Passed",
+   "duration": "0.11s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "widgetTexts()",
+   "result": "Passed",
+   "duration": "0.007s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "accentGradient()",
+   "result": "Passed",
+   "duration": "0.00043s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "defaultsAndPersistence()",
+   "result": "Passed",
+   "duration": "0.0055s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "dangerousActionConfirmation()",
+   "result": "Passed",
+   "duration": "0.0027s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "launchSelectionAndDeepLinks()",
+   "result": "Passed",
+   "duration": "0.0087s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "forgetCertificateAndAddWithoutSelecting()",
+   "result": "Passed",
+   "duration": "0.58s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "exportIsRedacted()",
+   "result": "Passed",
+   "duration": "0.0042s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "rotation()",
+   "result": "Passed",
+   "duration": "38s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "flipsToTheFarSideOfTheRule()",
+   "result": "Passed",
+   "duration": "0.0013s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "movesDownWhenThePointIsHigh()",
+   "result": "Passed",
+   "duration": "0.00016s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "staysInsideThePlot()",
+   "result": "Passed",
+   "duration": "0.0005s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshots",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "37s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshotsDark",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "1m 34s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshots",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "3m 29s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshotsDark",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "5m 50s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshots",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "14s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshotsDark",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "16s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshots",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 30s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshotsDark",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 30s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testCTOptionsAndResources()",
+   "result": "Passed",
+   "duration": "40s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testVMHardware()",
+   "result": "Passed",
+   "duration": "36s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testVMOptions()",
+   "result": "Passed",
+   "duration": "35s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testCTOptionsAndResources()",
+   "result": "Passed",
+   "duration": "6m 42s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testVMHardware()",
+   "result": "Passed",
+   "duration": "7m 18s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testVMOptions()",
+   "result": "Passed",
+   "duration": "3m 6s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshots",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "41s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshotsDark",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "46s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshots",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "1m 51s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshotsDark",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "1m 47s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 19s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "53s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 29s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "58s",
+   "failures": []
+  }
+ ],
+ "screenshots": [
+  "00-home-dark-7f318a3.jpg",
+  "00-home-light-7f318a3.jpg",
+  "01-overview-dark-7f318a3.jpg",
+  "01-overview-light-7f318a3.jpg",
+  "02-node-detail-dark-7f318a3.jpg",
+  "02-node-detail-light-7f318a3.jpg",
+  "03-node-monitor-dark-7f318a3.jpg",
+  "03-node-monitor-light-7f318a3.jpg",
+  "04-node-monitor-selection-dark-7f318a3.jpg",
+  "04-node-monitor-selection-light-7f318a3.jpg",
+  "05-guest-detail-dark-7f318a3.jpg",
+  "05-guest-detail-light-7f318a3.jpg",
+  "06-storage-detail-dark-7f318a3.jpg",
+  "06-storage-detail-light-7f318a3.jpg",
+  "07-download-url-dark-7f318a3.jpg",
+  "07-download-url-light-7f318a3.jpg",
+  "08-templates-dark-7f318a3.jpg",
+  "08-templates-dialog-dark-7f318a3.jpg",
+  "08-templates-dialog-light-7f318a3.jpg",
+  "08-templates-light-7f318a3.jpg",
+  "09-tasks-dark-7f318a3.jpg",
+  "09-tasks-light-7f318a3.jpg",
+  "10-settings-dark-7f318a3.jpg",
+  "10-settings-light-7f318a3.jpg",
+  "11-server-settings-dark-7f318a3.jpg",
+  "11-server-settings-light-7f318a3.jpg",
+  "12-widget-gallery-dark-7f318a3.jpg",
+  "12-widget-gallery-light-7f318a3.jpg",
+  "13-vm-wizard-confirm-dark-7f318a3.jpg",
+  "13-vm-wizard-confirm-light-7f318a3.jpg",
+  "13-vm-wizard-disks-dark-7f318a3.jpg",
+  "13-vm-wizard-disks-light-7f318a3.jpg",
+  "13-vm-wizard-general-dark-7f318a3.jpg",
+  "13-vm-wizard-general-light-7f318a3.jpg",
+  "13-vm-wizard-os-dark-7f318a3.jpg",
+  "13-vm-wizard-os-light-7f318a3.jpg",
+  "13-vm-wizard-system-dark-7f318a3.jpg",
+  "13-vm-wizard-system-light-7f318a3.jpg",
+  "14-ct-wizard-confirm-dark-7f318a3.jpg",
+  "14-ct-wizard-confirm-light-7f318a3.jpg",
+  "14-ct-wizard-disks-dark-7f318a3.jpg",
+  "14-ct-wizard-disks-light-7f318a3.jpg",
+  "14-ct-wizard-general-dark-7f318a3.jpg",
+  "14-ct-wizard-general-light-7f318a3.jpg",
+  "14-ct-wizard-template-dark-7f318a3.jpg",
+  "14-ct-wizard-template-light-7f318a3.jpg",
+  "15-backups-dark-7f318a3.jpg",
+  "15-backups-light-7f318a3.jpg",
+  "16-backup-now-dark-7f318a3.jpg",
+  "16-backup-now-light-7f318a3.jpg",
+  "17-restore-dark-7f318a3.jpg",
+  "17-restore-light-7f318a3.jpg",
+  "18-clone-dark-7f318a3.jpg",
+  "18-clone-light-7f318a3.jpg",
+  "19-migrate-dark-7f318a3.jpg",
+  "19-migrate-light-7f318a3.jpg",
+  "20-destroy-dark-7f318a3.jpg",
+  "20-destroy-light-7f318a3.jpg",
+  "21-hardware-dark-7f318a3.jpg",
+  "21-hardware-light-7f318a3.jpg",
+  "22-syslog-dark-7f318a3.jpg",
+  "22-syslog-light-7f318a3.jpg",
+  "23-updates-dark-7f318a3.jpg",
+  "23-updates-light-7f318a3.jpg",
+  "24-datacenter-dark-7f318a3.jpg",
+  "24-datacenter-light-7f318a3.jpg",
+  "25-firewall-dark-7f318a3.jpg",
+  "25-firewall-light-7f318a3.jpg",
+  "601-ct-options-dark-7f318a3.jpg",
+  "601-ct-options-light-7f318a3.jpg",
+  "601-vm-hardware-dark-7f318a3.jpg",
+  "601-vm-hardware-light-7f318a3.jpg",
+  "601-vm-options-dark-7f318a3.jpg",
+  "601-vm-options-light-7f318a3.jpg",
+  "602-ct-option-startup-dark-7f318a3.jpg",
+  "602-ct-resources-light-7f318a3.jpg",
+  "602-vm-hw-processor-dark-7f318a3.jpg",
+  "602-vm-option-name-dark-7f318a3.jpg",
+  "603-ct-option-tty-dark-7f318a3.jpg",
+  "603-vm-hw-memory-dark-7f318a3.jpg",
+  "603-vm-option-startup-dark-7f318a3.jpg",
+  "604-ct-option-cmode-dark-7f318a3.jpg",
+  "604-vm-hw-bios-dark-7f318a3.jpg",
+  "604-vm-option-ostype-dark-7f318a3.jpg",
+  "605-ct-option-features-dark-7f318a3.jpg",
+  "605-vm-hw-display-dark-7f318a3.jpg",
+  "605-vm-option-boot-dark-7f318a3.jpg",
+  "606-ct-option-entrypoint-dark-7f318a3.jpg",
+  "606-vm-hw-machine-dark-7f318a3.jpg",
+  "606-vm-option-hotplug-dark-7f318a3.jpg",
+  "607-ct-option-env-dark-7f318a3.jpg",
+  "607-vm-hw-scsihw-dark-7f318a3.jpg",
+  "607-vm-option-localtime-dark-7f318a3.jpg",
+  "608-ct-option-env-added-row-dark-7f318a3.jpg",
+  "608-vm-hw-disk-menu-dark-7f318a3.jpg",
+  "608-vm-option-startdate-dark-7f318a3.jpg",
+  "609-ct-option-hostname-dark-7f318a3.jpg",
+  "609-vm-hw-disk-options-dark-7f318a3.jpg",
+  "609-vm-option-agent-dark-7f318a3.jpg",
+  "610-ct-option-dns-dark-7f318a3.jpg",
+  "610-vm-hw-disk-options-task-dark-7f318a3.jpg",
+  "610-vm-option-agent-off-dark-7f318a3.jpg",
+  "611-ct-option-dns-typed-dark-7f318a3.jpg",
+  "611-vm-hw-after-disk-options-dark-7f318a3.jpg",
+  "611-vm-options-after-agent-dark-7f318a3.jpg",
+  "612-ct-options-after-dns-dark-7f318a3.jpg",
+  "612-vm-hw-disk-resize-dark-7f318a3.jpg",
+  "612-vm-option-vmstate-dark-7f318a3.jpg",
+  "613-ct-options-after-onboot-dark-7f318a3.jpg",
+  "613-vm-hw-disk-move-dark-7f318a3.jpg",
+  "613-vm-options-after-protection-dark-7f318a3.jpg",
+  "614-ct-options-bottom-dark-7f318a3.jpg",
+  "614-vm-hw-cd-dark-7f318a3.jpg",
+  "614-vm-options-bottom-dark-7f318a3.jpg",
+  "615-ct-resources-dark-7f318a3.jpg",
+  "615-vm-hw-cd-eject-task-dark-7f318a3.jpg",
+  "616-ct-res-memory-dark-7f318a3.jpg",
+  "616-vm-hw-after-eject-dark-7f318a3.jpg",
+  "617-ct-res-cpu-dark-7f318a3.jpg",
+  "617-vm-hw-net-dark-7f318a3.jpg",
+  "618-ct-res-rootfs-menu-dark-7f318a3.jpg",
+  "618-vm-hw-after-net-dark-7f318a3.jpg",
+  "619-ct-res-rootfs-edit-dark-7f318a3.jpg",
+  "619-vm-hw-attach-dark-7f318a3.jpg",
+  "620-ct-res-mp-edit-dark-7f318a3.jpg",
+  "620-vm-hw-attach-task-dark-7f318a3.jpg",
+  "621-ct-res-mp-resize-dark-7f318a3.jpg",
+  "621-vm-hw-after-attach-dark-7f318a3.jpg",
+  "622-ct-res-mp-move-dark-7f318a3.jpg",
+  "622-vm-hw-add-menu-dark-7f318a3.jpg",
+  "623-ct-res-attach-dark-7f318a3.jpg",
+  "623-vm-hw-add-disk-dark-7f318a3.jpg",
+  "624-ct-res-after-attach-dark-7f318a3.jpg",
+  "624-vm-hw-add-disk-task-dark-7f318a3.jpg",
+  "625-ct-res-net-dark-7f318a3.jpg",
+  "625-vm-hw-after-add-disk-dark-7f318a3.jpg",
+  "626-ct-res-net-static-dark-7f318a3.jpg",
+  "626-vm-hw-add-cd-dark-7f318a3.jpg",
+  "627-ct-res-add-menu-dark-7f318a3.jpg",
+  "627-vm-hw-add-net-dark-7f318a3.jpg",
+  "628-ct-res-add-mount-dark-7f318a3.jpg",
+  "628-vm-hw-add-tpm-dark-7f318a3.jpg",
+  "629-ct-res-add-mount-filled-dark-7f318a3.jpg",
+  "629-vm-hw-add-usb-dark-7f318a3.jpg",
+  "630-ct-res-after-add-mount-dark-7f318a3.jpg",
+  "630-vm-hw-add-serial-dark-7f318a3.jpg",
+  "631-ct-res-add-net-dark-7f318a3.jpg",
+  "631-vm-hw-add-audio-dark-7f318a3.jpg",
+  "632-ct-res-after-add-net-dark-7f318a3.jpg",
+  "632-vm-hw-after-add-net-dark-7f318a3.jpg",
+  "633-ct-res-detach-alert-dark-7f318a3.jpg",
+  "633-vm-hw-remove-alert-dark-7f318a3.jpg",
+  "634-ct-res-detach-cancelled-dark-7f318a3.jpg",
+  "634-vm-hw-remove-cancelled-dark-7f318a3.jpg",
+  "635-ct-res-after-detach-dark-7f318a3.jpg",
+  "635-vm-hw-after-remove-dark-7f318a3.jpg",
+  "636-ct-res-bottom-dark-7f318a3.jpg",
+  "636-vm-hw-bottom-dark-7f318a3.jpg"
+ ],
+ "logs": [
+  "home-title-gap-dark.txt",
+  "home-title-gap-light.txt"
+ ],
+ "log_excerpts": [
+  "** TEST SUCCEEDED **"
+ ],
+ "tour_coverage": null
+}

@@ -1,0 +1,56 @@
+# syslog (dark, full tour)
+  opt button|clock.arrow.circlepath|最新记录
+  opt button|calendar|按时间范围…
+004 button|| → menu [最新记录 | 按时间范围…] · restore: close:取消 · 20.5s
+005 cell|| → no change · restore: in place · 2.1s
+006 cell||#1 → no change · restore: in place · 2.1s
+007 cell||#2 → no change · restore: in place · 2.1s
+008 cell||#3 → no change · restore: in place · 2.6s
+009 cell||#4 → no change · restore: in place · 2.7s
+010 cell||#5 → no change · restore: in place · 2.6s
+011 cell||#6 → no change · restore: in place · 2.1s
+012 cell||#7 → no change · restore: in place · 2.3s
+013 cell||#8 → no change · restore: in place · 2.4s
+014 cell||#9 → no change · restore: in place · 2.1s
+015 cell||#10 → no change · restore: in place · 2.0s
+016 cell||#11 → no change · restore: in place · 2.0s
+017 cell||#12 → no change · restore: in place · 2.2s
+018 cell||#13 → no change · restore: in place · 2.2s
+019 cell||#14 → no change · restore: in place · 2.4s
+020 cell||#15 → no change · restore: in place · 2.5s
+021 cell||#16 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 89.1s
+022 search||搜索关键词 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 92.6s
+viewport 1
+  left untapped above: @811-862; @862-896
+024 cell||#17 → no change · restore: in place · 2.4s
+025 cell||#18 → no change · restore: in place · 2.3s
+026 cell||#19 → no change · restore: in place · 2.2s
+viewport 2
+  left untapped above: @795-845; @845-880
+028 cell||#20 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 78.0s
+viewport 3
+  left untapped above: @813-847; @847-882
+030 menuitem||拷贝 → changed · restore: in place · 3.1s
+viewport 4
+  left untapped above: @813-847; @847-882
+viewport 5
+  left untapped above: @797-847; @847-881
+viewport 6
+  left untapped above: @815-865; @865-915
+viewport 7
+  left untapped above: @849-883
+second pass (fresh start)
+viewport 1
+viewport 2
+  left untapped above: @845-880
+viewport 3
+  left untapped above: @813-847; @847-882
+viewport 4
+  left untapped above: @797-847; @847-881
+viewport 5
+  left untapped above: @815-865; @865-915
+viewport 6
+  left untapped above: @849-883
+tapped 24 controls; disabled: 
+NOT COVERED: button||前进; button||返回
+page time 477s

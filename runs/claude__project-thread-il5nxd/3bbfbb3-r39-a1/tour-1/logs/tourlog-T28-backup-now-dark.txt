@@ -1,0 +1,43 @@
+# backup-now (dark, full tour)
+  ! step 3 "backup now" did not arrive
+  ! step 3 "backup now" did not arrive
+  ! retrying from a fresh launch
+002 button|backup-start|备份 → opened "任务进度" · restore: replay failed,relaunch · 272.9s
+  opt button||local
+  opt button||nas
+005 button||存储、local → menu [local | nas] · restore: in place · 18.2s
+  opt button||快照
+  opt button||挂起
+  opt button||停机
+009 button||模式、快照 → menu [快照 | 挂起 | 停机] · restore: in place · 24.6s
+010 switch|| → no change · restore: in place · 4.1s
+  opt button||无
+  opt button||LZO（快）
+  opt button||GZIP（好）
+  opt button||ZSTD（快且好）
+015 button||压缩、ZSTD（快且好） → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 33.0s
+  opt button||使用全局设置
+  opt button||使用 sendmail（旧版）
+  opt button||无
+019 button||通知、使用全局设置 → menu [使用全局设置 | 使用 sendmail（旧版） | 无] · restore: in place · 23.4s
+020 switch||#1 → revealed 4 controls · restore: in place · 4.3s
+021 cell||#2 → no change · restore: in place · 2.7s
+022 cell||#3 → no change · restore: in place · 3.5s
+023 cell||#4 → no change · restore: in place · 2.7s
+024 cell|| → no change · restore: in place · 2.7s
+025 cell||#1 → no change · restore: in place · 2.5s
+026 field|| → keyboard · restore: keyboard,keyboard,keyboard stays · 27.0s
+viewport 1
+  left untapped above: 听写@805-874; 听写@805-874; 下一个键盘@805-874
+viewport 2
+  left untapped above: @738-784; 听写@805-874; 听写@805-874; 下一个键盘@805-874
+029 cell||#5 → no change · restore: keyboard stays · 4.9s
+viewport 3
+  left untapped above: 听写@805-874; 听写@805-874; 下一个键盘@805-874
+031 button||取消 → opened "debian-web" · restore: replay from 3 · 39.4s
+pass under button||压缩 = ZSTD（快且好）, button||存储 = nas, button||模式 = 停机, button||通知 = 使用 sendmail（旧版）
+  ! step 3 "backup now" did not arrive
+  ! retrying from a fresh launch
+032 field||无 → keyboard · restore: keyboard stays · 3.3s
+tapped 16 controls; disabled: 
+page time 738s

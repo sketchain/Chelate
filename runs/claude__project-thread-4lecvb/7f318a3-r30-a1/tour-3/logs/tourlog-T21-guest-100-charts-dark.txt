@@ -1,0 +1,12 @@
+# guest-100-charts (dark, full tour)
+002 button||时 → no change · restore: in place · 3.4s
+003 button||天 → no change · restore: in place · 3.7s
+004 button||周 → no change · restore: in place · 3.1s
+005 button||月 → no change · restore: in place · 3.4s
+006 button||年 → no change · restore: in place · 4.0s
+007 cell|| → no change · restore: in place · 2.6s
+008 cell||#1 → no change · restore: in place · 2.5s
+009 cell||#2 → no change · restore: in place · 3.4s
+010 cell||#3 → no change · restore: in place · 2.9s
+tapped 9 controls; disabled: 
+page time 79s

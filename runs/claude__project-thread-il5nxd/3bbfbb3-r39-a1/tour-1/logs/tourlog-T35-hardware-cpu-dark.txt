@@ -1,0 +1,11 @@
+# hardware-cpu (dark, full tour)
+002 button|Decrement|核心, 减量 → changed · restore: in place · 3.1s
+003 button||保存 → opened "硬件" · restore: replay from 4 · 9.9s
+004 button|Increment|核心, 增量 → changed · restore: in place · 3.2s
+005 button|Decrement|CPU 插槽数, 减量 → no change · restore: in place · 3.4s
+006 button|Increment|CPU 插槽数, 增量 → changed · restore: in place · 3.8s
+007 cell|| → no change · restore: in place · 3.5s
+008 cell||#1 → no change · restore: in place · 3.3s
+009 button||取消 → opened "硬件" · restore: replay from 4 · 10.9s
+tapped 8 controls; disabled: button||保存
+page time 111s

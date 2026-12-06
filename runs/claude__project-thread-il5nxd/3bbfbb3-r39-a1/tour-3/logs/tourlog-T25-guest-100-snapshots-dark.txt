@@ -1,0 +1,13 @@
+# guest-100-snapshots (dark, full tour)
+002 button||创建快照 → opened "创建快照" · restore: close:取消 · 9.5s
+003 cell|| → no change · restore: in place · 2.4s
+004 cell||#1 → no change · restore: in place · 2.2s
+005 cell||#2 → no change · restore: in place · 2.1s
+extras: swipe snapshot-row
+  ! extras: swipe action 回滚 missing
+  ! extras: swipe action 删除 missing
+extras: long press snapshot-row
+extras: long press snapshot-row → 回滚到此快照
+extras: long press snapshot-row → 删除快照
+tapped 4 controls; disabled: 
+page time 167s

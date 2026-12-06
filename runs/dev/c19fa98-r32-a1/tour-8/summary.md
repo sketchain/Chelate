@@ -1,0 +1,24 @@
+# dev @ c19fa98 (tour-8): passed
+
+https://github.com/sketchain/Chelate/actions/runs/47613366341
+
+test step: `success` · tests: 4 · failed: 0 · screenshots: 202 · logs: 12
+
+## Tour coverage
+
+full-tour pages: 8 · page problems: 0 · controls not tapped on any page of this shard: 0
+
+## All tests
+
+| suite | test | result | time |
+| --- | --- | --- | --- |
+| TourOtherGuests | test1() | Passed | 11m |
+| TourOtherGuests | test2() | Passed | 4m 43s |
+| TourOtherGuests | test3() | Passed | 4m 59s |
+| TourOtherGuests | test4() | Passed | 4m 28s |
+
+## Log excerpts
+
+```
+** TEST SUCCEEDED **
+```

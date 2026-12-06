@@ -1,0 +1,5 @@
+# ct-wizard-4 (light, base only)
+  ! step 2 "open" did not arrive
+  ! retrying from a fresh launch
+viewport 0: 12 controls
+page time 261s

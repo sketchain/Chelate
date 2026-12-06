@@ -1,0 +1,14 @@
+{
+ "branch": "dev",
+ "sha": "c19fa98",
+ "shard": "tour-3",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47613366341",
+ "status": "error",
+ "step_outcome": "cancelled",
+ "error": "xcresulttool failed: Command ['xcrun', 'xcresulttool', 'get', 'test-results', 'tests', '--path', 'build/TestResults.xcresult', '--format', 'json'] returned non-zero exit status 64.",
+ "tests": [],
+ "screenshots": [],
+ "logs": [],
+ "log_excerpts": [],
+ "tour_coverage": null
+}

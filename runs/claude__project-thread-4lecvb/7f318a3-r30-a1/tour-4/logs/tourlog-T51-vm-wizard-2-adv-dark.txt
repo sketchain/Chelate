@@ -1,0 +1,64 @@
+# vm-wizard-2-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.7s
+003 button|wizard-step-0|常规 → wizard step changed · restore: step bar · 8.8s
+004 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 8.7s
+005 button|wizard-step-2|3、系统 → wizard step changed · restore: in place · 3.3s
+  opt button||默认
+  opt button||标准 VGA
+  opt button||VMware 兼容
+  opt button||SPICE
+  opt button||SPICE 双显示器
+  opt button||SPICE 三显示器
+  opt button||SPICE 四显示器
+  opt button||串行终端 0
+  opt button||串行终端 1
+  opt button||串行终端 2
+  opt button||串行终端 3
+  opt button||VirtIO-GPU
+018 button||显卡、默认 → menu [默认 | 标准 VGA | VMware 兼容 | SPICE | SPICE 双显示器 | SPICE 三显示器 | SPICE 四显示器 | 串行终端 0 | 串行终端 1 | 串行终端 2 | 串行终端 3 | VirtIO-GPU | VirGL GPU | 无] · restore: in place · 111.5s
+  opt button||默认 (i440fx)
+  opt button||q35
+021 button||机型、默认 (i440fx) → menu [默认 (i440fx) | q35] · restore: in place · 16.4s
+  opt button||默认 (LSI 53C895A)
+  opt button||LSI 53C895A
+  opt button||LSI 53C810
+  opt button||MegaRAID SAS 8708EM2
+  opt button||VirtIO SCSI
+  opt button||VirtIO SCSI single
+  opt button||VMware PVSCSI
+029 button||SCSI 控制器、VirtIO SCSI single → menu [默认 (LSI 53C895A) | LSI 53C895A | LSI 53C810 | MegaRAID SAS 8708EM2 | VirtIO SCSI | VirtIO SCSI single | VMware PVSCSI] · restore: in place · 60.0s
+030 switch|| → no change · restore: in place · 4.3s
+031 cell|| → no change · restore: in place · 3.0s
+  opt button||默认 (SeaBIOS)
+  opt button||SeaBIOS
+  opt button||OVMF (UEFI)
+035 button||BIOS、默认 (SeaBIOS) → menu [默认 (SeaBIOS) | SeaBIOS | OVMF (UEFI)] · restore: in place · 25.6s
+  opt button||local-zfs
+  opt button||nas
+038 button||EFI 存储、local-zfs → menu [local-zfs | nas] · restore: in place · 18.8s
+  opt button||原始磁盘映像 (raw)
+  opt button||QEMU 映像格式 (qcow2)
+  opt button||VMware 映像格式 (vmdk)
+042 button||格式、QEMU 映像格式 (qcow2) → menu [原始磁盘映像 (raw) | QEMU 映像格式 (qcow2) | VMware 映像格式 (vmdk)] · restore: in place · 26.8s
+043 switch||#2 → no change · restore: in place · 4.1s
+044 switch||#1 → changed · restore: in place · 4.2s
+045 button|wizard-back|上一步 → wizard step changed · restore: step bar · 6.6s
+046 button|wizard-next|下一步 → wizard step changed · restore: step bar · 8.4s
+047 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 9.5s
+050 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 64.5s
+pass under button||BIOS = OVMF (UEFI), button||SCSI 控制器 = VMware PVSCSI, button||显卡 = VirtIO-GPU, button||机型 = q35
+051 cell||#1 → no change · restore: in place · 3.0s
+viewport 1
+  left untapped above: @789-817
+053 switch||#3 → revealed 1 controls · restore: in place · 5.3s
+  opt button||local-zfs
+  opt button||nas
+056 button||TPM 存储、local-zfs → menu [local-zfs | nas] · restore: in place · 21.2s
+viewport 2
+  opt button||v1.2
+  opt button||v2.0
+  ! step 2 "open" did not arrive
+060 button||版本、v2.0 → menu [v1.2 | v2.0] · restore: replay failed,relaunch · 152.7s
+061 cell||#2 → no change · restore: in place · 2.9s
+tapped 23 controls; disabled: button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU; button|wizard-step-5|6、内存
+page time 786s

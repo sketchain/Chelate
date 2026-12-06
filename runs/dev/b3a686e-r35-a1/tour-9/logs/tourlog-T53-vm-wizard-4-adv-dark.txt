@@ -1,0 +1,48 @@
+# vm-wizard-4-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.0s
+003 button|Decrement|CPU 插槽数, 减量 → no change · restore: in place · 2.3s
+004 button|Increment|CPU 插槽数, 增量 → changed · restore: in place · 2.3s
+005 button|Decrement|核心, 减量 → no change · restore: in place · 2.2s
+006 button|Increment|核心, 增量 → changed · restore: in place · 2.3s
+  opt button||默认 (x86-64-v2-AES)
+  opt button||EPYC-Genoa · AMD
+  opt button||EPYC-Milan · AMD
+  opt button||Skylake-Server · Intel
+  opt button||kvm64 · QEMU
+  opt button||max · QEMU
+  opt button||x86-64-v2-AES · QEMU
+  opt button||x86-64-v3 · QEMU
+  opt button||x86-64-v4 · QEMU
+  opt button||host · Host
+017 button||类型、默认 (x86-64-v2-AES) → menu [默认 (x86-64-v2-AES) | EPYC-Genoa · AMD | EPYC-Milan · AMD | Skylake-Server · Intel | kvm64 · QEMU | max · QEMU | x86-64-v2-AES · QEMU | x86-64-v3 · QEMU | x86-64-v4 · QEMU | host · Host] · restore: in place · 71.4s
+018 button|wizard-step-2|系统 → wizard step changed · restore: step bar · 5.9s
+019 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar · 5.4s
+020 button|wizard-step-4|5、CPU → wizard step changed · restore: in place · 2.3s
+021 cell|| → no change · restore: in place · 2.2s
+022 button|wizard-back|上一步 → wizard step changed · restore: step bar · 6.0s
+023 button|wizard-next|下一步 → wizard step changed · restore: step bar · 5.7s
+024 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 5.7s
+027 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 66.1s
+028 switch|| → no change · restore: in place · 3.6s
+029 switch||#1 → revealed 3 controls · restore: in place · 3.8s
+030 button||默认 → no change · restore: in place · 3.1s
+031 button||启用 → no change · restore: in place · 3.5s
+032 button||默认#1 → no change · restore: in place · 3.2s
+033 button||启用#1 → no change · restore: in place · 3.3s
+034 button||默认#2 → no change · restore: in place · 3.1s
+035 button||启用#2 → no change · restore: in place · 3.4s
+036 button||默认#3 → no change · restore: in place · 3.4s
+037 button||启用#3 → no change · restore: in place · 3.9s
+038 field||CPU 权重 → keyboard · restore: keyboard · 14.2s
+viewport 1
+  left untapped above: 关闭@758-790; 默认@758-790; 启用@758-790
+040 cell||#1 → no change · restore: in place · 4.0s
+041 button||默认#4 → no change · restore: in place · 4.9s
+042 button||启用#4 → no change · restore: in place · 4.8s
+043 button||关闭 → no change · restore: in place · 4.0s
+044 button||关闭#1 → no change · restore: in place · 3.8s
+045 button||关闭#2 → no change · restore: in place · 4.1s
+046 button||关闭#3 → no change · restore: in place · 4.0s
+047 button||关闭#4 → no change · restore: in place · 3.5s
+tapped 33 controls; disabled: button|wizard-step-5|6、内存; button|wizard-step-6|7、网络; button|wizard-step-7|8、确认
+page time 390s

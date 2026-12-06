@@ -1,0 +1,40 @@
+# syslog (dark, full tour)
+  opt button|clock.arrow.circlepath|最新记录
+  opt button|calendar|按时间范围…
+004 button|| → menu [最新记录 | 按时间范围…] · restore: close:取消 · 16.0s
+005 cell|| → no change · restore: in place · 2.0s
+006 cell||#1 → no change · restore: in place · 1.9s
+007 cell||#2 → no change · restore: in place · 1.9s
+008 cell||#3 → no change · restore: in place · 1.9s
+009 cell||#4 → no change · restore: in place · 1.9s
+010 cell||#5 → no change · restore: in place · 1.9s
+011 cell||#6 → no change · restore: in place · 1.9s
+012 cell||#7 → no change · restore: in place · 1.9s
+013 cell||#8 → no change · restore: in place · 1.9s
+014 cell||#9 → no change · restore: in place · 1.9s
+015 cell||#10 → no change · restore: in place · 1.9s
+016 cell||#11 → no change · restore: in place · 1.9s
+017 cell||#12 → no change · restore: in place · 1.9s
+018 cell||#13 → no change · restore: in place · 1.9s
+019 cell||#14 → no change · restore: in place · 1.9s
+020 cell||#15 → no change · restore: in place · 1.9s
+021 cell||#16 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 58.9s
+022 search||搜索关键词 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 57.6s
+viewport 1
+  left untapped above: @811-862; @862-896
+024 cell||#17 → no change · restore: in place · 2.1s
+025 cell||#18 → no change · restore: in place · 2.0s
+026 cell||#19 → no change · restore: in place · 1.9s
+viewport 2
+  left untapped above: @795-845; @845-880
+028 cell||#20 → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 65.0s
+viewport 3
+  left untapped above: @813-847; @847-882
+viewport 4
+  left untapped above: @797-847; @847-881
+viewport 5
+  left untapped above: @815-865; @865-915
+viewport 6
+  left untapped above: @849-883
+tapped 23 controls; disabled: 
+page time 293s

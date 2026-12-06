@@ -1,0 +1,29 @@
+# vm-wizard-6-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 3.2s
+003 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar,step bar · 10.2s
+004 button|wizard-step-4|CPU → wizard step changed · restore: step bar · 5.9s
+005 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 5.7s
+006 button|wizard-step-6|7、网络 → wizard step changed · restore: in place · 2.8s
+007 switch|| → no change · restore: in place · 4.7s
+008 button|wizard-back|上一步 → wizard step changed · restore: step bar · 6.7s
+009 button|wizard-next|下一步 → wizard step changed · restore: step bar · 6.8s
+010 button|wizard-step-7|确认 → wizard step changed · restore: step bar · 6.5s
+013 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 86.7s
+014 cell|| → no change · restore: in place · 2.4s
+015 switch||#2 → no change · restore: in place · 3.4s
+  opt button||vmbr0
+  opt button||vmbr1
+018 button||桥接、vmbr0 → menu [vmbr0 | vmbr1] · restore: in place · 16.6s
+019 switch||#1 → no change · restore: in place · 4.4s
+  opt button||Intel E1000
+  opt button||Intel E1000E
+  opt button||VirtIO（半虚拟化）
+  opt button||Realtek RTL8139
+  opt button||VMware vmxnet3
+025 button||型号、VirtIO（半虚拟化） → menu [Intel E1000 | Intel E1000E | VirtIO（半虚拟化） | Realtek RTL8139 | VMware vmxnet3] · restore: in place · 43.3s
+026 field||VLAN 标签 → keyboard · restore: keyboard · 9.3s
+027 field||MAC 地址 → keyboard · restore: keyboard · 7.5s
+028 field||速率限制 (MB/s) → keyboard · restore: keyboard · 7.5s
+029 field||Multiqueue → keyboard · restore: keyboard · 8.5s
+tapped 19 controls; disabled: button|wizard-step-7|8、确认; button||型号、VirtIO（半虚拟化）; button||桥接、vmbr0; field||MAC 地址; field||MTU; field||VLAN 标签; switch||#1
+page time 361s

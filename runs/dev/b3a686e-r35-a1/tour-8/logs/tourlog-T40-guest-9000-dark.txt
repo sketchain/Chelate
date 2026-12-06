@@ -1,0 +1,27 @@
+# guest-9000 (dark, full tour)
+002 cell|| → no change · restore: in place · 2.2s
+003 cell||#1 → no change · restore: in place · 2.2s
+004 cell||#2 → no change · restore: in place · 2.1s
+005 cell||#3 → no change · restore: in place · 2.1s
+006 cell||#4 → no change · restore: in place · 2.2s
+007 cell||#5 → no change · restore: in place · 2.2s
+008 cell||#6 → no change · restore: in place · 2.1s
+009 button||启动 → opened "任务进度" · restore: swipe down · 7.5s
+010 cell||#7 → no change · restore: in place · 2.3s
+011 button|guest-charts|监控图表 → opened "监控" · restore: back · 5.3s
+012 button|guest-hardware|硬件 → opened "硬件" · restore: back · 5.7s
+013 button|guest-options|选项 → opened "选项" · restore: back · 5.7s
+014 button||防火墙 → opened "9000 防火墙" · restore: back · 5.0s
+viewport 1
+  left untapped above: 配置@795-847; 快照@847-900
+016 button||配置 → opened "配置" · restore: back · 5.3s
+017 button||快照 → opened "快照" · restore: back · 5.4s
+018 button||任务历史 → opened "任务 · 9000" · restore: back · 4.7s
+019 button|backup-now|立即备份 → no change · restore: in place · 3.1s
+020 button|notes-edit|编辑 → no change · restore: in place · 2.6s
+viewport 2
+022 button|guest-clone|克隆 → opened "克隆 tpl-debian-13" · restore: back · 8.1s
+023 button|guest-migrate|迁移 → opened "迁移 tpl-debian-13" · restore: back · 7.4s
+024 button|guest-destroy|删除 → opened "删除 tpl-debian-13" · restore: back · 6.9s
+tapped 21 controls; disabled: 
+page time 119s

@@ -1,0 +1,29 @@
+# upload (dark, full tour)
+002 cell|| → no change · restore: in place · 3.6s
+003 button|upload-pick|选择文件… → revealed 8 controls · restore: in place · 6.2s
+004 button|upload-pick|换一个文件… → no change · restore: in place · 4.3s
+005 cell||#2 → no change · restore: in place · 5.1s
+  opt button||ISO 镜像
+  opt button||CT 模板
+008 button|upload-content|内容类型、ISO 镜像 → menu [ISO 镜像 | CT 模板] · restore: in place · 24.8s
+009 cell||#3 → no change · restore: in place · 4.2s
+010 cell||#4 → no change · restore: in place · 3.9s
+  opt button||不校验
+  opt button||MD5
+  opt button||SHA1
+  opt button||SHA224
+  opt button||SHA256
+  opt button||SHA384
+  opt button||SHA512
+018 button|upload-checksum-algorithm|校验算法、不校验 → menu [不校验 | MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512] · restore: in place · 77.6s
+019 cell||#5 → no change · restore: in place · 5.1s
+020 cell||#1 → no change · restore: in place · 4.4s
+021 field|upload-filename|文件名 → keyboard · restore: keyboard · 15.3s
+022 field|upload-checksum|校验和 → keyboard · restore: keyboard,keyboard,keyboard stays · 31.3s
+viewport 1
+  left untapped above: @582-668; 听写@805-874; 听写@805-874; 下一个键盘@805-874
+  ! step 3 "upload" did not arrive
+024 field|upload-checksum| → no change · restore: replay failed,relaunch · 79.7s
+025 button|upload-cancel|取消 → opened "local" · restore: replay from 3 · 16.6s
+tapped 14 controls; disabled: button|upload-start|上传
+page time 337s

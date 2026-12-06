@@ -1,0 +1,20 @@
+# guest-100-cloudinit (dark, full tour)
+002 cell|| → no change · restore: in place · 3.3s
+003 button|cloudinit-user|用户、debian → opened "用户" · restore: close:取消 · 12.2s
+004 button|cloudinit-password|密码、********** → opened "密码" · restore: close:取消 · 13.6s
+005 cell||#1 → no change · restore: in place · 3.5s
+006 button|cloudinit-dns-domain|DNS 域、使用主机设置 → opened "DNS" · restore: close:取消 · 14.8s
+007 button|cloudinit-dns-server|DNS 服务器、使用主机设置 → opened "DNS" · restore: close:取消 · 18.5s
+008 cell||#2 → no change · restore: in place · 3.2s
+009 button|cloudinit-sshkeys|SSH 公钥、admin@macbook
+iphone → opened "SSH 公钥" · restore: back · 14.8s
+010 switch|| → no change · restore: in place · 4.6s
+011 cell||#3 → no change · restore: in place · 3.2s
+012 button|cloudinit-ipconfig0|ipconfig0（net0）、10.0.0.20/24，网关 10.0.0.1 · IPv6 SLAAC → opened "IP 配置（net0）" · restore: back · 14.0s
+viewport 1
+  left untapped above: @830-860
+014 cell||#4 → no change · restore: in place · 3.1s
+016 button|cloudinit-regenerate|重新生成镜像 → alert "已重新生成镜像" [好] · restore: in place · 7.0s
+017 cell||#5 → no change · restore: in place · 4.1s
+tapped 14 controls; disabled: 
+page time 188s

@@ -1,0 +1,7 @@
+# widget-gallery (dark, full tour)
+002 button||win11、42% → no change · restore: in place · 2.1s
+003 button||jellyfin、27% → no change · restore: in place · 2.1s
+004 button||debian-web、18% → no change · restore: in place · 2.0s
+005 button||home-assistant、5% → no change · restore: in place · 2.0s
+tapped 4 controls; disabled: 
+page time 46s

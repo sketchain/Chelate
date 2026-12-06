@@ -1,0 +1,3 @@
+# snapshot-create (light, base only)
+viewport 0: 6 controls
+page time 60s

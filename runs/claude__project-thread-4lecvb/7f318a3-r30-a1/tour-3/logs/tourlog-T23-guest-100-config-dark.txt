@@ -1,0 +1,22 @@
+# guest-100-config (dark, full tour)
+002 cell|| → no change · restore: in place · 2.7s
+003 cell||#1 → no change · restore: in place · 2.3s
+004 cell||#2 → no change · restore: in place · 2.2s
+005 cell||#3 → no change · restore: in place · 2.4s
+006 cell||#4 → no change · restore: in place · 2.1s
+007 cell||#5 → no change · restore: in place · 2.1s
+008 cell||#6 → no change · restore: in place · 2.0s
+009 cell||#7 → no change · restore: in place · 2.0s
+viewport 1
+  left untapped above: @794-861; @861-927
+011 cell||#8 → no change · restore: in place · 2.1s
+012 cell||#9 → no change · restore: in place · 2.1s
+013 cell||#10 → no change · restore: in place · 2.0s
+014 cell||#11 → no change · restore: in place · 2.1s
+viewport 2
+  left untapped above: @810-877
+viewport 3
+  left untapped above: @871-959
+viewport 4
+tapped 12 controls; disabled: 
+page time 81s

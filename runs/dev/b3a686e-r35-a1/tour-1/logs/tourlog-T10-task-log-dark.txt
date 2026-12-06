@@ -1,0 +1,12 @@
+# task-log (dark, full tour)
+002 cell|| → no change · restore: in place · 1.8s
+003 cell||#1 → no change · restore: in place · 1.7s
+004 cell||#2 → no change · restore: in place · 1.7s
+005 cell||#3 → no change · restore: in place · 1.7s
+006 cell||#4 → no change · restore: in place · 1.7s
+007 cell||#5 → no change · restore: in place · 1.7s
+008 cell||#6 → no change · restore: in place · 1.9s
+009 cell||#7 → no change · restore: in place · 1.8s
+010 cell||#8 → no change · restore: in place · 1.7s
+tapped 9 controls; disabled: 
+page time 37s

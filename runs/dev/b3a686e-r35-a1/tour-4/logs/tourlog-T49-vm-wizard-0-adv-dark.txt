@@ -1,0 +1,31 @@
+# vm-wizard-0-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.5s
+003 button|wizard-step-0|1、常规 → wizard step changed · restore: in place · 4.0s
+  opt button||pve
+  opt button||pve2
+006 button||节点、pve → menu [pve | pve2] · restore: in place · 23.9s
+007 switch|| → no change · restore: in place · 7.8s
+  opt button||无
+  opt button||lab
+  opt button||prod
+011 button||资源池、无 → menu [无 | lab | prod] · restore: in place · 83.2s
+012 button|wizard-next|下一步 → wizard step changed · restore: step bar · 7.7s
+013 button|wizard-step-1|操作系统 → wizard step changed · restore: step bar · 8.4s
+014 field||VM ID → keyboard · restore: keyboard · 9.9s
+015 field||名称 → keyboard · restore: keyboard · 9.0s
+018 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 45.2s
+019 cell|| → no change · restore: in place · 3.7s
+020 switch||#1 → no change · restore: in place · 5.0s
+021 field||启动/关机顺序 → keyboard · restore: keyboard · 8.8s
+022 cell||#1 → no change · restore: in place · 3.7s
+  opt button||默认（宿主架构）
+  opt button||x86 (64-bit)
+  opt button||ARM (64-bit)
+026 button||vCPU 架构、默认（宿主架构） → menu [默认（宿主架构） | x86 (64-bit) | ARM (64-bit)] · restore: in place · 29.3s
+027 field||启动延时 → keyboard · restore: keyboard · 9.0s
+028 button||web → changed · restore: in place · 4.3s
+029 field||关机超时 → keyboard · restore: keyboard · 11.4s
+030 button||windows → changed · restore: in place · 4.6s
+031 field||添加标签 → keyboard · restore: keyboard · 10.8s
+tapped 20 controls; disabled: button|wizard-back|上一步; button|wizard-step-1|2、操作系统; button|wizard-step-2|3、系统; button|wizard-step-3|4、磁盘; button|wizard-step-4|5、CPU; button||添加
+page time 363s
