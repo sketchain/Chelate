@@ -1,7 +1,8 @@
 import PVEKit
 import SwiftUI
 
-/// Storage overview: usage, download actions and the content list grouped by type (browse only).
+/// Storage overview: usage, upload and download actions, and the content list grouped by type.
+/// ISO images, templates, backups, snippets and import images can be deleted (centered alert).
 struct StorageDetailView: View {
     let connection: ServerConnection
     let node: String
@@ -9,6 +10,7 @@ struct StorageDetailView: View {
     @Environment(\.chelateAccent) private var accent
 
     enum ActiveSheet: Identifiable {
+        case upload
         case downloadURL
         case templates
         case restore(BackupVolume)
@@ -16,6 +18,7 @@ struct StorageDetailView: View {
 
         var id: String {
             switch self {
+            case .upload: return "upload"
             case .downloadURL: return "download"
             case .templates: return "templates"
             case .restore(let backup): return "restore-" + backup.volid
@@ -29,6 +32,8 @@ struct StorageDetailView: View {
     @State private var error: ActionError?
     @State private var loaded = false
     @State private var sheet: ActiveSheet?
+    @State private var deleteTarget: StorageContentItem?
+    @State private var message: String?
 
     private var aclPath: String { "/storage/\(storage)" }
 
@@ -44,6 +49,10 @@ struct StorageDetailView: View {
 
     private var downloadTypes: [StorageContentType] {
         StorageContentType.downloadable.filter { contentTypes.contains($0) }
+    }
+
+    private var uploadTypes: [StorageContentType] {
+        StorageUpload.uploadable.filter { contentTypes.contains($0) }
     }
 
     private var downloadRequirement: DownloadURLRequirement {
@@ -79,8 +88,11 @@ struct StorageDetailView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("storage-backup")
+                            .modifier(DeleteActions(item: item, delete: { deleteTarget = $0 }))
                         } else {
                             StorageContentRow(item: item)
+                                .accessibilityIdentifier("storage-item")
+                                .modifier(DeleteActions(item: item, delete: { deleteTarget = $0 }))
                         }
                     }
                 } header: {
@@ -100,8 +112,27 @@ struct StorageDetailView: View {
             }
             await load()
         }
+        .alert(
+            "删除内容",
+            isPresented: Binding(get: { deleteTarget != nil }, set: { if !$0 { deleteTarget = nil } }),
+            presenting: deleteTarget
+        ) { item in
+            Button("取消", role: .cancel) {}
+            Button("删除“\(item.fileName)”", role: .destructive) { Task { await delete(item) } }
+        } message: { item in
+            Text("“\(item.fileName)”将从存储 \(storage) 中永久删除，无法恢复。")
+        }
+        .alert("操作未完成", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button("好") {}
+        } message: {
+            Text(message ?? "")
+        }
         .sheet(item: $sheet) { sheet in
             switch sheet {
+            case .upload:
+                StorageUploadView(connection: connection, node: node, storage: storage, contentTypes: uploadTypes) { task in
+                    self.sheet = .task(task)
+                }
             case .downloadURL:
                 DownloadURLView(connection: connection, node: node, storage: storage, contentTypes: downloadTypes) { task in
                     self.sheet = .task(task)
@@ -172,6 +203,16 @@ struct StorageDetailView: View {
                     .tint(tint(fraction))
                 if !downloadTypes.isEmpty {
                     HStack(spacing: 12) {
+                        if !uploadTypes.isEmpty {
+                            Button {
+                                sheet = .upload
+                            } label: {
+                                Label("上传", systemImage: "arrow.up.circle")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .disabled(!canTemplates)
+                            .accessibilityIdentifier("storage-upload")
+                        }
                         Button {
                             sheet = .downloadURL
                         } label: {
@@ -180,26 +221,28 @@ struct StorageDetailView: View {
                         }
                         .disabled(!urlMissing.isEmpty)
                         .accessibilityIdentifier("storage-download-url")
-                        if contentTypes.contains(.vztmpl) {
-                            Button {
-                                sheet = .templates
-                            } label: {
-                                Label("官方模板", systemImage: "shippingbox")
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .disabled(!canTemplates)
-                            .accessibilityIdentifier("storage-templates")
-                        }
                     }
                     .buttonStyle(.bordered)
                     .labelStyle(.titleAndIcon)
                     .padding(.top, 4)
+                    if contentTypes.contains(.vztmpl) {
+                        Button {
+                            sheet = .templates
+                        } label: {
+                            Label("官方模板", systemImage: "shippingbox")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .labelStyle(.titleAndIcon)
+                        .disabled(!canTemplates)
+                        .accessibilityIdentifier("storage-templates")
+                    }
                     if !urlMissing.isEmpty {
                         NoPermissionLabel(text: "无法从 URL 下载：\(Self.describe(urlMissing))")
                             .accessibilityIdentifier("storage-download-url-permission")
                     }
-                    if contentTypes.contains(.vztmpl) && !canTemplates && urlMissing.isEmpty {
-                        NoPermissionLabel(text: "无法下载官方模板：缺少 \(aclPath) 上的 Datastore.AllocateTemplate")
+                    if !canTemplates && urlMissing.isEmpty {
+                        NoPermissionLabel(text: "无法上传或下载官方模板：缺少 \(aclPath) 上的 Datastore.AllocateTemplate")
                     }
                 }
             }
@@ -229,6 +272,28 @@ struct StorageDetailView: View {
         return accent
     }
 
+    private func delete(_ item: StorageContentItem) async {
+        let options = item.deleteRequirements
+        await connection.loadPermissions(paths: options.flatMap { $0.map(\.path) })
+        let missing = options.map { connection.missing($0) }
+        guard missing.contains(where: \.isEmpty) else {
+            message = String(localized: "无法删除：\(ServerConnection.describe(missing[0]))")
+            return
+        }
+        let result = await connection.run(.datastoreAllocate, on: aclPath) { client in
+            try await client.deleteContent(node: node, storage: storage, volid: item.volid)
+        }
+        switch result {
+        case .success(let upid):
+            if let upid {
+                sheet = .task(TrackedTask(upid: upid, title: String(localized: "删除 \(item.fileName)")))
+            }
+            await load()
+        case .failure(let failure):
+            message = failure.message
+        }
+    }
+
     private func load() async {
         let statusValue = await connection.run(.datastoreAudit, on: aclPath) { client in
             try await client.storageStatus(node: node, storage: storage)
@@ -246,6 +311,26 @@ struct StorageDetailView: View {
             error = failure
         }
         loaded = true
+    }
+}
+
+/// 「删除」 by swipe or long press, on the entries this page removes (never protected ones).
+private struct DeleteActions: ViewModifier {
+    let item: StorageContentItem
+    let delete: (StorageContentItem) -> Void
+
+    func body(content: Content) -> some View {
+        if item.isDeletableHere {
+            content
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button("删除", systemImage: "trash", role: .destructive) { delete(item) }
+                }
+                .contextMenu {
+                    Button("删除", systemImage: "trash", role: .destructive) { delete(item) }
+                }
+        } else {
+            content
+        }
     }
 }
 

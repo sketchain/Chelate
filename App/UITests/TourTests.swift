@@ -1220,6 +1220,7 @@ enum TourPages {
         page("guest-100", [home, overview, guest(100)], max: 120, budget: 900),
         page("guest-100-charts", [home, overview, guest(100), step("charts", .id("chart-cpu")) { $0.tapID("guest-charts") }]),
         page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-processor")) { $0.tapID("guest-hardware") }]),
+        page("guest-100-cloudinit", [home, overview, guest(100), step("cloudinit", .id("cloudinit-user")) { $0.tapID("guest-cloudinit") }]),
         page("guest-100-config", [home, overview, guest(100), step("config", .nav("配置")) { $0.tapButton("配置") }]),
         page("guest-100-snapshots", [home, overview, guest(100), step("snapshots", .nav("快照")) { $0.tapButton("快照") }]) { tour, page in
             tour.swipeActions("snapshot-row", page: page, items: ["回滚", "删除"])
@@ -1261,6 +1262,8 @@ enum TourPages {
     static let storage: [TourPage] = [
         page("storage-local", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") }]),
         page("storage-local-zfs", [home, overview, step("local-zfs", .nav("local-zfs")) { $0.tapID("storage-local-zfs") }]),
+        page("upload", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
+                        step("upload", .id("upload-pick")) { $0.tapID("storage-upload") }]),
         page("download-url", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
                               step("download", .id("download-url-field")) { $0.tapID("storage-download-url") }]),
         page("templates", [home, overview, step("local", .id("storage-download-url")) { $0.tapID("storage-local") },
