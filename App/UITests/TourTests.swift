@@ -51,6 +51,7 @@ struct TourControl {
     let frame: CGRect
     let enabled: Bool
     let label: String
+    var underNav = false        // a content row hidden under the front navigation bar
 }
 
 /// The parts of one accessibility snapshot the tour needs.
@@ -461,7 +462,7 @@ class TourTestCase: ScreenshotTestCase {
         var chrome: [CGRect] = []
         var overlays: [CGRect] = []
         var searchBars: [CGRect] = []
-        var leaves: [(XCUIElementSnapshot, Bool)] = []   // (element, inside alert)
+        var leaves: [(XCUIElementSnapshot, Bool, Bool)] = []   // (element, inside alert, inside a navigation bar)
         var fingerprint: [String] = []
 
         func isControl(_ type: XCUIElement.ElementType) -> Bool {
@@ -477,7 +478,7 @@ class TourTestCase: ScreenshotTestCase {
 
         // Returns whether the subtree holds a control.
         @discardableResult
-        func walk(_ node: XCUIElementSnapshot, inAlert: Bool, inKeyboard: Bool) -> Bool {
+        func walk(_ node: XCUIElementSnapshot, inAlert: Bool, inKeyboard: Bool, inNav: Bool = false) -> Bool {
             let type = node.elementType
             if type == .keyboard {
                 screen.hasKeyboard = true
@@ -494,13 +495,13 @@ class TourTestCase: ScreenshotTestCase {
             }
             var childHasControl = false
             for child in node.children {
-                if walk(child, inAlert: alert, inKeyboard: inKeyboard) { childHasControl = true }
+                if walk(child, inAlert: alert, inKeyboard: inKeyboard, inNav: inNav || type == .navigationBar) { childHasControl = true }
             }
             if type == .staticText, !node.label.isEmpty, fingerprint.count < 80 {
                 fingerprint.append("\(node.label)@\(Int(node.frame.minY))")
             }
             if isControl(type) {
-                if !childHasControl { leaves.append((node, alert)) }
+                if !childHasControl { leaves.append((node, alert, inNav)) }
                 return true
             }
             return childHasControl
@@ -526,7 +527,7 @@ class TourTestCase: ScreenshotTestCase {
         let editMenu = screen.hasKeyboard && leaves.contains { ["粘贴", "自动填充", "Paste", "AutoFill"].contains($0.0.label) }
         var counts: [String: Int] = [:]
         let windowArea = screen.window.width * screen.window.height
-        for (node, inAlert) in sorted {
+        for (node, inAlert, inNav) in sorted {
             let frame = node.frame
             guard frame.width > 1, frame.height > 1, frame.intersects(screen.window) else { continue }
             if node.identifier == "BackButton" { continue }
@@ -556,19 +557,31 @@ class TourTestCase: ScreenshotTestCase {
                     if clear.height >= 24 { tapFrame = clear } else { underSearch = true }
                 }
             }
+            // A content row scrolled under the front navigation bar: a tap there lands on the bar,
+            // so it is tapped in the part below it, or not at all (it is scrolled back into view).
+            // Bar items may not sit inside the bar in the tree, so only wide rows count.
+            let contentRow = !inNav && node.elementType != .searchField && frame.width > screen.window.width * 0.6
+            var underNav = false
+            if contentRow, !inAlert, screen.frontNavFrame.height > 0, tapFrame.minY < screen.frontNavFrame.maxY - 2,
+               tapFrame.maxY > screen.frontNavFrame.minY {
+                let below = CGRect(x: tapFrame.minX, y: screen.frontNavFrame.maxY + 2, width: tapFrame.width,
+                                   height: tapFrame.maxY - screen.frontNavFrame.maxY - 2)
+                if below.height >= 24 { tapFrame = below } else { underNav = true }
+            }
             let control = TourControl(key: key, slug: Self.slug(slugSource) + (ordinal == 0 ? "" : "\(ordinal + 1)"),
-                                      type: node.elementType, frame: tapFrame, enabled: node.isEnabled, label: label)
+                                      type: node.elementType, frame: tapFrame, enabled: node.isEnabled, label: label,
+                                      underNav: underNav)
             if inAlert {
                 if node.elementType == .button { screen.alertButtons.append(control) }
                 continue
             }
             if node.elementType == .button, ["取消", "Cancel", "关闭", "Close"].contains(label) { screen.pickerCancel = control }
             screen.allControls.append(control)
-            let inFrontNav = screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
+            let inFrontNav = !contentRow && screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
             let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
             let fits = tapFrame.minY >= top - 2 && tapFrame.maxY <= bottom + 2 && (isOverlay || tapFrame.maxY <= overlayTop + 2)
             let tall = tapFrame.height > (bottom - top) * 0.8 && tapFrame.midY > top && tapFrame.midY < bottom
-            if (inFrontNav || fits || tall) && !underSearch {
+            if (inFrontNav || fits || tall) && !underSearch && !underNav {
                 screen.controls.append(control)
             }
         }
@@ -675,6 +688,17 @@ class TourTestCase: ScreenshotTestCase {
         return capture().fingerprint != screen.fingerprint
     }
 
+    /// Drags the content down by about `distance` points, to bring back rows under the top bar.
+    func scrollUp(_ screen: TourScreen, by distance: CGFloat) {
+        let top = screen.frontNavFrame.height > 0 ? screen.frontNavFrame.maxY : screen.window.minY + 60
+        let x = screen.window.minX + screen.window.width * 0.22
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let from = origin.withOffset(CGVector(dx: x, dy: top + 40))
+        let to = origin.withOffset(CGVector(dx: x, dy: top + 40 + min(max(distance, 40), 300)))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.4)
+        pause(0.6)
+    }
+
     func reapplyScrolls() {
         guard scrolls > 0 else { return }
         for _ in 0..<scrolls { scrollDown(capture()) }
@@ -706,6 +730,7 @@ class TourTestCase: ScreenshotTestCase {
         var passes: [[String: String]]?
         var pickerCloses = 0
         var keyboardDismissedAt = -1
+        var navNudgedAt = -1        // viewport where rows under the navigation bar were scrolled back
         var passRounds = 0          // rounds of extra passes started
         var tappedAtPasses = 0      // `tapped` when the last round started
         seen = [:]
@@ -771,6 +796,14 @@ class TourTestCase: ScreenshotTestCase {
                 tapped += 1
                 previousKeys = Set(screen.allControls.map(\.key))
                 if handle(control, screen: screen, page: page, done: &done) { menus.insert(Self.menuKey(control)) }
+                continue
+            }
+            // Rows the last scroll pushed under the navigation bar: scroll back a little to tap them
+            // (only after scrolling, so a pull at the top cannot refresh the list or close a sheet).
+            if viewport > 0, navNudgedAt != viewport, let hidden = screen.allControls.first(where: { $0.underNav && $0.enabled && !done.contains($0.key) }) {
+                navNudgedAt = viewport
+                note("  scrolling back for \(hidden.label) under the navigation bar")
+                scrollUp(screen, by: screen.frontNavFrame.maxY - hidden.frame.minY + 24)
                 continue
             }
             // A keyboard kept up (see `keyboardStays`) hides the rows under it and stops scrolling.
