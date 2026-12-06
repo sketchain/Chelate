@@ -788,7 +788,7 @@ class TourTestCase: ScreenshotTestCase {
                 continue
             }
             // Controls seen but not tapped: a tap changed the page's state for good (a stepper, a
-            // deleted row), or they only show under another menu choice. One more pass from a fresh
+            // deleted row), or they only show under another menu choice. More passes from a fresh
             // start of the page, and one under each menu choice they were seen with.
             let missing = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
             // Another round of passes while the last one still tapped something new: a pass can
