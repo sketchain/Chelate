@@ -83,10 +83,10 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24) + text)
     }
 
-    private func finishTask(_ name: String) {
+    private func finishTask(_ name: String, timeout: TimeInterval = 15) {
         let done = app.buttons["完成"].firstMatch
         let background = app.buttons["后台运行"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 15) || background.exists, "task sheet did not open")
+        XCTAssertTrue(done.waitForExistence(timeout: timeout) || background.exists, "task sheet did not open")
         step(name)
         if done.exists { done.tap() } else { background.tap() }
         settle(1.5)
@@ -210,7 +210,8 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
             tap("upload-stop")
             step("upload-stop-alert")
             answer("继续上传")
-            finishTask("upload-task")
+            // The demo upload takes about 30 s.
+            finishTask("upload-task", timeout: 60)
             step("storage-after-upload")
 
             // Second upload: stop it, then discard.

@@ -25,8 +25,8 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
     private var removedVolumes: Set<String> = []
     private var uploadedVolumes: [String: [[String: Any]]] = [:]
 
-    /// Simulated `POST …/upload`: reports progress of a pretend 640 MiB file over about 6 s
-    /// (cancellable), then records the file and starts an `imgcopy` task like the server.
+    /// Simulated `POST …/upload`: reports progress of a pretend 640 MiB file over about 30 s
+    /// (cancellable; long enough for UI tests on a slow runner to stop it), then records the file and starts an `imgcopy` task like the server.
     func upload(_ request: URLRequest, fromFile file: URL, progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> (Data, HTTPURLResponse) {
         guard let url = request.url else { throw PVEError.invalidEndpoint }
         let text = (try? String(contentsOf: file, encoding: .isoLatin1)) ?? ""
@@ -35,11 +35,11 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         let name = text.range(of: #"filename="[^"]+""#, options: .regularExpression)
             .map { String(text[$0]).components(separatedBy: "\"")[1] } ?? "upload.iso"
         let total: Int64 = 671_088_640
-        let steps = 30
+        let steps = 75
         for step in 0...steps {
             if Task.isCancelled { throw PVEError.cancelled }
             progress(total * Int64(step) / Int64(steps), total)
-            if step < steps { try? await Task.sleep(for: .milliseconds(200)) }
+            if step < steps { try? await Task.sleep(for: .milliseconds(400)) }
         }
         if Task.isCancelled { throw PVEError.cancelled }
         var parts = url.path.split(separator: "/").map(String.init)
