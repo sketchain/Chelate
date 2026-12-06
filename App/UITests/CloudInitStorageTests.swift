@@ -133,8 +133,15 @@ class CloudInitStorageScreenshots: ScreenshotTestCase {
                 tap("cloudinit-ipconfig0")
                 let v4 = element("cloudinit-ipv4-mode")
                 XCTAssertTrue(v4.waitForExistence(timeout: 8))
+                waitUntilStill(v4)
                 v4.buttons["DHCP"].firstMatch.tap()
-                element("cloudinit-ipv6-mode").buttons["静态"].firstMatch.tap()
+                // Let the address rows leave before the next tap: on a slow runner the tap
+                // right after waited forever for the app to go idle.
+                settle(1.5)
+                let v6 = element("cloudinit-ipv6-mode")
+                waitUntilStill(v6)
+                v6.buttons["静态"].firstMatch.tap()
+                settle(1)
                 replaceText("cloudinit-ipv6", "2001:db8::20/64")
                 step("ci-ipconfig-edited")
                 save()
