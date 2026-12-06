@@ -394,11 +394,14 @@ struct HostnameEditor: View {
 
 struct DNSEditor: View {
     let model: GuestConfigModel
+    /// The VM 「Cloud-Init」 page: the values reach the guest with the next image, not a reboot.
+    var cloudInit = false
     @State private var searchdomain: String
     @State private var nameserver: String
 
-    init(model: GuestConfigModel, state: GuestConfigState) {
+    init(model: GuestConfigModel, state: GuestConfigState, cloudInit: Bool = false) {
         self.model = model
+        self.cloudInit = cloudInit
         _searchdomain = State(initialValue: state["searchdomain"] ?? "")
         _nameserver = State(initialValue: state["nameserver"] ?? "")
     }
@@ -435,7 +438,7 @@ struct DNSEditor: View {
                 } else if !serverValid {
                     Text("DNS 服务器需要是 IPv4 或 IPv6 地址，多个用空格或逗号分开。").foregroundStyle(.red)
                 } else {
-                    Text("示例：192.168.1.1, 192.168.1.2。留空使用主机设置。重启后生效。")
+                    Text(cloudInit ? "示例：192.168.1.1, 192.168.1.2。留空使用主机设置。重新生成镜像后生效。" : "示例：192.168.1.1, 192.168.1.2。留空使用主机设置。重启后生效。")
                 }
             }
         }
