@@ -2,7 +2,7 @@
 
 Chelate 是一个原生 iOS 版 [Proxmox VE](https://www.proxmox.com/) 客户端（SwiftUI），面向 PVE 9.x，所有请求直连 `https://<host>:<port>/api2/json`（默认端口 8006）。
 
-## 功能（v0.2）
+## 功能（v0.3）
 
 - 多服务器：增删改、切换；API Token 或账号密码（支持 TOTP / 恢复码二次验证、记住密码、ticket 自动续期）
 - 证书：先走系统信任，不受信任时展示 SHA-256 指纹由你确认并固定；指纹变化会明确报警。REST、WebSocket、WKWebView 共用同一套校验
@@ -18,6 +18,14 @@ Chelate 是一个原生 iOS 版 [Proxmox VE](https://www.proxmox.com/) 客户端
 - 403 视为“无权限”（置灰并提示），不当作故障；回到前台时 Shell / 控制台自动重连
 - 设置：服务器（编辑、查看 / 复制 / 忘记证书指纹、删除）、自动刷新间隔、图表默认时间范围、主题、五种强调色、Face ID 解锁（含多任务界面遮罩）、危险操作二次确认、导出脱敏日志
 - 小组件（小组件版）：小号、中号、锁屏圆形、锁屏长条，可选服务器和节点，约 15 分钟刷新，离线时显示缓存；点击进入节点 / guest 详情（`chelate://`）
+- 备份：guest 详情的「备份」区列出该 VMID 在所有备份存储上的备份（时间、大小、存储、模式）；「立即备份」字段对齐 WebUI（存储、模式、压缩、通知、备注模板、保护、清理、PBS 变更检测）；删除始终确认，受保护的备份不能删除
+- 恢复：从备份列表或存储详情进入；覆盖原 VMID（须停机，始终确认）或恢复成新机器（VMID 默认 `/cluster/nextid`），目标存储、恢复后启动、唯一、带宽限制、特权级别、实时恢复、覆盖设置等对齐 WebUI
+- 克隆、迁移（单节点集群时隐藏）、删除（须输入 VMID）、转换为模板（不可逆，始终确认）
+- 新建虚拟机 / 新建容器向导：完整复刻 WebUI 的各个页签和字段（含「高级」字段），字段清单见 `docs/create-wizard-fields.md`；入口在总览页右上角 ··· 菜单和节点详情
+- 备注：节点和 guest 的 description，查看时按 Markdown 渲染，编辑为纯文本
+- 硬件：处理器、内存修改，磁盘扩容（只能扩大，提交前确认新大小）；需要重启才生效的项标「重启后生效」
+- 节点：系统日志（journal，往上滑加载更早记录，关键词搜索，时间范围）、更新（可更新软件包、changelog、apt update、升级 Shell）
+- 数据中心：HA（仲裁、资源状态）、复制任务状态（只读）；数据中心 / 节点 / guest 三层防火墙开关和规则（只读），开启数据中心防火墙前始终警告
 - 接口层由 PVE 9.2 API schema 生成（全部 716 个接口的带类型请求），见 `Schema/README.md`
 
 ## 仓库结构
@@ -88,24 +96,29 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 
 ### 演示模式与截图
 
-启动参数 `-ChelateDemo` 打开演示模式：App 只显示一台内置的假服务器（节点 `pve`，运行中 / 已停止 / 模板三种状态的 VM 和 CT，`local` 和 `local-zfs` 两个存储，带 ARC 的 RRD 数据），所有 API 请求都由 `App/Sources/Demo` 里的 fixture 应答，不发网络请求，也不读写钥匙串和服务器列表。在 Xcode 里可以在 scheme 的 *Arguments Passed On Launch* 中加上它；再加 `-ChelateDemoChartSelection` 会在 CPU 图上预置一个选中点（用于截图浮层）。
+启动参数 `-ChelateDemo` 打开演示模式：App 只显示一台内置的假服务器（两个节点 `pve`、`pve2`，运行中 / 已停止 / 模板三种状态的 VM 和 CT，`local` 和 `local-zfs` 两个存储，带 ARC 的 RRD 数据），所有 API 请求都由 `App/Sources/Demo` 里的 fixture 应答，不发网络请求，也不读写钥匙串和服务器列表。在 Xcode 里可以在 scheme 的 *Arguments Passed On Launch* 中加上它；再加 `-ChelateDemoChartSelection` 会在 CPU 图上预置一个选中点（用于截图浮层）。
 
 演示模式下设置里多一个「小组件展示」页，用假数据按真实尺寸渲染四种小组件（以及小号的离线状态）；不会改动真实设置、App Group 和钥匙串。
 
-UI 测试 `ChelateUITests`（只在小组件版上跑）在演示模式下依次截取首页（并检查标题位置）、总览、节点详情、节点监控（含长按浮层）、guest 详情、存储详情、从 URL 下载表单、官方模板列表、任务列表、设置、服务器详情和小组件展示页，浅色、深色各一套，用 `XCTAttachment` 保存截图。这些测试只在手动触发 *Test widget variant* 时运行。
+UI 测试 `ChelateUITests`（只在小组件版上跑）在演示模式下依次截取首页（并检查标题位置）、总览、节点详情、节点监控（含长按浮层）、guest 详情、存储详情、从 URL 下载表单、官方模板列表、任务列表、设置、服务器详情、小组件展示页，以及新建虚拟机 / 新建容器向导的若干步骤和确认页、备份区、立即备份、恢复、克隆、迁移、删除确认、硬件、系统日志、更新、数据中心和防火墙，浅色、深色各一套，用 `XCTAttachment` 保存截图。push 到 `dev` 或 `claude/*` 分支时自动运行（也可手动触发 *Test widget variant*），结果推到 `ci-shots` 分支（见下）。
 
 ## CI 与产物
 
 | 触发 | Workflow | 内容 |
 | --- | --- | --- |
 | push 到 `dev`、所有 PR | `CI` | 三个 job 并行：Linux：生成器测试 + 检查生成代码是否最新 + PVEKit `swift build && swift test`；macOS 打包（标准版、小组件版各一个 job）：无签名 archive + 打包 ipa。不跑 XCTest |
-| 手动（Actions › *Test widget variant* › *Run workflow*，可选分支） | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试和截图 UI 测试，UI 测试按「页面 × 浅色/深色」拆成多个类在并行模拟器上跑），导出截图 |
+| push 到 `dev`、`claude/*`，或手动 | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试、截图 UI 测试和全按钮巡检）。分成 11 个并行 job（`shots` = 单元测试 + 截图测试，`tour-1`…`tour-10` = 巡检，向导每步一张长表单，按步骤拆在两组 job 里，分法见 `scripts/ci-plan.py`），每个 job 只用一台模拟器（同一台机器上开多个模拟器分身会启动超时）。各自导出截图，推送到 `ci-shots` 分支；每个巡检 job 的 summary.md 末尾列出「没点到的按钮」。修测试时可以只跑一部分：手动触发时填 `shards` / `only`，或在提交说明里写一行 `CI-Shards: tour-5 tour-10` / `CI-Only: ChelateUITests/TourCTWizard` |
 | push 到 `main`，或在 `main` 上手动运行 | `Release` | 按 `VERSION` 计算 `vX.Y.Z` → 两个变体构建、无签名 archive、打包 → 校验和 → release notes → 全部成功后才打 tag 并推送 → 创建 GitHub Release。不跑任何 XCTest；手动运行与 push 触发逻辑相同，已发布过的 commit 复用已有 tag |
 
 - **dev 构建**：在 Actions 对应运行的 *Artifacts* 中下载 `Chelate-dev-<short sha>-unsigned.ipa`（标准版）和 `Chelate-dev-<short sha>-widget-unsigned.ipa`（小组件版），保留 30 天。其 `CFBundleShortVersionString` 为最近一个已发布 tag 的版本（还没有 tag 时为 `0.0.0`）。
-- **截图**：手动运行 *Test widget variant* 后，该运行的 *Artifacts* 中的 `Chelate-screenshots-<short sha>`，内含 `01-overview-<short sha>.png` 等 PNG（保留 30 天，由 `scripts/export-screenshots.sh` 从 xcresult 导出）。
+- **截图（ci-shots 分支）**：每次测试运行开始时在孤儿分支 `ci-shots` 写入 `runs/<分支>/<short sha>-r<运行号>-a<重试号>/<分片>/STATUS = running`（分片 = job 名），结束后写入截图（`shots/*.jpg`，长边 1600 px）、测试文本日志（`logs/`）、`summary.md` / `summary.json`（每个测试的结果、失败原因、xcodebuild 日志摘录）和最终 `STATUS`（`passed` / `failed` / `error`）。`latest/<分支>` 指向该分支最近一次运行，`INDEX.md` 列出全部。分支只保留一个提交（强制推送），每个分支保留最近 2 次、总共 8 次运行。读取：`git fetch origin ci-shots && git checkout FETCH_HEAD -- runs latest INDEX.md`（或 `git show FETCH_HEAD:INDEX.md`）。若某个 macOS job 中途崩溃/超时没来得及发布，最后的 Linux job 会把该分片的 `STATUS` 标成 `error`。巡检每页最多点 5 分钟，超时的页记为问题，剩下的控件列进日志的 NOT COVERED。
+- **截图（Artifacts）**：*Test widget variant* 运行后，该运行的 *Artifacts* 中的 `Chelate-screenshots-<short sha>`，内含 `01-overview-<short sha>.png` 等 PNG（保留 30 天，由 `scripts/export-screenshots.sh` 从 xcresult 导出）。
 - **正式版**：在 GitHub Releases 下载 `Chelate-vX.Y.Z-unsigned.ipa`（标准版）或 `Chelate-vX.Y.Z-widget-unsigned.ipa`（小组件版），各附一份 `.sha256`；release notes 末尾写明两个包的区别。补丁号 = 同一「主.次」下已有 tag 的最大补丁号 + 1（没有则为 0）。tag 只在两个变体都构建、打包成功后才创建，构建失败不会留下 tag，也不会跳号；同一 commit 重跑时复用已有 tag；要升主/次版本，修改 `VERSION`。
 - 所有构建的 `CFBundleVersion` 为当前 commit 的 `git rev-list --count HEAD`（dev 与正式版同一计数，随提交单调递增，main 上的正式版不会比之前的 dev 包小）；Info.plist 中额外写入 `ChelateGitCommit`（short sha）和 `ChelateChannel`（`dev` / `release`），“设置 › 关于”显示「版本 (build) · 渠道 · commit」。
+
+### 界面规则
+
+见 [`docs/ui-guidelines.md`](docs/ui-guidelines.md)。要点：确认类交互（放弃、删除、回滚、电源操作、开启防火墙等）一律用居中的 `.alert`，不用锚在按钮上的 `.confirmationDialog`。
 
 ### 分支约定
 

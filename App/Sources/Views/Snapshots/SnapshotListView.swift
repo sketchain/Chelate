@@ -34,6 +34,7 @@ struct SnapshotListView: View {
             Section {
                 ForEach(snapshots) { snapshot in
                     SnapshotRow(snapshot: snapshot, isCurrentParent: snapshot.name == currentParent)
+                        .accessibilityIdentifier("snapshot-row")
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button("删除", systemImage: "trash", role: .destructive) { deleteTarget = snapshot }
                                 .disabled(!canSnapshot)
@@ -81,12 +82,12 @@ struct SnapshotListView: View {
                 }
             }
         }
-        .confirmationDialog(
+        .alert(
             "回滚快照",
             isPresented: Binding(get: { rollbackTarget != nil }, set: { if !$0 { rollbackTarget = nil } }),
-            titleVisibility: .visible,
             presenting: rollbackTarget
         ) { snapshot in
+            Button("取消", role: .cancel) {}
             Button("回滚到“\(snapshot.name)”", role: .destructive) {
                 Task {
                     await run(.vmSnapshotRollback, title: String(localized: "回滚到 \(snapshot.name)")) { client in
@@ -97,12 +98,12 @@ struct SnapshotListView: View {
         } message: { snapshot in
             Text("当前状态将被快照“\(snapshot.name)”覆盖，此后的所有改动都会丢失，且无法撤销。")
         }
-        .confirmationDialog(
+        .alert(
             "删除快照",
             isPresented: Binding(get: { deleteTarget != nil }, set: { if !$0 { deleteTarget = nil } }),
-            titleVisibility: .visible,
             presenting: deleteTarget
         ) { snapshot in
+            Button("取消", role: .cancel) {}
             Button("删除“\(snapshot.name)”", role: .destructive) {
                 Task {
                     await run(.vmSnapshot, title: String(localized: "删除快照 \(snapshot.name)")) { client in
