@@ -65,6 +65,9 @@ struct TourScreen {
     var frontNavFrame: CGRect = .zero
     var window: CGRect = .zero
     var fingerprint = ""
+    /// The system file picker (Files' document browser) is up: not the app's, closed unexplored.
+    var documentPicker = false
+    var pickerCancel: TourControl?
     var hasAlert: Bool { !alertButtons.isEmpty || !alertTitle.isEmpty }
 }
 
@@ -191,8 +194,13 @@ class TourTestCase: ScreenshotTestCase {
     /// Fresh launch and every navigation step of the page.
     @discardableResult
     func reach(_ page: TourPage) -> Bool {
-        freshLaunch()
-        return replay(page, from: 0)
+        // A cold launch on the hosted simulator now and then misses its first taps: one retry.
+        for attempt in 0..<2 {
+            freshLaunch()
+            if replay(page, from: 0) { return true }
+            if attempt == 0 { note("  ! retrying from a fresh launch") }
+        }
+        return false
     }
 
     func replay(_ page: TourPage, from start: Int) -> Bool {
@@ -349,6 +357,17 @@ class TourTestCase: ScreenshotTestCase {
         return "\(parts[0])|\(parts[1])|\(name)"
     }
 
+    /// Tour order within a viewport: 0 the rest, 1 text fields (a keyboard that stays up covers
+    /// the controls below its field), 2 deletes (they take the row's fields with them), 3 closes
+    /// the page. A terminal's text view stays 0: its keys only show while it has the keyboard.
+    static func rank(_ control: TourControl) -> Int {
+        if control.type == .button, ["完成", "取消", "关闭", "Done", "Cancel", "Close"].contains(control.label) { return 3 }
+        if [.textField, .secureTextField].contains(control.type) { return 1 }
+        let id = control.key.split(separator: "|", omittingEmptySubsequences: false).dropFirst().first.map(String.init) ?? ""
+        if ["删除", "移除", "清除", "Delete", "Remove", "Clear"].contains(control.label) || id.contains("remove") || id.contains("delete") { return 2 }
+        return 0
+    }
+
     /// Opens the menu `menu` (a `menuKey`) on the page and picks `option` in it.
     func applyMenu(_ menu: String, _ option: String) {
         for _ in 0..<8 {
@@ -441,6 +460,7 @@ class TourTestCase: ScreenshotTestCase {
         var navBars: [XCUIElementSnapshot] = []
         var chrome: [CGRect] = []
         var overlays: [CGRect] = []
+        var searchBars: [CGRect] = []
         var leaves: [(XCUIElementSnapshot, Bool)] = []   // (element, inside alert)
         var fingerprint: [String] = []
 
@@ -466,6 +486,7 @@ class TourTestCase: ScreenshotTestCase {
             }
             if type == .navigationBar { navBars.append(node) }
             if type == .toolbar || type == .tabBar { chrome.append(node.frame) }
+            if type == .searchField { searchBars.append(node.frame) }
             if ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier) { overlays.append(node.frame) }
             let alert = inAlert || type == .alert
             if type == .alert && screen.alertTitle.isEmpty {
@@ -499,6 +520,10 @@ class TourTestCase: ScreenshotTestCase {
 
         // Duplicate keys get an ordinal in reading order.
         let sorted = leaves.sorted { ($0.0.frame.minY, $0.0.frame.minX) < ($1.0.frame.minY, $1.0.frame.minX) }
+        // The system edit menu over a focused field (paste, autofill, its page arrows) is not the app's.
+        let editMenuItems: Set<String> = ["粘贴", "自动填充", "拷贝", "剪切", "全选", "选择", "前进", "返回",
+                                          "Paste", "AutoFill", "Copy", "Cut", "Select All", "Select", "Forward", "Back"]
+        let editMenu = screen.hasKeyboard && leaves.contains { ["粘贴", "自动填充", "Paste", "AutoFill"].contains($0.0.label) }
         var counts: [String: Int] = [:]
         let windowArea = screen.window.width * screen.window.height
         for (node, inAlert) in sorted {
@@ -507,27 +532,49 @@ class TourTestCase: ScreenshotTestCase {
             if node.identifier == "BackButton" { continue }
             if frame.width * frame.height > windowArea * 0.5 { continue }
             let label = node.label.isEmpty ? (node.placeholderValue ?? node.title) : node.label
-            // Candidates of the system Chinese keyboard ("一, 一二三的一") are not the app's.
-            if node.elementType == .cell, !node.identifier.isEmpty, label.hasPrefix(node.identifier + ", ") { continue }
+            if editMenu, node.elementType == .button, node.identifier.isEmpty, editMenuItems.contains(label) { continue }
+            // Candidates of the system Chinese keyboard ("一, 一二三的一", and punctuation such as
+            // "！" whose label is its identifier) are not the app's.
+            if node.elementType == .cell, !node.identifier.isEmpty,
+               label.hasPrefix(node.identifier + ", ") || (screen.hasKeyboard && label == node.identifier) { continue }
+            // The system file picker and share sheet are not the app's: they are closed unexplored.
+            if node.identifier.hasPrefix("DOC.") || ["shareCell", "actionGroupCell"].contains(node.identifier) { screen.documentPicker = true }
             let base = "\(Self.typeName(node.elementType))|\(node.identifier)|\(Self.keyLabel(label, identifier: node.identifier))"
             let ordinal = counts[base, default: 0]
             counts[base] = ordinal + 1
             let key = ordinal == 0 ? base : "\(base)#\(ordinal)"
             let slugSource = !node.identifier.isEmpty ? node.identifier : (label.isEmpty ? Self.typeName(node.elementType) : label)
+            // A row partly under a floating search bar: a tap at its centre lands on the search
+            // field, so it is tapped in the part clear of the bar, or not at all if too little shows.
+            var tapFrame = frame
+            var underSearch = false
+            if node.elementType != .searchField {
+                for bar in searchBars where bar.width > 0 && bar.insetBy(dx: 0, dy: 2).intersects(frame) && !bar.contains(frame) {
+                    let below = CGRect(x: frame.minX, y: bar.maxY + 2, width: frame.width, height: frame.maxY - bar.maxY - 2)
+                    let above = CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: bar.minY - 2 - frame.minY)
+                    let clear = below.height >= above.height ? below : above
+                    if clear.height >= 24 { tapFrame = clear } else { underSearch = true }
+                }
+            }
             let control = TourControl(key: key, slug: Self.slug(slugSource) + (ordinal == 0 ? "" : "\(ordinal + 1)"),
-                                      type: node.elementType, frame: frame, enabled: node.isEnabled, label: label)
+                                      type: node.elementType, frame: tapFrame, enabled: node.isEnabled, label: label)
             if inAlert {
                 if node.elementType == .button { screen.alertButtons.append(control) }
                 continue
             }
+            if node.elementType == .button, ["取消", "Cancel", "关闭", "Close"].contains(label) { screen.pickerCancel = control }
             screen.allControls.append(control)
             let inFrontNav = screen.frontNavFrame.height > 0 && screen.frontNavFrame.contains(CGPoint(x: frame.midX, y: frame.midY))
             let isOverlay = ["wizard-back", "wizard-next", "wizard-create"].contains(node.identifier)
-            let fits = frame.minY >= top - 2 && frame.maxY <= bottom + 2 && (isOverlay || frame.maxY <= overlayTop + 2)
-            let tall = frame.height > (bottom - top) * 0.8 && frame.midY > top && frame.midY < bottom
-            if inFrontNav || fits || tall {
+            let fits = tapFrame.minY >= top - 2 && tapFrame.maxY <= bottom + 2 && (isOverlay || tapFrame.maxY <= overlayTop + 2)
+            let tall = tapFrame.height > (bottom - top) * 0.8 && tapFrame.midY > top && tapFrame.midY < bottom
+            if (inFrontNav || fits || tall) && !underSearch {
                 screen.controls.append(control)
             }
+        }
+        if screen.documentPicker {
+            screen.controls = []
+            screen.allControls = []
         }
         return screen
     }
@@ -657,6 +704,10 @@ class TourTestCase: ScreenshotTestCase {
         var tapped = 0
         var viewport = 0
         var passes: [[String: String]]?
+        var pickerCloses = 0
+        var keyboardDismissedAt = -1
+        var passRounds = 0          // rounds of extra passes started
+        var tappedAtPasses = 0      // `tapped` when the last round started
         seen = [:]
         recipes = [:]
         let budget = page.budget ?? pageBudget
@@ -686,8 +737,32 @@ class TourTestCase: ScreenshotTestCase {
             for control in screen.controls where !done.contains(control.key) && menus.contains(Self.menuKey(control)) {
                 done.insert(control.key)
             }
+            if screen.documentPicker {
+                pickerCloses += 1
+                note("  system sheet: closed unexplored")
+                if pickerCloses > 3 { break pageLoop }
+                if let cancel = screen.pickerCancel { tapAt(cancel) } else { swipeSheetDown(screen) }
+                pause(1.2)
+                continue
+            }
+            // Not-yet-tapped controls on screen that the viewport filter left out (for the log).
+            let shown = Set(screen.controls.map(\.key))
+            let leftBehind = screen.allControls
+                .filter { !done.contains($0.key) && !shown.contains($0.key) && $0.frame.intersects(screen.window) }
+                .prefix(4).map { "\($0.label)@\(Int($0.frame.minY))-\(Int($0.frame.maxY))" }.joined(separator: "; ")
+            // Buttons that close the page come last, after scrolling, and buttons that delete
+            // come after the rest of their viewport: either takes the other controls away.
             let open = screen.controls.filter { $0.enabled && !done.contains($0.key) }
-            if let control = open.first(where: { priority.contains($0.key) }) ?? open.first {
+                .enumerated().sorted { (Self.rank($0.element), $0.offset) < (Self.rank($1.element), $1.offset) }.map(\.element)
+            if let first = open.first, Self.rank(first) == 3, viewport < 14, scrollDown(screen) {
+                viewport += 1
+                scrolls += 1
+                shot("v\(viewport)-base")
+                note("viewport \(viewport)")
+                if !leftBehind.isEmpty { note("  left untapped above: \(leftBehind)") }
+                continue
+            }
+            if let control = open.first(where: { priority.contains($0.key) && Self.rank($0) == 0 }) ?? open.first {
                 done.insert(control.key)
                 if tapped >= page.maxControls {
                     note("  cap of \(page.maxControls) controls reached")
@@ -698,18 +773,30 @@ class TourTestCase: ScreenshotTestCase {
                 if handle(control, screen: screen, page: page, done: &done) { menus.insert(Self.menuKey(control)) }
                 continue
             }
+            // A keyboard kept up (see `keyboardStays`) hides the rows under it and stops scrolling.
+            if screen.hasKeyboard, viewport < 14, keyboardDismissedAt != viewport {
+                keyboardDismissedAt = viewport
+                dismissKeyboard()
+                if !capture().hasKeyboard { continue }
+            }
             if viewport < 14, scrollDown(screen) {
                 viewport += 1
                 scrolls += 1
                 shot("v\(viewport)-base")
                 note("viewport \(viewport)")
+                if !leftBehind.isEmpty { note("  left untapped above: \(leftBehind)") }
                 continue
             }
             // Controls seen but not tapped: a tap changed the page's state for good (a stepper, a
-            // deleted row), or they only show under another menu choice. One more pass from a fresh
+            // deleted row), or they only show under another menu choice. More passes from a fresh
             // start of the page, and one under each menu choice they were seen with.
-            let missing = seen.keys.filter { !done.contains($0) && !disabled.contains($0) }.sorted()
+            let missing = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
+            // Another round of passes while the last one still tapped something new: a pass can
+            // lose its viewport after a tap (a replayed restore), and a fresh start reaches the next rows.
+            if passes?.isEmpty == true, tapped > tappedAtPasses, passRounds < 3 { passes = nil }
             if passes == nil {
+                passRounds += 1
+                tappedAtPasses = tapped
                 var states: [[String: String]] = []
                 if missing.contains(where: { recipes[$0] == nil }) { states.append([:]) }
                 for key in missing {
@@ -723,6 +810,7 @@ class TourTestCase: ScreenshotTestCase {
                 : "pass under " + state.sorted { $0.key < $1.key }.map { "\($0.key) = \($0.value)" }.joined(separator: ", "))
             scrolls = 0
             viewport = 0
+            keyboardDismissedAt = -1
             priority = []
             menuState = [:]
             passState = state
@@ -743,7 +831,7 @@ class TourTestCase: ScreenshotTestCase {
             }
             extras(self, page)
         }
-        let skipped = seen.keys.filter { !done.contains($0) && !disabled.contains($0) }.sorted()
+        let skipped = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
         note("tapped \(tapped) controls; disabled: \(disabled.sorted().joined(separator: "; "))")
         if !skipped.isEmpty { note("NOT COVERED: \(skipped.joined(separator: "; "))") }
     }
@@ -787,6 +875,20 @@ class TourTestCase: ScreenshotTestCase {
         } else if after.hasKeyboard && !before.hasKeyboard {
             outcome = "keyboard"
             shot("\(control.slug)-after")
+            // Suggestions (e.g. tag chips) show only while the field is focused: tap them now,
+            // focusing the field again before each.
+            // Only right by the field: focusing it can also scroll other rows into view.
+            let fieldY = after.controls.first(where: { $0.key == control.key })?.frame.midY ?? control.frame.midY
+            let suggestions = after.controls.filter {
+                // New with the focus, or already showing (a keyboard kept up earlier) but not tapped yet.
+                (!beforeKeys.contains($0.key) || !done.contains($0.key)) && $0.key != control.key
+                    && $0.enabled && $0.type == .button && Self.rank($0) == 0
+                    && !$0.key.contains("Overflow") && !$0.label.contains("、") && abs($0.frame.midY - fieldY) < 160
+            }
+            if !suggestions.isEmpty {
+                outcome = "keyboard, suggestions [\(suggestions.prefix(6).map(\.label).joined(separator: " | "))]"
+                exploreMenu(control, items: Array(suggestions.prefix(6)), baseline: beforeKeys, isMenu: false, page: page, done: &done)
+            }
         } else {
             shot("\(control.slug)-after")
             let navChanged = after.frontNavTitle != before.frontNavTitle || abs(after.frontNavFrame.minY - before.frontNavFrame.minY) > 4
@@ -804,7 +906,11 @@ class TourTestCase: ScreenshotTestCase {
                 outcome = "menu [\(fresh.prefix(15).map(\.label).joined(separator: " | "))]"
                 // A picker shows its value ("压缩、ZSTD（快且好）"): picking another one changes the page.
                 openedMenu = fresh.contains { control.label.hasSuffix("、\($0.label)") }
-                exploreMenu(control, items: Array(fresh.prefix(12)), baseline: beforeKeys, isMenu: openedMenu, page: page, done: &done)
+                // Rows with the same menu (下载 / 复制链接 on every template): its options are toured once.
+                let items = openedMenu ? fresh : fresh.filter { !done.contains($0.key) }
+                if !items.isEmpty {
+                    exploreMenu(control, items: Array(items.prefix(12)), baseline: beforeKeys, isMenu: openedMenu, page: page, done: &done)
+                }
             } else if navChanged {
                 outcome = "opened \"\(after.frontNavTitle)\""
             } else if !fresh.isEmpty && !isAt(last) && !stepBar {
@@ -829,7 +935,9 @@ class TourTestCase: ScreenshotTestCase {
         for (index, item) in items.enumerated() {
             if index > 0 {
                 restore(page)
-                guard let opener = capture().controls.first(where: { $0.key == control.key }) else {
+                // The opener now shows the option just picked: find it by its menu, not its key.
+                guard let opener = capture().controls.first(where: { $0.key == control.key })
+                        ?? capture().controls.first(where: { $0.enabled && Self.menuKey($0) == menu }) else {
                     note("  ! menu opener \(control.key) gone")
                     return
                 }
@@ -847,7 +955,20 @@ class TourTestCase: ScreenshotTestCase {
             shot("\(control.slug)-opt-\(item.slug)")
             guard isMenu, page.maxControls > 0 else { continue }
             menuState[menu] = item.label
-            for shown in capture().controls where !baseline.contains(shown.key) && seen[shown.key] == nil {
+            let now = capture().controls
+            let nowKeys = Set(now.map(\.key))
+            let gone = baseline.filter { !nowKeys.contains($0) }.compactMap { seen[$0] }
+            for shown in now where !baseline.contains(shown.key) && seen[shown.key] == nil {
+                // The same row relabelled by the choice (the disk scsi2 becoming ide0): already toured.
+                if gone.contains(where: { $0.type == shown.type && abs($0.frame.midY - shown.frame.midY) < 4 && abs($0.frame.minX - shown.frame.minX) < 4 }) {
+                    done.insert(shown.key)
+                    continue
+                }
+                // The opener (or another picker of the page) now showing a different value.
+                if shown.key != Self.menuKey(shown), seen.values.contains(where: { Self.menuKey($0) == Self.menuKey(shown) }) {
+                    done.insert(shown.key)
+                    continue
+                }
                 seen[shown.key] = shown
                 recipes[shown.key] = menuState
             }
@@ -893,9 +1014,12 @@ class TourTestCase: ScreenshotTestCase {
             // Scrolls to it first: rows of a lazy list below the fold are not in the tree yet.
             if bringIntoView(target) {
                 waitUntilStill(target)
+                // A button that waits on loaded data (e.g. permissions) ignores taps until enabled.
+                let enabled = NSPredicate(format: "isEnabled == true")
+                _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: enabled, object: target)], timeout: 8)
                 tapCenter(target)
             }
-            if waitFor(marker, timeout: 6) { return }
+            if waitFor(marker, timeout: 8) { return }
         }
     }
 
@@ -1056,13 +1180,13 @@ enum TourPages {
         page("syslog", [home, overview, node("pve"), step("syslog", .id("syslog-list")) { $0.tapID("node-syslog") }]),
         page("updates", [home, overview, node("pve"), step("updates", .id("apt-package")) { $0.tapID("node-updates") }]),
         page("node-firewall", [home, overview, node("pve"), step("firewall", .id("firewall-enable")) { $0.tapButton("防火墙") }]),
-        page("node-shell", [home, overview, node("pve"), step("shell", .gone("node-charts")) { $0.tapButton("Shell") }], max: 25),
+        page("node-shell", [home, overview, node("pve"), step("shell", .gone("node-charts")) { $0.tapButton("Shell") }], max: 60),
     ]
 
     static let guestVM: [TourPage] = [
-        page("guest-100", [home, overview, guest(100)], max: 120),
+        page("guest-100", [home, overview, guest(100)], max: 120, budget: 900),
         page("guest-100-charts", [home, overview, guest(100), step("charts", .id("chart-cpu")) { $0.tapID("guest-charts") }]),
-        page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
+        page("guest-100-hardware", [home, overview, guest(100), step("hardware", .id("hardware-processor")) { $0.tapID("guest-hardware") }]),
         page("guest-100-config", [home, overview, guest(100), step("config", .nav("配置")) { $0.tapButton("配置") }]),
         page("guest-100-snapshots", [home, overview, guest(100), step("snapshots", .nav("快照")) { $0.tapButton("快照") }]) { tour, page in
             tour.swipeActions("snapshot-row", page: page, items: ["回滚", "删除"])
@@ -1073,7 +1197,7 @@ enum TourPages {
     ]
 
     static let guestSheets: [TourPage] = [
-        page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now", until: .id("backup-start")) }]),
+        page("backup-now", [home, overview, guest(100), step("backup now", .id("backup-start")) { $0.tapID("backup-now", until: .id("backup-start")) }], budget: 900),
         page("restore", [home, overview, guest(100), step("restore", .id("restore-start")) { $0.tapID("backup-row", until: .id("restore-start")) }]),
         page("backups-menu", [home, overview, guest(100)], max: 0) { tour, page in
             tour.longPressMenu("backup-row", page: page, items: ["恢复…", "删除备份"])
@@ -1082,10 +1206,10 @@ enum TourPages {
         page("migrate", [home, overview, guest(100), step("migrate", .id("migrate-start")) { $0.tapID("guest-migrate") }]),
         page("destroy", [home, overview, guest(201), step("destroy", .id("destroy-confirmation")) { $0.tapID("guest-destroy") }]),
         page("notes-edit", [home, overview, guest(100), step("notes", .id("notes-editor")) { $0.tapID("notes-edit", until: .id("notes-editor")) }]),
-        page("hardware-cpu", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
-                              step("cpu", .nav("处理器")) { $0.tapID("hardware-edit-cpu") }]),
-        page("hardware-memory", [home, overview, guest(100), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") },
-                                 step("memory", .nav("内存")) { $0.tapID("hardware-edit-memory") }]),
+        page("hardware-cpu", [home, overview, guest(100), step("hardware", .id("hardware-processor")) { $0.tapID("guest-hardware") },
+                              step("cpu", .nav("处理器")) { $0.tapID("hardware-processor") }]),
+        page("hardware-memory", [home, overview, guest(100), step("hardware", .id("hardware-processor")) { $0.tapID("guest-hardware") },
+                                 step("memory", .nav("内存")) { $0.tapID("hardware-memory") }]),
         page("snapshot-create", [home, overview, guest(100), step("snapshots", .nav("快照")) { $0.tapButton("快照") },
                                  step("create", .nav("创建快照")) { $0.tapButton("创建快照") }]),
     ]
@@ -1096,7 +1220,7 @@ enum TourPages {
         page("guest-201", [home, overview, guest(201)], max: 90),
         page("guest-9000", [home, overview, guest(9000)], max: 90),
         page("guest-9001", [home, overview, guest(9001)], max: 90),
-        page("guest-200-hardware", [home, overview, guest(200), step("hardware", .id("hardware-edit-cpu")) { $0.tapID("guest-hardware") }]),
+        page("guest-200-hardware", [home, overview, guest(200), step("resources", .nav("资源")) { $0.tapID("guest-hardware") }]),
         page("vnc-100", [home, overview, guest(100), step("vnc", .gone("guest-charts")) { $0.tapButton("图形控制台（VNC）") }], max: 80),
         page("console-200", [home, overview, guest(200), step("console", .gone("guest-charts")) { $0.tapButton("控制台") }], max: 80),
     ]
