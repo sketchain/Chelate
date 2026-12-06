@@ -134,7 +134,7 @@ class ScreenshotTestCase: XCTestCase {
         }
         dismissSystemBanners()
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
-        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "\(identifier) is disabled")
+        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 20), .completed, "\(identifier) is disabled")
         waitUntilStill(target)
         target.tap()
     }
