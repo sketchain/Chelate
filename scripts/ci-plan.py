@@ -3,8 +3,10 @@
 
 Prints `matrix=<json>` and `shards=<names>` for $GITHUB_OUTPUT.
 
-Every shard runs by default (a full run takes about two hours). While fixing a few tests, run
-only what is needed, then do one full run before merging:
+A full run (every shard, about two hours) happens only on the test line's own branch
+(FULL_RUN_BRANCH below), on a run started by hand with empty inputs, or when the head commit says
+`CI-Full: yes`. `CI-Skip: yes` runs nothing, even there. Any other push (feature branches; dev
+no longer triggers the workflow) runs nothing unless its head commit names what to run:
   - Actions → "Test widget variant" → Run workflow, inputs `shards` (e.g. "tour-5 tour-10") and/or
     `only` (e.g. "ChelateUITests/TourCTWizard ChelateUITests/ScreenshotTests/testCTWizardScreenshots");
   - or a line in the pushed head commit's message:
@@ -15,6 +17,9 @@ only what is needed, then do one full run before merging:
 import json
 import os
 import re
+
+# The test line's branch: pushes here run every shard unless the commit narrows it.
+FULL_RUN_BRANCH = "claude/project-thread-4lecvb"
 
 TOURS = {
     "tour-1": ["TourHomeSettings", "TourGuestSheets"],
@@ -38,11 +43,19 @@ def from_message(key):
     return match.group(1).strip() if match else ""
 
 
+def wants_full():
+    if os.environ.get("EVENT", "push") == "workflow_dispatch":
+        return True
+    if from_message("CI-Full").lower() in ("yes", "true", "1", "all"):
+        return True
+    return os.environ.get("BRANCH", "") == FULL_RUN_BRANCH
+
+
 def main():
     shards = (os.environ.get("INPUT_SHARDS", "").strip() or from_message("CI-Shards")).replace(",", " ").split()
     only = (os.environ.get("INPUT_ONLY", "").strip() or from_message("CI-Only")).replace(",", " ").split()
 
-    if only:
+    if only and from_message("CI-Skip").lower() not in ("yes", "true", "1"):
         tests = [t if t.startswith("ChelateUITests/") or t.startswith("ChelateTests/") else f"ChelateUITests/{t}"
                  for t in only]
         include = [{"shard": "only", "select": " ".join(f"-only-testing:{t}" for t in tests)}]
@@ -50,7 +63,13 @@ def main():
         unknown = [s for s in shards if s not in SHARDS]
         if unknown:
             raise SystemExit(f"unknown shards {unknown}; known: {list(SHARDS)}")
-        include = [{"shard": name, "select": SHARDS[name]} for name in (shards or SHARDS)]
+        if from_message("CI-Skip").lower() in ("yes", "true", "1"):
+            names = []
+        elif shards:
+            names = shards
+        else:
+            names = list(SHARDS) if wants_full() else []
+        include = [{"shard": name, "select": SHARDS[name]} for name in names]
 
     print("matrix=" + json.dumps({"include": include}))
     print("shards=" + " ".join(entry["shard"] for entry in include))
