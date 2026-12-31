@@ -85,6 +85,10 @@ struct DatacenterView: View {
                 Text("只读。")
             }
             Section {
+                NavigationLink(value: Route.backupJobs) {
+                    Label("备份", systemImage: "archivebox")
+                }
+                .accessibilityIdentifier("datacenter-backup")
                 NavigationLink(value: Route.firewall(.datacenter)) {
                     Label("防火墙", systemImage: "flame")
                 }

@@ -287,6 +287,8 @@ extension DemoData {
 
     /// Log of a demo vzdump task, with the mode the backup used.
     static func vzdumpLog(objectID: String) -> [String] {
+        // Jobs with several guests have no object ID.
+        let objectID = objectID.isEmpty ? "100" : objectID
         let mode = objectID == "200" ? "stop" : "snapshot"
         return [
             "INFO: starting new backup job: vzdump \(objectID) --mode \(mode) --storage local --compress zstd",
