@@ -26,41 +26,68 @@ class BackupJobsScreenshots: ScreenshotTestCase {
     }
 
     private func menuItem(_ label: String) {
-        let item = app.buttons[label].firstMatch
-        XCTAssertTrue(item.waitForExistence(timeout: 5), "missing menu item \(label)")
+        // The same words can also be a value in the form behind the menu: take the one on top.
+        let items = app.buttons.matching(NSPredicate(format: "label == %@", label))
+        let deadline = Date().addingTimeInterval(8)
+        var item: XCUIElement?
+        while item == nil && Date() < deadline {
+            item = items.allElementsBoundByIndex.first { $0.isHittable }
+            if item == nil { settle(0.4) }
+        }
+        guard let item else { return XCTFail("missing menu item \(label)") }
         item.tap()
         settle(1)
     }
 
-    /// Taps the switch at the right edge of a toggle row.
-    private func flip(_ identifier: String) {
+    /// Scrolls until the element is clear of the bars at both ends.
+    private func reveal(_ identifier: String) -> XCUIElement {
+        let target = element(identifier)
+        for _ in 0..<5 where !target.waitForExistence(timeout: 2) { dragContent(up: true) }
+        XCTAssertTrue(target.waitForExistence(timeout: 8), "missing \(identifier)")
+        for _ in 0..<5 {
+            guard let frame = try? target.snapshot().frame else { break }
+            if frame.midY > app.frame.maxY - 110 { dragContent(up: true) } else if frame.midY < 140 { dragContent(up: false) } else { break }
+        }
+        waitUntilStill(target)
+        return target
+    }
+
+    /// Taps a control that should be off and checks that nothing opens. (`isEnabled` can't tell:
+    /// a toolbar button's container has the same identifier and always reads as enabled.)
+    private func assertOff(_ identifier: String, opens: @autoclosure () -> XCUIElement, _ message: String) {
         let target = element(identifier)
         XCTAssertTrue(target.waitForExistence(timeout: 10), "missing \(identifier)")
         waitUntilStill(target)
-        target.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        settle(2)
+        XCTAssertFalse(opens().exists, message)
+    }
+
+    /// Taps the switch at the right edge of a toggle row.
+    private func flip(_ identifier: String) {
+        reveal(identifier).coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         settle(1)
     }
 
     /// Opens a menu picker of a form and picks `option` (pickers read as disabled to XCUITest).
     private func pick(_ identifier: String, _ option: String) {
-        let picker = element(identifier)
-        XCTAssertTrue(picker.waitForExistence(timeout: 10), "missing \(identifier)")
-        waitUntilStill(picker)
-        picker.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+        reveal(identifier).coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
         menuItem(option)
     }
 
     /// Replaces a field's text and closes the keyboard.
     private func type(_ identifier: String, _ text: String) {
-        let field = element(identifier)
-        XCTAssertTrue(field.waitForExistence(timeout: 8), "missing \(identifier)")
+        let field = reveal(identifier)
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24) + text + "\n")
         settle(0.8)
     }
 
     private func back() {
-        goBack()
+        // The page under a sheet keeps its own back button in the tree: the last one is on top.
+        let buttons = app.navigationBars.buttons.matching(identifier: "BackButton")
+        XCTAssertTrue(buttons.firstMatch.waitForExistence(timeout: 5), "no back button")
+        buttons.element(boundBy: buttons.count - 1).tap()
         settle(1)
     }
 
@@ -97,7 +124,7 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             shot("simulator-empty")
             tap("schedule-presets")
             shot("simulator-presets")
-            let preset = app.buttons.matching(NSPredicate(format: "label CONTAINS '每月第一个周六'")).firstMatch
+            let preset = app.buttons.matching(NSPredicate(format: "label CONTAINS 'mon..fri 00:00'")).firstMatch
             XCTAssertTrue(preset.waitForExistence(timeout: 5), "missing preset")
             preset.tap()
             settle(2)
@@ -137,6 +164,7 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             let guest = element("backup-guest-100")
             for _ in 0..<4 where !guest.exists || !guest.isHittable { app.swipeUp() }
             app.staticTexts["debian-web"].firstMatch.tap()
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'scsi0'")).firstMatch.waitForExistence(timeout: 5), "no disks shown")
             settle(1)
             shot("job-detail-guests")
             app.swipeUp()
@@ -172,7 +200,9 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             tap("backup-job-add", scrolling: false)
             XCTAssertTrue(element("job-storage").waitForExistence(timeout: 12), "form did not open")
             shot("new-job")
-            XCTAssertFalse(element("edit-save").isEnabled, "an empty form can be saved")
+            // Saving a form without guests and schedule does nothing.
+            assertOff("edit-save", opens: app.alerts.firstMatch, "an empty form was sent")
+            XCTAssertTrue(element("job-storage").exists, "an empty form was saved")
             pick("job-storage", "pbs")
             shot("new-job-pbs")
             pick("job-storage", "nas")
@@ -203,9 +233,7 @@ class BackupJobsScreenshots: ScreenshotTestCase {
 
             tap("job-retention")
             shot("page-retention")
-            let daily = element("job-keep-daily")
-            XCTAssertTrue(daily.waitForExistence(timeout: 8))
-            daily.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            reveal("job-keep-daily").coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
             app.typeText("7")
             shot("page-retention-filled")
             back()
@@ -252,8 +280,6 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             XCTAssertTrue(element("job-node").waitForExistence(timeout: 12), "form did not open")
             settle(1.5)
             pick("job-node", "所有")
-            let modePicker = element("job-selection-mode")
-            for _ in 0..<4 where !modePicker.exists || !modePicker.isHittable { app.swipeUp() }
             pick("job-selection-mode", "基于资源池")
             shot("edit-job-pool")
             pick("job-selection-mode", "所有")
@@ -298,14 +324,15 @@ class BackupJobsScreenshots: ScreenshotTestCase {
         inAppearance {
             openJobs(["-ChelateDemoReadOnly"])
             settle(1.5)
-            XCTAssertFalse(element("backup-job-add").isEnabled, "add is enabled without Sys.Modify")
+            assertOff("backup-job-add", opens: element("job-storage"), "add works without Sys.Modify")
             shot("readonly-jobs")
             tap("backup-job-backup-nightly", opening: element("backup-job-enabled"), "job page did not open")
             settle(1.5)
-            XCTAssertFalse(element("backup-job-edit").isEnabled, "edit is enabled without Sys.Modify")
-            XCTAssertFalse(element("backup-job-enabled").isEnabled, "the switch is enabled without Sys.Modify")
-            XCTAssertFalse(element("backup-job-run").isEnabled, "run is enabled without VM.Backup")
             shot("readonly-detail")
+            assertOff("backup-job-edit", opens: element("job-storage"), "edit works without Sys.Modify")
+            assertOff("backup-job-run", opens: app.alerts.firstMatch, "run works without VM.Backup")
+            flip("backup-job-enabled")
+            XCTAssertFalse(app.staticTexts["已停用"].exists, "the switch works without Sys.Modify")
         }
     }
 }

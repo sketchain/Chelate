@@ -361,6 +361,9 @@ struct ScheduleField: View {
             }
         } label: {
             Label("常用计划", systemImage: "list.bullet")
+                // The whole row opens the menu, not only the words.
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .accessibilityIdentifier("schedule-presets")
     }
