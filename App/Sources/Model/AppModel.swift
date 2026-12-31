@@ -21,6 +21,9 @@ enum Route: Hashable {
     case syslog(String)
     case aptUpdates(String)
     case firewall(FirewallScope)
+    case backupJobs
+    case backupJob(String)
+    case uncoveredGuests
 }
 
 enum SidebarItem: Hashable {

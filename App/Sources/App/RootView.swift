@@ -289,6 +289,12 @@ struct ServerDetailStack: View {
             AptUpdatesView(connection: connection, node: node)
         case .firewall(let scope):
             FirewallView(connection: connection, scope: scope)
+        case .backupJobs:
+            BackupJobsView(connection: connection)
+        case .backupJob(let id):
+            BackupJobDetailView(connection: connection, id: id)
+        case .uncoveredGuests:
+            UncoveredGuestsView(connection: connection)
         }
     }
 }

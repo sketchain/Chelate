@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": "backup-nightly", "type": "vzdump", "enabled": 1, "schedule": "21:00", "next-run": 1767186000,
+      "storage": "nas", "node": "pve", "vmid": "100,102,200", "mode": "snapshot", "compress": "zstd",
+      "comment": "web + dns", "notes-template": "{{guestname}}\\n{{node}}", "notification-mode": "notification-system",
+      "prune-backups": { "keep-daily": "7", "keep-last": "3", "keep-weekly": "4" },
+      "performance": { "max-workers": "8", "pbs-entries-max": "2097152" },
+      "fleecing": { "enabled": "1", "storage": "local-zfs" },
+      "bwlimit": "10240", "zstd": 0, "repeat-missed": 1, "pbs-change-detection-mode": "metadata",
+      "exclude-path": ["/tmp/*", "/var/cache"], "script": "/usr/local/bin/hook.pl"
+    },
+    {
+      "id": "backup-all", "type": "vzdump", "enabled": "0", "schedule": "sun 01:00", "storage": "local", "all": 1,
+      "mailto": "admin@example.com", "mailnotification": "failure", "mode": "stop", "compress": "0",
+      "prune-backups": { "keep-all": "1" }, "exclude": ""
+    },
+    {
+      "id": "backup-exclude", "type": "vzdump", "schedule": "monthly", "storage": "pbs", "all": 1, "exclude": "101,9000",
+      "notification-mode": "legacy-sendmail", "mailto": "root", "quiet": 1
+    },
+    { "id": "backup-pool", "type": "vzdump", "enabled": 1, "schedule": "mon..fri 02:30", "storage": "local", "pool": "lab" }
+  ]
+}

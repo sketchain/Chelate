@@ -88,7 +88,7 @@ enum DemoData {
 
     /// Like PVE with `?path=`: the effective privileges are keyed by the queried path.
     static func permissions(path: String?) -> [String: Any] {
-        let privileges = Privilege.allCases.map(\.rawValue)
+        let privileges = Privilege.allCases.map(\.rawValue).filter { !DemoMode.isReadOnly || $0.hasSuffix(".Audit") }
         let map = Dictionary(uniqueKeysWithValues: privileges.map { ($0, 1) })
         var result: [String: Any] = ["/": map]
         if let path, !path.isEmpty { result[path] = map }
