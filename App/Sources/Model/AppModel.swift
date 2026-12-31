@@ -17,6 +17,7 @@ enum Route: Hashable {
     case storage(node: String, storage: String)
     case hardware(GuestRef)
     case options(GuestRef)
+    case cloudInit(GuestRef)
     case syslog(String)
     case aptUpdates(String)
     case firewall(FirewallScope)

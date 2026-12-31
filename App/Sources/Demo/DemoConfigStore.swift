@@ -27,7 +27,12 @@ final class DemoConfigStore: @unchecked Sendable {
         switch (type, vmid) {
         case ("qemu", 100):
             return ["unused0": "local-zfs:vm-100-disk-2", "usb0": "spice", "serial0": "socket",
-                    "rng0": "source=/dev/urandom", "hotplug": "network,disk,usb", "tablet": "1"]
+                    "rng0": "source=/dev/urandom", "hotplug": "network,disk,usb", "tablet": "1",
+                    // Cloud-Init page: drive, user, hashed password, two keys, one static address.
+                    "ide0": "local-zfs:vm-100-cloudinit,media=cdrom,size=4M", "ciuser": "debian",
+                    "cipassword": "$5$demo$Yp4c2pXh0yQ6Z8wJbN1rLqT3uV7sK9mA0dF2gH5jE6i",
+                    "sshkeys": "ssh-ed25519%20AAAAC3NzaC1lZDI1NTE5AAAAIK0wmN%2FCr3JXqmLW7u%2Bg9pTh7nxF1kzFxvG4bTUV2oMo%20admin%40macbook%0Assh-ed25519%20AAAAC3NzaC1lZDI1NTE5AAAAIHo1d3Ls7pV2QjUy9K4zr8m0bWxq6Yc1D2aE5fR7tN9b%20iphone",
+                    "ipconfig0": "ip=10.0.0.20/24,gw=10.0.0.1,ip6=auto"]
         case ("qemu", 101):
             return ["tpmstate0": "local-zfs:vm-101-disk-2,size=4M,version=v2.0", "audio0": "device=ich9-intel-hda,driver=spice",
                     "vga": "qxl,memory=32", "machine": "pc-q35-9.2"]
@@ -98,6 +103,26 @@ final class DemoConfigStore: @unchecked Sendable {
         }
         if key.hasPrefix("unused") || key.hasPrefix("net") { return true }
         return DemoData.isHotpluggableDisk(key)
+    }
+
+    static func isCloudInitKey(_ key: String) -> Bool {
+        key.hasPrefix("ci") || key.hasPrefix("ipconfig") || ["sshkeys", "searchdomain", "nameserver"].contains(key)
+    }
+
+    /// `PUT …/cloudinit`: the new image carries the pending Cloud-Init values.
+    func regenerateCloudInit(type: String, vmid: Int) {
+        lock.withLock {
+            var config = loaded(type, vmid)
+            for (name, entry) in config where Self.isCloudInitKey(name) {
+                if entry.delete {
+                    config[name] = nil
+                } else if let pending = entry.pending {
+                    config[name] = Entry(value: pending)
+                }
+            }
+            configs[id(type, vmid)] = config
+            digests[id(type, vmid), default: 0] += 1
+        }
     }
 
     /// `PUT`/`POST …/config`.

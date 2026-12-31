@@ -113,12 +113,20 @@ final class LoggingTransport: HTTPTransport {
     }
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        try await logged(request) { try await base.send(request) }
+    }
+
+    func upload(_ request: URLRequest, fromFile file: URL, progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> (Data, HTTPURLResponse) {
+        try await logged(request) { try await base.upload(request, fromFile: file, progress: progress) }
+    }
+
+    private func logged(_ request: URLRequest, _ operation: () async throws -> (Data, HTTPURLResponse)) async throws -> (Data, HTTPURLResponse) {
         let started = Date()
         let method = request.httpMethod ?? "GET"
         var path = request.url?.path ?? "?"
         if path.hasPrefix("/api2/json") { path.removeFirst("/api2/json".count) }
         do {
-            let (data, response) = try await base.send(request)
+            let (data, response) = try await operation()
             let ms = Int(Date().timeIntervalSince(started) * 1000)
             AppLog.shared.log(.network, "\(label) \(method) \(path) → \(response.statusCode) (\(ms) ms)")
             return (data, response)

@@ -7,7 +7,7 @@ import FoundationNetworking
 public final class PVEClient: Sendable {
     public let endpoint: ServerEndpoint
     public let auth: AuthSession
-    private let transport: any HTTPTransport
+    let transport: any HTTPTransport
 
     public init(endpoint: ServerEndpoint, auth: AuthSession, transport: any HTTPTransport) {
         self.endpoint = endpoint

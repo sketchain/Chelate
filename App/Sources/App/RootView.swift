@@ -275,6 +275,8 @@ struct ServerDetailStack: View {
             } else {
                 CTResourcesPage(connection: connection, guest: guest)
             }
+        case .cloudInit(let guest):
+            CloudInitView(connection: connection, guest: guest)
         case .options(let guest):
             if guest.type == .qemu {
                 VMOptionsView(connection: connection, guest: guest)
