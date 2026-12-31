@@ -21,6 +21,53 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var startedTasks: [String: DemoData.StartedTask] = [:]
     private let configs = DemoConfigStore()
+    /// Storage content removed or uploaded during this run, so the list shows the change.
+    private var removedVolumes: Set<String> = []
+    private var uploadedVolumes: [String: [[String: Any]]] = [:]
+
+    /// Simulated `POST …/upload`: reports progress of a pretend 640 MiB file over about 30 s
+    /// (cancellable; long enough for UI tests on a slow runner to stop it), then records the file and starts an `imgcopy` task like the server.
+    func upload(_ request: URLRequest, fromFile file: URL, progress: @escaping @Sendable (Int64, Int64) -> Void) async throws -> (Data, HTTPURLResponse) {
+        guard let url = request.url else { throw PVEError.invalidEndpoint }
+        let text = (try? String(contentsOf: file, encoding: .isoLatin1)) ?? ""
+        let content = text.range(of: #"name="content"\r\n\r\n[a-z]+"#, options: .regularExpression)
+            .map { String(text[$0]).components(separatedBy: "\r\n").last ?? "iso" } ?? "iso"
+        let name = text.range(of: #"filename="[^"]+""#, options: .regularExpression)
+            .map { String(text[$0]).components(separatedBy: "\"")[1] } ?? "upload.iso"
+        let total: Int64 = 671_088_640
+        let steps = 75
+        for step in 0...steps {
+            if Task.isCancelled { throw PVEError.cancelled }
+            progress(total * Int64(step) / Int64(steps), total)
+            if step < steps { try? await Task.sleep(for: .milliseconds(400)) }
+        }
+        if Task.isCancelled { throw PVEError.cancelled }
+        var parts = url.path.split(separator: "/").map(String.init)
+        if let index = parts.firstIndex(of: "json") { parts.removeFirst(index + 1) }
+        let node = parts.count > 1 ? parts[1] : "pve"
+        let storage = parts.count > 3 ? parts[3] : "local"
+        let volid = "\(storage):\(content)/\(name)"
+        lock.withLock {
+            removedVolumes.remove(volid)
+            uploadedVolumes[storage, default: []].removeAll { ($0["volid"] as? String) == volid }
+            uploadedVolumes[storage, default: []].append([
+                "volid": volid, "content": content, "format": content == "iso" ? "iso" : "tzst",
+                "size": Double(total), "ctime": Int(Date().timeIntervalSince1970),
+            ])
+        }
+        let upid = start(node: node, type: "imgcopy", id: "")
+        let data = try JSONSerialization.data(withJSONObject: ["data": upid])
+        return (data, HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!)
+    }
+
+    private func storageContent(_ storage: String, content: String?, vmid: Int?) -> [[String: Any]] {
+        let (removed, uploaded) = lock.withLock { (removedVolumes, uploadedVolumes[storage] ?? []) }
+        var items = DemoData.storageContent(storage, content: nil, vmid: nil) + uploaded
+        items.removeAll { removed.contains($0["volid"] as? String ?? "") }
+        if let content, !content.isEmpty { items = items.filter { ($0["content"] as? String) == content } }
+        if let vmid { items = items.filter { ($0["vmid"] as? Int) == vmid } }
+        return items
+    }
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         guard let url = request.url else { throw PVEError.invalidEndpoint }
@@ -103,7 +150,7 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
                 return ok(status)
             }
             if let c = match("nodes/*/storage/*/content", parts) {
-                return ok(DemoData.storageContent(c[1], content: query["content"], vmid: query["vmid"].flatMap { Int($0) }))
+                return ok(storageContent(c[1], content: query["content"], vmid: query["vmid"].flatMap { Int($0) }))
             }
             if match("nodes/*/query-url-metadata", parts) != nil { return ok(DemoData.urlMetadata(query["url"] ?? "")) }
             if match("nodes/*/aplinfo", parts) != nil { return ok(DemoData.applianceTemplates()) }
@@ -111,6 +158,10 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         }
 
         if method == "POST" {
+            if let c = match("nodes/*/qemu/*/cloudinit", parts) {
+                configs.regenerateCloudInit(type: "qemu", vmid: Int(c[1]) ?? 0)
+                return ok(NSNull())
+            }
             if let c = match("nodes/*/*/*/config", parts) {
                 configs.update(type: c[1], vmid: Int(c[2]) ?? 0, form: query)
                 return ok(start(node: c[0], type: "qmconfig", id: c[2]))
@@ -164,8 +215,14 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         if method == "DELETE", let c = match("nodes/*/*/*/snapshot/*", parts) {
             return ok(start(node: c[0], type: c[1] == "lxc" ? "vzdelsnapshot" : "qmdelsnapshot", id: c[2]))
         }
-        if method == "DELETE", let c = match("nodes/*/storage/*/content/*", parts) {
-            return ok(start(node: c[0], type: "imgdel", id: c[2]))
+        // The volume ID's own `/` was decoded, so everything after `content/` is the volume.
+        if method == "DELETE", parts.count >= 6, parts[0] == "nodes", parts[2] == "storage", parts[4] == "content" {
+            let volid = parts[5...].joined(separator: "/")
+            lock.withLock {
+                removedVolumes.insert(volid)
+                uploadedVolumes[parts[3], default: []].removeAll { ($0["volid"] as? String) == volid }
+            }
+            return ok(start(node: parts[1], type: "imgdel", id: ""))
         }
         if method == "DELETE", let c = match("nodes/*/*/*", parts), c[1] == "qemu" || c[1] == "lxc" {
             return ok(start(node: c[0], type: c[1] == "lxc" ? "vzdestroy" : "qmdestroy", id: c[2]))
@@ -174,6 +231,10 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
             if let c = match("nodes/*/*/*/resize", parts) {
                 configs.resize(type: c[1], vmid: Int(c[2]) ?? 0, disk: query["disk"] ?? "", size: query["size"] ?? "")
                 return ok(start(node: c[0], type: "resize", id: c[2]))
+            }
+            if let c = match("nodes/*/qemu/*/cloudinit", parts) {
+                configs.regenerateCloudInit(type: "qemu", vmid: Int(c[1]) ?? 0)
+                return ok(NSNull())
             }
             if let c = match("nodes/*/*/*/config", parts) {
                 configs.update(type: c[1], vmid: Int(c[2]) ?? 0, form: query)

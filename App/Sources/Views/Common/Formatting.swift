@@ -120,6 +120,7 @@ enum Names {
         case "aptupdate": return String(localized: "更新软件包列表")
         case "download": return String(localized: "下载")
         case "imgcopy": return String(localized: "复制镜像")
+        case "imgdel": return String(localized: "删除卷")
         case "startall": return String(localized: "批量启动")
         case "stopall": return String(localized: "批量停止")
         default: return type

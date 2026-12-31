@@ -50,6 +50,12 @@ struct GuestDetailView: View {
                     Label("选项", systemImage: "gearshape")
                 }
                 .accessibilityIdentifier("guest-options")
+                if guest.type == .qemu {
+                    NavigationLink(value: Route.cloudInit(guest)) {
+                        Label("Cloud-Init", systemImage: "cloud")
+                    }
+                    .accessibilityIdentifier("guest-cloudinit")
+                }
                 NavigationLink(value: Route.firewall(.guest(guest))) {
                     Label("防火墙", systemImage: "flame")
                 }

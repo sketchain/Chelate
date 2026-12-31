@@ -54,6 +54,21 @@ extension DemoData {
     }
 
     /// Storage content honouring `content` and `vmid`, plus an import image on `local`.
+    /// The file 「选择文件…」 picks in demo mode (a small stand-in; the upload pretends it is 640 MiB).
+    static func sampleUploadFile() -> URL? {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("demo-upload", isDirectory: true)
+        let file = folder.appendingPathComponent("alpine-virt-3.22.2-x86_64.iso")
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            if !FileManager.default.fileExists(atPath: file.path) {
+                try Data(repeating: 0, count: 64 * 1024).write(to: file)
+            }
+            return file
+        } catch {
+            return nil
+        }
+    }
+
     static func storageContent(_ name: String, content: String?, vmid: Int?) -> [[String: Any]] {
         var items = storageContent(name)
         if name == "local" {

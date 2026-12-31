@@ -134,7 +134,7 @@ class ScreenshotTestCase: XCTestCase {
         }
         dismissSystemBanners()
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
-        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 10), .completed, "\(identifier) is disabled")
+        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 20), .completed, "\(identifier) is disabled")
         waitUntilStill(target)
         target.tap()
     }
@@ -391,9 +391,16 @@ class WizardScreenshots: ScreenshotTestCase {
             nextStep()
             let template = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'debian-13-standard'")).firstMatch
             XCTAssertTrue(element("ct-template").waitForExistence(timeout: 10), "missing ct-template")
-            tap("ct-template", opening: template, "template menu did not open")
-            template.tap()
-            settle()
+            // The menu item's tap can get lost while the menu still animates in (next stays
+            // disabled with no template picked): pick it again until next is enabled.
+            let next = app.buttons["wizard-next"].firstMatch
+            for _ in 0..<3 {
+                tap("ct-template", opening: template, "template menu did not open")
+                waitUntilStill(template)
+                template.tap()
+                settle()
+                if next.waitForExistence(timeout: 5), next.isEnabled { break }
+            }
             snapshot("14-ct-wizard-template")
             nextStep()
             snapshot("14-ct-wizard-disks")
