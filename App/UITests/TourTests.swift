@@ -337,7 +337,10 @@ class TourTestCase: ScreenshotTestCase {
                 }
             }
             // A step further up the path is showing: replay the rest (then the scroll position).
-            if let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
+            // Not while a sheet sits over it (e.g. the task progress sheet after 备份): the steps
+            // below the sheet are still in the tree, but their taps would land on the sheet.
+            let sheetOver = !pageNavTitle.isEmpty && screen.frontNavFrame.minY > pageNavFrame.minY + 20
+            if !sheetOver, let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
                 if replay(page, from: reached + 1) {
                     reapplyPosition()
                     how.append("replay from \(reached + 1)")
@@ -352,7 +355,7 @@ class TourTestCase: ScreenshotTestCase {
             let elsewhere = screen.frontNavTitle != pageNavTitle || isSheet
             let back = app.navigationBars.buttons["BackButton"]
             if elsewhere && isSheet {
-                if attempt < 2, let close = screen.allControls.first(where: { ["取消", "关闭", "完成", "Close", "Cancel", "Done"].contains($0.label) && screen.frontNavFrame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) {
+                if attempt < 2, let close = screen.allControls.first(where: { ["取消", "关闭", "完成", "后台运行", "Close", "Cancel", "Done"].contains($0.label) && screen.frontNavFrame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) {
                     tapAt(close)
                     how.append("close:\(close.label)")
                 } else {
@@ -379,8 +382,9 @@ class TourTestCase: ScreenshotTestCase {
         }
         how.append("relaunch")
         if !reach(page) {
-            problems.append("\(page.name): lost the page and could not reach it again")
+            problems.append("\(page.name): lost the page and could not reach it again (after: \(how.joined(separator: ",")))")
             note("  ! could not reach the page again")
+            shot("lost-page")
         }
         reapplyPosition()
         return how.joined(separator: ",")
@@ -1475,8 +1479,10 @@ final class TourLightPages: TourTestCase {
 
 final class TourLightWizards: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .light }
-    func test1Advanced() {
-        runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) } + (0..<8).map { TourPages.ctWizard($0, advanced: true) }))
-    }
-    func test2Basic() { runTour(TourPages.numbered(TourPages.lightExtra)) }
+    // Four tests of 8 pages: a stalled accessibility query on the hosted simulator stops a test,
+    // and then only the rest of that quarter is lost (listed as a page problem).
+    func test1VMAdvanced() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) })) }
+    func test2CTAdvanced() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: true) })) }
+    func test3VMBasic() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: false) })) }
+    func test4CTBasic() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: false) })) }
 }
