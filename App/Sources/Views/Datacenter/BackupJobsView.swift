@@ -322,7 +322,10 @@ struct BackupJobsView: View {
         }
         .accessibilityIdentifier("backup-job-\(job.id)")
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button("删除", systemImage: "trash", role: .destructive) { model.deleteTarget = job }
+            // Not `role: .destructive`: the list would take the row out right away, before the
+            // question is answered, and leave it out after 「取消」.
+            Button("删除", systemImage: "trash") { model.deleteTarget = job }
+                .tint(.red)
                 .disabled(!canDelete)
         }
         .swipeActions(edge: .leading, allowsFullSwipe: false) {

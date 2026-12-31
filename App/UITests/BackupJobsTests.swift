@@ -310,6 +310,7 @@ class BackupJobsScreenshots: ScreenshotTestCase {
 
             // Delete with a swipe: cancel, then confirm.
             created.swipeLeft()
+            shot("job-swipe-delete")
             menuItem("删除")
             shot("swipe-delete-alert")
             answer("取消")

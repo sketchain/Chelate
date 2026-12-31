@@ -148,8 +148,11 @@ struct BackupJobEditor: View {
             }
             Toggle("启用", isOn: $draft.enabled)
                 .accessibilityIdentifier("job-enabled")
-            TextField("备注", text: $draft.comment)
-                .accessibilityIdentifier("job-comment")
+            LabeledContent("备注") {
+                TextField("无", text: $draft.comment)
+                    .multilineTextAlignment(.trailing)
+                    .accessibilityIdentifier("job-comment")
+            }
         } header: {
             Text("常规")
         } footer: {
