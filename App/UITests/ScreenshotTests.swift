@@ -134,7 +134,15 @@ class ScreenshotTestCase: XCTestCase {
         }
         dismissSystemBanners()
         let enabled = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: target)
-        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 20), .completed, "\(identifier) is disabled")
+        if XCTWaiter.wait(for: [enabled], timeout: 20) != .completed {
+            // Say whether the element is really disabled or gone because the screen changed under
+            // the test (a page popped, a sheet covered it), and keep a picture of that moment.
+            let gone = !target.exists
+            let bar = app.navigationBars.firstMatch
+            let screenTitle = bar.exists ? bar.identifier : "no navigation bar"
+            snapshot("not-enabled-\(identifier)")
+            XCTFail("\(identifier) is \(gone ? "gone" : "disabled") after 20 s (screen: \(screenTitle))")
+        }
         waitUntilStill(target)
         target.tap()
     }

@@ -78,6 +78,10 @@ class TourTestCase: ScreenshotTestCase {
 
     private(set) var log: [String] = []
     private var problems: [String] = []
+    /// Where the tour is: the page step being replayed or the control being handled, so a failure
+    /// that stops the test (a UI query timing out unwinds it) still says where it happened.
+    private var activity = "starting"
+    private var summaryWritten = false
     private var pageIndex = 0
     private var shotIndex = 0
     private var scrolls = 0
@@ -134,6 +138,7 @@ class TourTestCase: ScreenshotTestCase {
             passState = [:]
             currentPage = page
             log = ["# \(page.name) (\(appearanceSuffix), \(crawl ? "full tour" : "base only"))"]
+            activity = "reaching the page"
             let pageStart = Date()
             // One retry: a launch can stall on a step now and then.
             if reach(page) || reach(page) {
@@ -146,24 +151,56 @@ class TourTestCase: ScreenshotTestCase {
                 shot("unreachable")
             }
             log.append("page time \(Int(Date().timeIntervalSince(pageStart)))s")
-            let attachment = XCTAttachment(string: log.joined(separator: "\n"))
-            attachment.name = String(format: "tourlog-T%02d-%@-%@", index, page.name, appearanceSuffix)
-            attachment.lifetime = .keepAlways
-            add(attachment)
+            addPageLog()
         }
         app?.terminate()
         XCUIDevice.shared.appearance = .light
-        let total = Int(Date().timeIntervalSince(started))
-        let summary = XCTAttachment(string: (["total \(total)s"] + problems).joined(separator: "\n"))
-        summary.name = "tourlog-summary-\(String(describing: type(of: self)))-\(name.split(separator: " ").last?.dropLast() ?? "")"
-        summary.lifetime = .keepAlways
-        add(summary)
+        addSummary(total: Int(Date().timeIntervalSince(started)))
         if !problems.isEmpty {
             XCTFail("tour problems:\n" + problems.joined(separator: "\n"))
         }
     }
 
     func note(_ line: String) { log.append(line) }
+
+    private func addPageLog() {
+        let attachment = XCTAttachment(string: log.joined(separator: "\n"))
+        attachment.name = String(format: "tourlog-T%02d-%@-%@", pageIndex, currentPage?.name ?? "page", appearanceSuffix)
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func addSummary(total: Int?) {
+        let head = total.map { "total \($0)s" } ?? "stopped early"
+        let summary = XCTAttachment(string: ([head] + problems).joined(separator: "\n"))
+        summary.name = "tourlog-summary-\(String(describing: type(of: self)))-\(name.split(separator: " ").last?.dropLast() ?? "")"
+        summary.lifetime = .keepAlways
+        add(summary)
+        summaryWritten = true
+    }
+
+    /// Every issue (also the ones swallowed by the tour's expected-failure scope) becomes a page
+    /// problem naming the page and the step or control, so the CI summary says what went wrong.
+    override func record(_ issue: XCTIssue) {
+        let text = issue.compactDescription
+        if !text.hasPrefix("tour problems") {
+            let page = currentPage?.name ?? "before the first page"
+            problems.append("\(page): failed while \(activity): \(text)")
+            log.append("  !! failed while \(activity): \(text)")
+        }
+        super.record(issue)
+    }
+
+    override func tearDown() {
+        // A failure that unwinds the test skips the end of runTour: still publish what we have.
+        if !summaryWritten, currentPage != nil {
+            problems.append("\(currentPage?.name ?? "page"): test stopped while \(activity); later pages not run")
+            addPageLog()
+            addSummary(total: nil)
+            app?.terminate()
+        }
+        super.tearDown()
+    }
 
     func shot(_ what: String) {
         shotIndex += 1
@@ -207,6 +244,7 @@ class TourTestCase: ScreenshotTestCase {
     func replay(_ page: TourPage, from start: Int) -> Bool {
         for index in start..<page.steps.count {
             let step = page.steps[index]
+            activity = "step \(index) \"\(step.label)\""
             step.action(self)
             if !waitFor(step.marker, timeout: 12) {
                 note("  ! step \(index) \"\(step.label)\" did not arrive")
@@ -707,6 +745,7 @@ class TourTestCase: ScreenshotTestCase {
     // MARK: Base screenshots (light)
 
     func baseShots(_ page: TourPage) {
+        activity = "taking the base screenshots"
         shot("v0-base")
         var screen = capture()
         note("viewport 0: \(screen.controls.count) controls")
@@ -862,6 +901,7 @@ class TourTestCase: ScreenshotTestCase {
                 scrolls = 0
                 reach(page)
             }
+            activity = "running the page extras"
             extras(self, page)
         }
         let skipped = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
@@ -875,6 +915,7 @@ class TourTestCase: ScreenshotTestCase {
     func handle(_ control: TourControl, screen before: TourScreen, page: TourPage, done: inout Set<String>) -> Bool {
         let started = Date()
         let beforeKeys = Set(before.allControls.map(\.key))
+        activity = "handling \(control.key)"
         tapAt(control)
         pause(0.9)
         let after = capture()
