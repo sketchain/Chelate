@@ -76,6 +76,7 @@ struct BackupJobDetailView: View {
             Button { model.runTarget = job } label: {
                 HStack {
                     Label("现在运行", systemImage: "play")
+                        .foregroundStyle(runMissing.isEmpty && !busy ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
                     Spacer()
                     if busy { ProgressView() }
                 }
@@ -83,7 +84,7 @@ struct BackupJobDetailView: View {
             .disabled(!runMissing.isEmpty || busy)
             .accessibilityIdentifier("backup-job-run")
         } footer: {
-            MissingPermissionLabel(action: "运行", missing: runMissing)
+            if !runMissing.isEmpty { NoPermissionLabel(text: "无法运行：\(BackupJobText.missing(runMissing))") }
         }
         Section("常规") {
             InfoRow(title: "节点", value: job.node ?? String(localized: "所有"))

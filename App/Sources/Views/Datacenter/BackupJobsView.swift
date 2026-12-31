@@ -396,6 +396,19 @@ enum BackupJobText {
         }
     }
 
+    /// Missing privileges grouped by privilege: running a job needs one per guest.
+    static func missing(_ needs: [PermissionNeed]) -> String {
+        var order: [Privilege] = []
+        for need in needs where !order.contains(need.privilege) { order.append(need.privilege) }
+        return order.map { privilege in
+            let paths = needs.filter { $0.privilege == privilege }.map(\.path)
+            let shown = paths.prefix(3).joined(separator: "、")
+            return paths.count > 3
+                ? String(localized: "缺少 \(shown) 等 \(paths.count) 处的 \(privilege.rawValue)")
+                : String(localized: "缺少 \(shown) 上的 \(privilege.rawValue)")
+        }.joined(separator: "；")
+    }
+
     static func list(_ vmids: [Int]) -> String { vmids.map(String.init).joined(separator: ", ") }
 
     static func mode(_ mode: BackupJobDraft.SelectionMode) -> String {

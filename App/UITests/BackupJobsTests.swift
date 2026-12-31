@@ -39,6 +39,10 @@ class BackupJobsScreenshots: ScreenshotTestCase {
         settle(1)
     }
 
+    private func labelled(_ text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
     /// Scrolls until the element is clear of the bars at both ends.
     private func reveal(_ identifier: String) -> XCUIElement {
         let target = element(identifier)
@@ -124,13 +128,11 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             shot("simulator-empty")
             tap("schedule-presets")
             shot("simulator-presets")
-            let preset = app.buttons.matching(NSPredicate(format: "label CONTAINS 'mon..fri 00:00'")).firstMatch
-            XCTAssertTrue(preset.waitForExistence(timeout: 5), "missing preset")
-            preset.tap()
+            menuItem("周一到周五 00:00")
             settle(2)
             shot("simulator-result")
             type("schedule-field", "abc")
-            XCTAssertTrue(app.staticTexts["计划格式不对"].firstMatch.waitForExistence(timeout: 8), "bad schedule not reported")
+            XCTAssertTrue(labelled("计划格式不对").waitForExistence(timeout: 8), "bad schedule not reported")
             shot("simulator-invalid")
             tap("simulator-done", scrolling: false)
             waitClosed("simulator-done")
@@ -163,8 +165,8 @@ class BackupJobsScreenshots: ScreenshotTestCase {
 
             let guest = element("backup-guest-100")
             for _ in 0..<4 where !guest.exists || !guest.isHittable { app.swipeUp() }
-            app.staticTexts["debian-web"].firstMatch.tap()
-            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'scsi0'")).firstMatch.waitForExistence(timeout: 5), "no disks shown")
+            reveal("backup-guest-100").tap()
+            XCTAssertTrue(labelled("scsi0").waitForExistence(timeout: 5), "no disks shown")
             settle(1)
             shot("job-detail-guests")
             app.swipeUp()
@@ -225,7 +227,7 @@ class BackupJobsScreenshots: ScreenshotTestCase {
 
             tap("job-notification")
             shot("page-notification")
-            app.staticTexts["使用 sendmail 发送电子邮件（旧版）"].firstMatch.tap()
+            menuItem("使用 sendmail 发送电子邮件（旧版）")
             type("job-mailto", "admin@example.com")
             pick("job-mailnotification", "仅在失败时")
             shot("page-notification-mail")
@@ -333,6 +335,8 @@ class BackupJobsScreenshots: ScreenshotTestCase {
             assertOff("backup-job-run", opens: app.alerts.firstMatch, "run works without VM.Backup")
             flip("backup-job-enabled")
             XCTAssertFalse(app.staticTexts["已停用"].exists, "the switch works without Sys.Modify")
+            for _ in 0..<5 { app.swipeUp() }
+            shot("readonly-detail-bottom")
         }
     }
 }
