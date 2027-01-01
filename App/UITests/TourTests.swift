@@ -78,6 +78,10 @@ class TourTestCase: ScreenshotTestCase {
 
     private(set) var log: [String] = []
     private var problems: [String] = []
+    /// Where the tour is: the page step being replayed or the control being handled, so a failure
+    /// that stops the test (a UI query timing out unwinds it) still says where it happened.
+    private var activity = "starting"
+    private var summaryWritten = false
     private var pageIndex = 0
     private var shotIndex = 0
     private var scrolls = 0
@@ -134,6 +138,7 @@ class TourTestCase: ScreenshotTestCase {
             passState = [:]
             currentPage = page
             log = ["# \(page.name) (\(appearanceSuffix), \(crawl ? "full tour" : "base only"))"]
+            activity = "reaching the page"
             let pageStart = Date()
             // One retry: a launch can stall on a step now and then.
             if reach(page) || reach(page) {
@@ -146,24 +151,56 @@ class TourTestCase: ScreenshotTestCase {
                 shot("unreachable")
             }
             log.append("page time \(Int(Date().timeIntervalSince(pageStart)))s")
-            let attachment = XCTAttachment(string: log.joined(separator: "\n"))
-            attachment.name = String(format: "tourlog-T%02d-%@-%@", index, page.name, appearanceSuffix)
-            attachment.lifetime = .keepAlways
-            add(attachment)
+            addPageLog()
         }
         app?.terminate()
         XCUIDevice.shared.appearance = .light
-        let total = Int(Date().timeIntervalSince(started))
-        let summary = XCTAttachment(string: (["total \(total)s"] + problems).joined(separator: "\n"))
-        summary.name = "tourlog-summary-\(String(describing: type(of: self)))-\(name.split(separator: " ").last?.dropLast() ?? "")"
-        summary.lifetime = .keepAlways
-        add(summary)
+        addSummary(total: Int(Date().timeIntervalSince(started)))
         if !problems.isEmpty {
             XCTFail("tour problems:\n" + problems.joined(separator: "\n"))
         }
     }
 
     func note(_ line: String) { log.append(line) }
+
+    private func addPageLog() {
+        let attachment = XCTAttachment(string: log.joined(separator: "\n"))
+        attachment.name = String(format: "tourlog-T%02d-%@-%@", pageIndex, currentPage?.name ?? "page", appearanceSuffix)
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func addSummary(total: Int?) {
+        let head = total.map { "total \($0)s" } ?? "stopped early"
+        let summary = XCTAttachment(string: ([head] + problems).joined(separator: "\n"))
+        summary.name = "tourlog-summary-\(String(describing: type(of: self)))-\(name.split(separator: " ").last?.dropLast() ?? "")"
+        summary.lifetime = .keepAlways
+        add(summary)
+        summaryWritten = true
+    }
+
+    /// Every issue (also the ones swallowed by the tour's expected-failure scope) becomes a page
+    /// problem naming the page and the step or control, so the CI summary says what went wrong.
+    override func record(_ issue: XCTIssue) {
+        let text = issue.compactDescription
+        if !text.hasPrefix("tour problems") {
+            let page = currentPage?.name ?? "before the first page"
+            problems.append("\(page): failed while \(activity): \(text)")
+            log.append("  !! failed while \(activity): \(text)")
+        }
+        super.record(issue)
+    }
+
+    override func tearDown() {
+        // A failure that unwinds the test skips the end of runTour: still publish what we have.
+        if !summaryWritten, currentPage != nil {
+            problems.append("\(currentPage?.name ?? "page"): test stopped while \(activity); later pages not run")
+            addPageLog()
+            addSummary(total: nil)
+            app?.terminate()
+        }
+        super.tearDown()
+    }
 
     func shot(_ what: String) {
         shotIndex += 1
@@ -207,6 +244,7 @@ class TourTestCase: ScreenshotTestCase {
     func replay(_ page: TourPage, from start: Int) -> Bool {
         for index in start..<page.steps.count {
             let step = page.steps[index]
+            activity = "step \(index) \"\(step.label)\""
             step.action(self)
             if !waitFor(step.marker, timeout: 12) {
                 note("  ! step \(index) \"\(step.label)\" did not arrive")
@@ -299,7 +337,19 @@ class TourTestCase: ScreenshotTestCase {
                 }
             }
             // A step further up the path is showing: replay the rest (then the scroll position).
-            if let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
+            // Not while a sheet sits over it (e.g. the task progress sheet after 备份): the steps
+            // below the sheet are still in the tree, but their taps would land on the sheet.
+            let sheetOver = !pageNavTitle.isEmpty && screen.frontNavFrame.minY > pageNavFrame.minY + 20
+            // A page pushed over ours inside the same sheet (a form's sub-page): the steps before
+            // the sheet are still in the tree, so go back first instead of replaying from them.
+            let backToPage = app.navigationBars.buttons["BackButton"]
+            if covered, !sheetOver, screen.frontNavTitle != pageNavTitle, visible(backToPage), backToPage.label == pageNavTitle {
+                tapCenter(backToPage)
+                how.append("back")
+                pause(0.8)
+                continue
+            }
+            if !sheetOver, let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
                 if replay(page, from: reached + 1) {
                     reapplyPosition()
                     how.append("replay from \(reached + 1)")
@@ -314,7 +364,7 @@ class TourTestCase: ScreenshotTestCase {
             let elsewhere = screen.frontNavTitle != pageNavTitle || isSheet
             let back = app.navigationBars.buttons["BackButton"]
             if elsewhere && isSheet {
-                if attempt < 2, let close = screen.allControls.first(where: { ["取消", "关闭", "完成", "Close", "Cancel", "Done"].contains($0.label) && screen.frontNavFrame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) {
+                if attempt < 2, let close = screen.allControls.first(where: { ["取消", "关闭", "完成", "后台运行", "Close", "Cancel", "Done"].contains($0.label) && screen.frontNavFrame.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY)) }) {
                     tapAt(close)
                     how.append("close:\(close.label)")
                 } else {
@@ -341,8 +391,9 @@ class TourTestCase: ScreenshotTestCase {
         }
         how.append("relaunch")
         if !reach(page) {
-            problems.append("\(page.name): lost the page and could not reach it again")
+            problems.append("\(page.name): lost the page and could not reach it again (after: \(how.joined(separator: ",")))")
             note("  ! could not reach the page again")
+            shot("lost-page")
         }
         reapplyPosition()
         return how.joined(separator: ",")
@@ -600,9 +651,10 @@ class TourTestCase: ScreenshotTestCase {
             // The backup mode ("停机" / "模式未知") loads after the row appears.
             text = String(text[..<mode.lowerBound])
         }
-        if identifier == "Increment" || identifier == "Decrement" {
-            // "核心、6, 增量" → "核心, 增量"
-            text = text.replacingOccurrences(of: #"、[^,]*,"#, with: ",", options: .regularExpression)
+        if ["Increment", "Decrement"].contains(where: { identifier == $0 || identifier.hasSuffix("-" + $0) }) {
+            // A stepper's label carries its value: "核心、6, 增量" → "核心, 增量",
+            // "迭代次数：11, 增量" → "迭代次数, 增量".
+            text = text.replacingOccurrences(of: #"[、：:][^,]*,"#, with: ",", options: .regularExpression)
         }
         return text
     }
@@ -707,6 +759,7 @@ class TourTestCase: ScreenshotTestCase {
     // MARK: Base screenshots (light)
 
     func baseShots(_ page: TourPage) {
+        activity = "taking the base screenshots"
         shot("v0-base")
         var screen = capture()
         note("viewport 0: \(screen.controls.count) controls")
@@ -862,6 +915,7 @@ class TourTestCase: ScreenshotTestCase {
                 scrolls = 0
                 reach(page)
             }
+            activity = "running the page extras"
             extras(self, page)
         }
         let skipped = seen.keys.filter { !done.contains($0) && !disabled.contains($0) && !menus.contains(Self.menuKey(seen[$0]!)) }.sorted()
@@ -875,6 +929,7 @@ class TourTestCase: ScreenshotTestCase {
     func handle(_ control: TourControl, screen before: TourScreen, page: TourPage, done: inout Set<String>) -> Bool {
         let started = Date()
         let beforeKeys = Set(before.allControls.map(\.key))
+        activity = "handling \(control.key)"
         tapAt(control)
         pause(0.9)
         let after = capture()
@@ -1330,8 +1385,41 @@ enum TourPages {
         return page("ct-wizard-\(index)\(advanced ? "-adv" : "")", steps)
     }
 
+    // Datacenter → 备份作业: list, detail, the new and edit forms with each sub-page, the guests
+    // without a job and the schedule simulator.
+    static let backupJobsStep = step("backup jobs", .id("backup-job-backup-nightly")) {
+        $0.tapID("datacenter-backup", until: .id("backup-job-backup-nightly"))
+    }
+    // By its title (the job's comment): the 「现在运行」 row at the top drops out of the tree once
+    // the page is scrolled down, and the tour would take the page for lost.
+    static let backupJobDetail = step("job detail", .nav("每晚备份在跑的服务")) {
+        $0.tapID("backup-job-backup-nightly", until: .nav("每晚备份在跑的服务"))
+    }
+    static let backupJobEdit = step("edit job", .nav("编辑备份作业")) { $0.tapID("backup-job-edit", until: .nav("编辑备份作业")) }
+    static let backupJobNew = step("new job", .nav("新增备份作业")) { $0.tapID("backup-job-add", until: .nav("新增备份作业")) }
+
+    static func jobSubpage(_ id: String, _ title: String) -> TourStep {
+        step(title, .nav(title)) { $0.tapID(id, until: .nav(title)) }
+    }
+
+    static let backupJobs: [TourPage] = [
+        page("backup-jobs", [home, datacenter, backupJobsStep]),
+        page("backup-job-detail", [home, datacenter, backupJobsStep, backupJobDetail], budget: 900),
+        page("backup-job-new", [home, datacenter, backupJobsStep, backupJobNew], budget: 1500),
+        page("backup-job-edit", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit], budget: 1500),
+        page("backup-job-guests", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-guests", "要包括的客户机")]),
+        page("backup-job-notification", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-notification", "通知")]),
+        page("backup-job-retention", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-retention", "保留")]),
+        page("backup-job-notes", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-notes", "备注模板")]),
+        page("backup-job-advanced", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-advanced", "高级")]),
+        page("backup-job-new-advanced", [home, datacenter, backupJobsStep, backupJobNew, jobSubpage("job-advanced", "高级")]),
+        page("backup-job-edit-simulator", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-simulator", "调度模拟器")]),
+        page("backup-uncovered", [home, datacenter, backupJobsStep, jobSubpage("backup-uncovered", "没有备份作业的客户机")]),
+        page("backup-simulator", [home, datacenter, backupJobsStep, jobSubpage("backup-simulator", "调度模拟器")]),
+    ]
+
     static let all: [TourPage] = homeAndSettings + datacenterAndTasks + overviewAndNodes + nodeTools + guestVM
-        + guestSheets + otherGuests + storage
+        + guestSheets + otherGuests + storage + backupJobs
         + (0..<8).map { vmWizard($0, advanced: true) } + (0..<8).map { ctWizard($0, advanced: true) }
 
     /// Light: every page plus the wizard steps without 高级.
@@ -1392,6 +1480,14 @@ final class TourStorage: TourTestCase {
     func test2() { runTour(slice(TourPages.storage, 2..<99)) }
 }
 
+final class TourBackupJobs: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func test1ListDetail() { runTour(slice(TourPages.backupJobs, 0..<2)) }
+    func test2New() { runTour(slice(TourPages.backupJobs, 2..<3)) }
+    func test3Edit() { runTour(slice(TourPages.backupJobs, 3..<4)) }
+    func test4SubPages() { runTour(slice(TourPages.backupJobs, 4..<99)) }
+}
+
 final class TourVMWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
     // Every step is a long form (each picker, field and alert is tried): more time per page, two
@@ -1430,12 +1526,15 @@ final class TourLightPages: TourTestCase {
     }
     func test1() { runTour(slice(pages, 0..<23)) }
     func test2() { runTour(slice(pages, 23..<99)) }
+    func test3BackupJobs() { runTour(TourPages.numbered(TourPages.backupJobs)) }
 }
 
 final class TourLightWizards: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .light }
-    func test1Advanced() {
-        runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) } + (0..<8).map { TourPages.ctWizard($0, advanced: true) }))
-    }
-    func test2Basic() { runTour(TourPages.numbered(TourPages.lightExtra)) }
+    // Four tests of 8 pages: a stalled accessibility query on the hosted simulator stops a test,
+    // and then only the rest of that quarter is lost (listed as a page problem).
+    func test1VMAdvanced() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: true) })) }
+    func test2CTAdvanced() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: true) })) }
+    func test3VMBasic() { runTour(TourPages.numbered((0..<8).map { TourPages.vmWizard($0, advanced: false) })) }
+    func test4CTBasic() { runTour(TourPages.numbered((0..<8).map { TourPages.ctWizard($0, advanced: false) })) }
 }

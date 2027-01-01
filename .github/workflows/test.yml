@@ -1,18 +1,19 @@
 name: Test widget variant
 
 # Unit tests + UI tests (screenshot walkthrough and the all-controls tour) on the widget variant.
-# Runs on every push to dev and claude/* branches, or by hand (Actions → this workflow → Run
-# workflow). scripts/ci-plan.py picks the shards: all by default, or only some (workflow inputs, or a
-# `CI-Shards:` / `CI-Only:` line in the commit message) while fixing tests. The UI tests are
+# Runs on pushes to claude/* branches, or by hand (Actions → this workflow → Run workflow); pushes
+# to dev no longer run it, so merges don't keep cancelling a two-hour full run. scripts/ci-plan.py
+# picks the shards: everything on the test line's branch, by hand with empty inputs or with
+# `CI-Full: yes`; only the named ones with a `CI-Shards:` / `CI-Only:` line; otherwise nothing. The UI tests are
 # sharded over parallel jobs, one simulator each (parallel clones on one hosted runner time out). Each shard pushes its screenshots and a summary to the orphan
 # branch `ci-shots` (see scripts/publish-ci-shots.sh), so results can be read with `git fetch`.
 on:
   push:
-    branches: [dev, 'claude/**']
+    branches: ['claude/**']
   workflow_dispatch:
     inputs:
       shards:
-        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-10 (see scripts/ci-plan.py)'
+        description: 'Shards to run, space separated (empty = all): shots tour-1 … tour-12 (see scripts/ci-plan.py)'
         required: false
         default: ''
       only:
@@ -51,11 +52,13 @@ jobs:
           INPUT_SHARDS: ${{ inputs.shards }}
           INPUT_ONLY: ${{ inputs.only }}
           MSG: ${{ github.event.head_commit.message }}
+          EVENT: ${{ github.event_name }}
         run: python3 scripts/ci-plan.py | tee -a "$GITHUB_OUTPUT"
 
   test:
     name: Test (${{ matrix.shard }})
     needs: plan
+    if: needs.plan.outputs.shards != ''
     runs-on: macos-latest
     timeout-minutes: 120
     strategy:
@@ -143,7 +146,7 @@ jobs:
   fallback:
     name: Mark missing results
     needs: [plan, test]
-    if: always() && needs.plan.result == 'success' && needs.test.result != 'success'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.shards != '' && needs.test.result != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -2,7 +2,7 @@
 
 Chelate 是一个原生 iOS 版 [Proxmox VE](https://www.proxmox.com/) 客户端（SwiftUI），面向 PVE 9.x，所有请求直连 `https://<host>:<port>/api2/json`（默认端口 8006）。
 
-## 功能（v0.3）
+## 功能（v0.6）
 
 - 多服务器：增删改、切换；API Token 或账号密码（支持 TOTP / 恢复码二次验证、记住密码、ticket 自动续期）
 - 证书：先走系统信任，不受信任时展示 SHA-256 指纹由你确认并固定；指纹变化会明确报警。REST、WebSocket、WKWebView 共用同一套校验
@@ -26,6 +26,7 @@ Chelate 是一个原生 iOS 版 [Proxmox VE](https://www.proxmox.com/) 客户端
 - 硬件：处理器、内存修改，磁盘扩容（只能扩大，提交前确认新大小）；需要重启才生效的项标「重启后生效」
 - 节点：系统日志（journal，往上滑加载更早记录，关键词搜索，时间范围）、更新（可更新软件包、changelog、apt update、升级 Shell）
 - 数据中心：HA（仲裁、资源状态）、复制任务状态（只读）；数据中心 / 节点 / guest 三层防火墙开关和规则（只读），开启数据中心防火墙前始终警告
+- 备份作业（数据中心 → 备份）：列表、详情、新增 / 编辑、启用 / 停用、删除（始终确认）、现在运行（缺权限时置灰并说明缺哪些），带调度模拟器，可查看没被任何备份作业覆盖的客户机
 - 接口层由 PVE 9.2 API schema 生成（全部 716 个接口的带类型请求），见 `Schema/README.md`
 
 ## 仓库结构
@@ -107,7 +108,7 @@ UI 测试 `ChelateUITests`（只在小组件版上跑）在演示模式下依次
 | 触发 | Workflow | 内容 |
 | --- | --- | --- |
 | push 到 `dev`、所有 PR | `CI` | 三个 job 并行：Linux：生成器测试 + 检查生成代码是否最新 + PVEKit `swift build && swift test`；macOS 打包（标准版、小组件版各一个 job）：无签名 archive + 打包 ipa。不跑 XCTest |
-| push 到 `dev`、`claude/*`，或手动 | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试、截图 UI 测试和全按钮巡检）。分成 11 个并行 job（`shots` = 单元测试 + 截图测试，`tour-1`…`tour-10` = 巡检，向导每步一张长表单，按步骤拆在两组 job 里，分法见 `scripts/ci-plan.py`），每个 job 只用一台模拟器（同一台机器上开多个模拟器分身会启动超时）。各自导出截图，推送到 `ci-shots` 分支；每个巡检 job 的 summary.md 末尾列出「没点到的按钮」。修测试时可以只跑一部分：手动触发时填 `shards` / `only`，或在提交说明里写一行 `CI-Shards: tour-5 tour-10` / `CI-Only: ChelateUITests/TourCTWizard` |
+| push 到 `claude/*`，或手动（push `dev` 不再触发） | `Test widget variant` | 小组件版 `xcodebuild test`（模拟器，单元测试、截图 UI 测试和全按钮巡检）。分成 13 个并行 job（`shots` = 单元测试 + 截图测试，`tour-1`…`tour-12` = 巡检，向导每步一张长表单，按步骤拆在两组 job 里，分法见 `scripts/ci-plan.py`），每个 job 只用一台模拟器（同一台机器上开多个模拟器分身会启动超时）。各自导出截图，推送到 `ci-shots` 分支；每个巡检 job 的 summary.md 末尾列出「没点到的按钮」。全量只在测试线分支（`scripts/ci-plan.py` 里的 `FULL_RUN_BRANCH`）、手动触发且不填参数、或提交说明写 `CI-Full: yes` 时跑；其他分支的 push 只跑提交说明里 `CI-Shards: tour-5 tour-10` / `CI-Only: ChelateUITests/TourCTWizard` 点名的部分，没写就不跑。手动触发也可以填 `shards` / `only` |
 | push 到 `main`，或在 `main` 上手动运行 | `Release` | 按 `VERSION` 计算 `vX.Y.Z` → 两个变体构建、无签名 archive、打包 → 校验和 → release notes → 全部成功后才打 tag 并推送 → 创建 GitHub Release。不跑任何 XCTest；手动运行与 push 触发逻辑相同，已发布过的 commit 复用已有 tag |
 
 - **dev 构建**：在 Actions 对应运行的 *Artifacts* 中下载 `Chelate-dev-<short sha>-unsigned.ipa`（标准版）和 `Chelate-dev-<short sha>-widget-unsigned.ipa`（小组件版），保留 30 天。其 `CFBundleShortVersionString` 为最近一个已发布 tag 的版本（还没有 tag 时为 `0.0.0`）。
