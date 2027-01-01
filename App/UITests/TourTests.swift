@@ -651,9 +651,10 @@ class TourTestCase: ScreenshotTestCase {
             // The backup mode ("停机" / "模式未知") loads after the row appears.
             text = String(text[..<mode.lowerBound])
         }
-        if identifier == "Increment" || identifier == "Decrement" {
-            // "核心、6, 增量" → "核心, 增量"
-            text = text.replacingOccurrences(of: #"、[^,]*,"#, with: ",", options: .regularExpression)
+        if ["Increment", "Decrement"].contains(where: { identifier == $0 || identifier.hasSuffix("-" + $0) }) {
+            // A stepper's label carries its value: "核心、6, 增量" → "核心, 增量",
+            // "迭代次数：11, 增量" → "迭代次数, 增量".
+            text = text.replacingOccurrences(of: #"[、：:][^,]*,"#, with: ",", options: .regularExpression)
         }
         return text
     }
