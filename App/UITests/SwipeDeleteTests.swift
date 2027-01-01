@@ -4,8 +4,12 @@ import XCTest
 /// with `role: .destructive` makes the list take the row out right away, before the question is
 /// answered, and it stays out after 「取消」 (docs/ui-guidelines.md). One check per list.
 class SwipeDeleteCancelTests: ScreenshotTestCase {
+    /// The list cells holding an element with this identifier (a row view's identifier can also
+    /// land on the texts and icons inside it, and a swipe on a small icon does not open the actions).
     private func rows(_ identifier: String) -> XCUIElementQuery {
-        app.descendants(matching: .any).matching(identifier: identifier)
+        let own = app.cells.matching(identifier: identifier)
+        _ = own.firstMatch.waitForExistence(timeout: 2)
+        return own.count > 0 ? own : app.cells.containing(NSPredicate(format: "identifier == %@", identifier))
     }
 
     /// Taps the first element with this label, scrolling down to it first.
@@ -35,7 +39,7 @@ class SwipeDeleteCancelTests: ScreenshotTestCase {
         let row = list.firstMatch
         reveal(row)
         let before = list.count
-        let label = row.label
+        let label = row.staticTexts.firstMatch.label
         row.swipeLeft()
         let delete = app.buttons["删除"].firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 5), "\(name): missing swipe action 删除")
@@ -47,7 +51,7 @@ class SwipeDeleteCancelTests: ScreenshotTestCase {
         settle(1.5)
         snapshot("swipe-\(name)-after-cancel")
         XCTAssertEqual(list.count, before, "\(name): a row went missing after 取消")
-        let same = list.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        let same = list.containing(NSPredicate(format: "label == %@", label)).firstMatch
         XCTAssertTrue(same.exists, "\(name): \(label) gone after 取消")
         let frame = same.exists ? same.frame : .zero
         XCTAssertTrue(frame.height > 20 && same.isHittable, "\(name): \(label) no longer shown after 取消 (frame \(frame))")
