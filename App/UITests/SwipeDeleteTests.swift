@@ -40,9 +40,17 @@ class SwipeDeleteCancelTests: ScreenshotTestCase {
         reveal(row)
         let before = list.count
         let label = row.staticTexts.firstMatch.label
+        let band = row.frame
         row.swipeLeft()
-        let delete = app.buttons["删除"].firstMatch
-        XCTAssertTrue(delete.waitForExistence(timeout: 5), "\(name): missing swipe action 删除")
+        // The swipe action in this row's band, not another 「删除…」 button of the page.
+        let candidates = app.buttons.matching(NSPredicate(format: "label == '删除'"))
+        var delete: XCUIElement?
+        let deadline = Date().addingTimeInterval(5)
+        while delete == nil && Date() < deadline {
+            delete = candidates.allElementsBoundByIndex.first { $0.isHittable && abs($0.frame.midY - band.midY) < max(band.height, 44) }
+            if delete == nil { settle(0.3) }
+        }
+        guard let delete else { return XCTFail("\(name): missing swipe action 删除 in the row") }
         delete.tap()
         let cancel = app.alerts.firstMatch.buttons["取消"].firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 8), "\(name): no confirmation after 删除")

@@ -340,6 +340,15 @@ class TourTestCase: ScreenshotTestCase {
             // Not while a sheet sits over it (e.g. the task progress sheet after 备份): the steps
             // below the sheet are still in the tree, but their taps would land on the sheet.
             let sheetOver = !pageNavTitle.isEmpty && screen.frontNavFrame.minY > pageNavFrame.minY + 20
+            // A page pushed over ours inside the same sheet (a form's sub-page): the steps before
+            // the sheet are still in the tree, so go back first instead of replaying from them.
+            let backToPage = app.navigationBars.buttons["BackButton"]
+            if covered, !sheetOver, screen.frontNavTitle != pageNavTitle, visible(backToPage), backToPage.label == pageNavTitle {
+                tapCenter(backToPage)
+                how.append("back")
+                pause(0.8)
+                continue
+            }
             if !sheetOver, let reached = (0..<page.steps.count - 1).reversed().first(where: { isAt(page.steps[$0].marker) }) {
                 if replay(page, from: reached + 1) {
                     reapplyPosition()
@@ -1380,8 +1389,10 @@ enum TourPages {
     static let backupJobsStep = step("backup jobs", .id("backup-job-backup-nightly")) {
         $0.tapID("datacenter-backup", until: .id("backup-job-backup-nightly"))
     }
-    static let backupJobDetail = step("job detail", .id("backup-job-run")) {
-        $0.tapID("backup-job-backup-nightly", until: .id("backup-job-run"))
+    // By its title (the job's comment): the 「现在运行」 row at the top drops out of the tree once
+    // the page is scrolled down, and the tour would take the page for lost.
+    static let backupJobDetail = step("job detail", .nav("每晚备份在跑的服务")) {
+        $0.tapID("backup-job-backup-nightly", until: .nav("每晚备份在跑的服务"))
     }
     static let backupJobEdit = step("edit job", .nav("编辑备份作业")) { $0.tapID("backup-job-edit", until: .nav("编辑备份作业")) }
     static let backupJobNew = step("new job", .nav("新增备份作业")) { $0.tapID("backup-job-add", until: .nav("新增备份作业")) }
@@ -1392,9 +1403,9 @@ enum TourPages {
 
     static let backupJobs: [TourPage] = [
         page("backup-jobs", [home, datacenter, backupJobsStep]),
-        page("backup-job-detail", [home, datacenter, backupJobsStep, backupJobDetail]),
-        page("backup-job-new", [home, datacenter, backupJobsStep, backupJobNew], budget: 900),
-        page("backup-job-edit", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit], budget: 900),
+        page("backup-job-detail", [home, datacenter, backupJobsStep, backupJobDetail], budget: 900),
+        page("backup-job-new", [home, datacenter, backupJobsStep, backupJobNew], budget: 1500),
+        page("backup-job-edit", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit], budget: 1500),
         page("backup-job-guests", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-guests", "要包括的客户机")]),
         page("backup-job-notification", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-notification", "通知")]),
         page("backup-job-retention", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-retention", "保留")]),
@@ -1471,8 +1482,9 @@ final class TourStorage: TourTestCase {
 final class TourBackupJobs: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
     func test1ListDetail() { runTour(slice(TourPages.backupJobs, 0..<2)) }
-    func test2Forms() { runTour(slice(TourPages.backupJobs, 2..<4)) }
-    func test3SubPages() { runTour(slice(TourPages.backupJobs, 4..<99)) }
+    func test2New() { runTour(slice(TourPages.backupJobs, 2..<3)) }
+    func test3Edit() { runTour(slice(TourPages.backupJobs, 3..<4)) }
+    func test4SubPages() { runTour(slice(TourPages.backupJobs, 4..<99)) }
 }
 
 final class TourVMWizard: TourTestCase {
