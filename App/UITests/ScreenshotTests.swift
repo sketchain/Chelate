@@ -302,6 +302,11 @@ class SettingsScreenshots: ScreenshotTestCase {
             snapshot("10-settings")
 
             tap("settings-server-Homelab")
+            // A tap right after the list appears is now and then lost on the hosted simulator:
+            // tap once more if the row is still there.
+            if !element("server-fingerprint").waitForExistence(timeout: 5), element("settings-server-Homelab").exists {
+                tap("settings-server-Homelab")
+            }
             XCTAssertTrue(element("server-fingerprint").waitForExistence(timeout: 10), "server settings did not open")
             settle()
             snapshot("11-server-settings")
