@@ -13,6 +13,9 @@ enum DemoMode {
     static let chartSelectionArgument = "-ChelateDemoChartSelection"
 
     static let isEnabled = ProcessInfo.processInfo.arguments.contains(launchArgument)
+    /// Additionally answers every permission query with read-only privileges (`*.Audit`).
+    static let readOnlyArgument = "-ChelateDemoReadOnly"
+    static let isReadOnly = isEnabled && ProcessInfo.processInfo.arguments.contains(readOnlyArgument)
     static let pinsChartSelection = isEnabled && ProcessInfo.processInfo.arguments.contains(chartSelectionArgument)
 }
 
@@ -21,6 +24,7 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var startedTasks: [String: DemoData.StartedTask] = [:]
     private let configs = DemoConfigStore()
+    private let backupJobs = DemoBackupStore()
     /// Storage content removed or uploaded during this run, so the list shows the change.
     private var removedVolumes: Set<String> = []
     private var uploadedVolumes: [String: [[String: Any]]] = [:]
@@ -113,6 +117,7 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
         let timeframe = RRDTimeframe(rawValue: query["timeframe"] ?? "") ?? .hour
         let started = lock.withLock { startedTasks }
 
+        if let response = backupJobs.route(method: method, parts: parts, query: query) { return response }
         if method == "GET", let response = routeManagement(parts: parts, query: query, ok: ok) {
             return response
         }
@@ -175,7 +180,8 @@ final class DemoTransport: HTTPTransport, @unchecked Sendable {
                 return ok(start(node: c[0], type: "move_volume", id: c[1]))
             }
             if let c = match("nodes/*/vzdump", parts) {
-                return ok(start(node: c[0], type: "vzdump", id: query["vmid"] ?? "100"))
+                guard DemoBackupStore.startsTask(node: c[0], query: query) else { return ok("OK") }
+                return ok(start(node: c[0], type: "vzdump", id: DemoBackupStore.taskID(query: query)))
             }
             if let c = match("nodes/*/qemu", parts) {
                 return ok(start(node: c[0], type: query["archive"] != nil ? "qmrestore" : "qmcreate", id: query["vmid"] ?? DemoData.nextID()))
