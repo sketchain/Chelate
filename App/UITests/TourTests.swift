@@ -1375,8 +1375,39 @@ enum TourPages {
         return page("ct-wizard-\(index)\(advanced ? "-adv" : "")", steps)
     }
 
+    // Datacenter → 备份作业: list, detail, the new and edit forms with each sub-page, the guests
+    // without a job and the schedule simulator.
+    static let backupJobsStep = step("backup jobs", .id("backup-job-backup-nightly")) {
+        $0.tapID("datacenter-backup", until: .id("backup-job-backup-nightly"))
+    }
+    static let backupJobDetail = step("job detail", .id("backup-job-run")) {
+        $0.tapID("backup-job-backup-nightly", until: .id("backup-job-run"))
+    }
+    static let backupJobEdit = step("edit job", .nav("编辑备份作业")) { $0.tapID("backup-job-edit", until: .nav("编辑备份作业")) }
+    static let backupJobNew = step("new job", .nav("新增备份作业")) { $0.tapID("backup-job-add", until: .nav("新增备份作业")) }
+
+    static func jobSubpage(_ id: String, _ title: String) -> TourStep {
+        step(title, .nav(title)) { $0.tapID(id, until: .nav(title)) }
+    }
+
+    static let backupJobs: [TourPage] = [
+        page("backup-jobs", [home, datacenter, backupJobsStep]),
+        page("backup-job-detail", [home, datacenter, backupJobsStep, backupJobDetail]),
+        page("backup-job-new", [home, datacenter, backupJobsStep, backupJobNew], budget: 900),
+        page("backup-job-edit", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit], budget: 900),
+        page("backup-job-guests", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-guests", "要包括的客户机")]),
+        page("backup-job-notification", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-notification", "通知")]),
+        page("backup-job-retention", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-retention", "保留")]),
+        page("backup-job-notes", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-notes", "备注模板")]),
+        page("backup-job-advanced", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-advanced", "高级")]),
+        page("backup-job-new-advanced", [home, datacenter, backupJobsStep, backupJobNew, jobSubpage("job-advanced", "高级")]),
+        page("backup-job-edit-simulator", [home, datacenter, backupJobsStep, backupJobDetail, backupJobEdit, jobSubpage("job-simulator", "调度模拟器")]),
+        page("backup-uncovered", [home, datacenter, backupJobsStep, jobSubpage("backup-uncovered", "没有备份作业的客户机")]),
+        page("backup-simulator", [home, datacenter, backupJobsStep, jobSubpage("backup-simulator", "调度模拟器")]),
+    ]
+
     static let all: [TourPage] = homeAndSettings + datacenterAndTasks + overviewAndNodes + nodeTools + guestVM
-        + guestSheets + otherGuests + storage
+        + guestSheets + otherGuests + storage + backupJobs
         + (0..<8).map { vmWizard($0, advanced: true) } + (0..<8).map { ctWizard($0, advanced: true) }
 
     /// Light: every page plus the wizard steps without 高级.
@@ -1437,6 +1468,13 @@ final class TourStorage: TourTestCase {
     func test2() { runTour(slice(TourPages.storage, 2..<99)) }
 }
 
+final class TourBackupJobs: TourTestCase {
+    override var appearance: XCUIDevice.Appearance { .dark }
+    func test1ListDetail() { runTour(slice(TourPages.backupJobs, 0..<2)) }
+    func test2Forms() { runTour(slice(TourPages.backupJobs, 2..<4)) }
+    func test3SubPages() { runTour(slice(TourPages.backupJobs, 4..<99)) }
+}
+
 final class TourVMWizard: TourTestCase {
     override var appearance: XCUIDevice.Appearance { .dark }
     // Every step is a long form (each picker, field and alert is tried): more time per page, two
@@ -1475,6 +1513,7 @@ final class TourLightPages: TourTestCase {
     }
     func test1() { runTour(slice(pages, 0..<23)) }
     func test2() { runTour(slice(pages, 23..<99)) }
+    func test3BackupJobs() { runTour(TourPages.numbered(TourPages.backupJobs)) }
 }
 
 final class TourLightWizards: TourTestCase {

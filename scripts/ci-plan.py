@@ -32,6 +32,7 @@ TOURS = {
     "tour-8": ["TourOtherGuests"],
     "tour-9": ["TourVMWizard/test3Steps4to5", "TourVMWizard/test4Steps6to7"],
     "tour-10": ["TourCTWizard/test3Steps4to5", "TourCTWizard/test4Steps6to7"],
+    "tour-11": ["TourBackupJobs"],
 }
 TOUR_CLASSES = sorted({t.split("/")[0] for tours in TOURS.values() for t in tours})
 SHARDS = {"shots": " ".join(f"-skip-testing:ChelateUITests/{t}" for t in TOUR_CLASSES)}
