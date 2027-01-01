@@ -1,0 +1,20 @@
+# datacenter (dark, full tour)
+002 cell|| → no change · restore: in place · 2.0s
+003 cell||#1 → no change · restore: in place · 2.0s
+004 cell||#2 → no change · restore: in place · 1.9s
+005 cell||#3 → no change · restore: in place · 1.9s
+006 button||管理器、pve (active, 2027年1月1日 hh:mm) → opened "管理器" · restore: close:完成 · 4.9s
+007 button||本地资源管理器、pve (active, 2027年1月1日 hh:mm) → opened "本地资源管理器" · restore: close:完成 · 5.2s
+008 button||本地资源管理器、pve2 (idle) → changed · restore: in place · 2.0s
+009 cell||#4 → no change · restore: in place · 2.1s
+010 cell||#5 → no change · restore: in place · 2.1s
+011 cell||#6 → no change · restore: in place · 2.0s
+012 cell||#7 → no change · restore: in place · 2.0s
+013 cell||#8 → no change · restore: in place · 2.0s
+014 cell||#9 → no change · restore: in place · 2.1s
+viewport 1
+  left untapped above: @834-1003
+016 button|datacenter-backup|备份 → opened "备份作业" · restore: back · 4.7s
+017 button|datacenter-firewall|防火墙 → opened "数据中心防火墙" · restore: back · 4.4s
+tapped 15 controls; disabled: 
+page time 63s

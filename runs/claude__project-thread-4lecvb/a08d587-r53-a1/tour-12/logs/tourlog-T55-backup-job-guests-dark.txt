@@ -1,0 +1,18 @@
+# backup-job-guests (dark, full tour)
+002 button|picker-toggle-all|全选 → revealed 1 controls · restore: in place · 4.9s
+003 button|picker-toggle-all|全不选 → revealed 1 controls · restore: in place · 4.7s
+004 search||名称、VMID 或类型 → keyboard · restore: keyboard,keyboard,keyboard stays · 41.4s
+005 switch|| → revealed 1 controls · restore: keyboard stays · 5.6s
+006 cell||#1 → no change · restore: keyboard stays · 3.1s
+007 cell|| → no change · restore: keyboard stays · 2.9s
+008 button||关闭 → changed · restore: in place · 4.3s
+second pass (fresh start)
+009 button|picker-guest-100|debian-web、100 · 虚拟机 · pve · 运行中 → changed · restore: in place · 3.4s
+010 button|picker-guest-101|win11-desktop、101 · 虚拟机 · pve · 已停止 → changed · restore: in place · 3.4s
+011 button|picker-guest-102|homeassistant、102 · 虚拟机 · pve · 运行中 → changed · restore: in place · 3.2s
+012 button|picker-guest-200|pihole、200 · 容器 · pve · 运行中 → changed · restore: in place · 3.3s
+013 button|picker-guest-201|build-runner、201 · 容器 · pve · 已停止 → changed · restore: in place · 3.3s
+014 button|picker-guest-9000|tpl-debian-13、9000 · 虚拟机 · pve · 模板 → changed · restore: in place · 3.3s
+015 button|picker-guest-9001|tpl-alpine、9001 · 容器 · pve · 模板 → changed · restore: in place · 3.3s
+tapped 14 controls; disabled: button|picker-toggle-all|全选
+page time 359s

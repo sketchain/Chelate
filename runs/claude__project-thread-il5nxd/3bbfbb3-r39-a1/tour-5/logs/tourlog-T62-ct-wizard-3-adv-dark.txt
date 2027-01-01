@@ -1,0 +1,15 @@
+# ct-wizard-3-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.3s
+003 cell|| → no change · restore: in place · 3.4s
+004 button|wizard-step-1|模板 → wizard step changed · restore: step bar · 9.6s
+005 button|wizard-step-2|磁盘 → wizard step changed · restore: step bar · 8.7s
+006 button|wizard-step-3|4、CPU → wizard step changed · restore: in place · 3.0s
+007 button|wizard-back|上一步 → wizard step changed · restore: step bar · 9.3s
+008 button|wizard-next|下一步 → wizard step changed · restore: step bar · 9.0s
+009 button|wizard-step-4|内存 → wizard step changed · restore: step bar · 8.0s
+010 field||核心 → keyboard · restore: keyboard · 9.2s
+011 field||CPU 限制 → keyboard · restore: keyboard · 6.8s
+012 field||CPU 权重 → keyboard · restore: keyboard · 10.8s
+015 button||取消 → alert "放弃新建容器？" [继续编辑 | 放弃] · restore: replay from 2 · 115.4s
+tapped 12 controls; disabled: button|wizard-step-4|5、内存; button|wizard-step-5|6、网络; button|wizard-step-6|7、DNS
+page time 338s

@@ -1,0 +1,162 @@
+Application, 0x11786a580, pid: 15072, label: 'Chelate' <App element pid: 15072>
+  Window (Main), 0x117868f00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4322756608.4>
+    Other, 0x117869040, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337783808.5>
+      Other, 0x117869180, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337482752.6>
+        Other, 0x1178692c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4322755584.7>
+          Other, 0x117869400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337246528.8>
+            Other, 0x117869540, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337776192.9>
+              Other, 0x117869680, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337776640.10>
+                Other, 0x1178697c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4339227520.12>
+                  Other, 0x117869900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4323780672.14>
+                    NavigationBar, 0x117869a40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '数据中心' <AX element pid: 15072, elementOrHash.elementID: 4339402240.94>
+                      Button, 0x117869b80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Chelate' <AX element pid: 15072, elementOrHash.elementID: 4904825088.95>
+                      StaticText, 0x117869cc0, {{167.0, 73.7}, {67.7, 20.7}}, label: '数据中心' <AX element pid: 15072, elementOrHash.elementID: 4322778112.96>
+                    Other, 0x117869e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4323783360.15>
+                      Other, 0x117869f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4323834304.17>
+                        Other, 0x11786a080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4322774528.97>
+                          Other, 0x11786a1c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337299264.98>
+                            CollectionView, 0x11786a300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4350876672.99>
+                              Other, 0x11786a440, {{-16.0, -1632.0}, {434.0, 2120.0}} <AX element pid: 15072, elementOrHash.elementID: 4904416768.100>
+                              Other, 0x11786b5c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337281088.101>
+                              Other, 0x11786b700, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337280192.102>
+                              Cell, 0x11786b840, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4840332800.103>
+                                Other, 0x11786b980, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4904410112.118>
+                                Other, 0x11786bac0, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337288960.119>
+                                  Other, 0x11786bc00, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4322690560.137>
+                                    Other, 0x11786bd40, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337300608.150>
+                                      StaticText, 0x11786be80, {{16.0, 116.0}, {370.0, 40.3}}, label: '高可用' <AX element pid: 15072, elementOrHash.elementID: 4337300160.159>
+                              Cell, 0x1072675c0, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4840327680.104>
+                                Other, 0x107267700, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4904402944.120>
+                                  Other, 0x107267840, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337284672.138>
+                                Other, 0x107267980, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337284224.121>
+                                  Other, 0x107267ac0, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4339118080.139>
+                                    Other, 0x107267c00, {{16.0, 156.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337301952.151>
+                                      StaticText, 0x107267d40, {{32.0, 172.3}, {34.0, 20.3}}, label: '集群' <AX element pid: 15072, elementOrHash.elementID: 4337301056.160>
+                                      StaticText, 0x107267e80, {{16.0, 156.3}, {370.0, 52.3}}, label: '集群、homelab' <AX element pid: 15072, elementOrHash.elementID: 4337301504.161>
+                              Cell, 0x117978000, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4840328960.105>
+                                Other, 0x117978140, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4904404480.122>
+                                  Other, 0x117978280, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337285568.140>
+                                Other, 0x1179783c0, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337285120.123>
+                                  Other, 0x117978500, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4339116544.141>
+                                    Other, 0x117978640, {{16.0, 208.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337279296.152>
+                                      StaticText, 0x117978780, {{32.0, 224.7}, {34.0, 20.3}}, label: '仲裁' <AX element pid: 15072, elementOrHash.elementID: 4337302400.162>
+                                      Other, 0x1179788c0, {{321.0, 230.3}, {9.0, 9.0}}, label: '仲裁、运行中' <AX element pid: 15072, elementOrHash.elementID: 4337302848.163>
+                                      StaticText, 0x117978a00, {{336.0, 224.7}, {34.0, 20.3}}, label: '仲裁、正常' <AX element pid: 15072, elementOrHash.elementID: 4337265600.164>
+                              Other, 0x117978b40, {{32.0, 207.7}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4904417280.106>
+                              Cell, 0x117978c80, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4840339200.177>
+                                Other, 0x117978dc0, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4905103360.190>
+                                  Other, 0x117978f00, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337328000.206>
+                                Other, 0x117979040, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337327552.191>
+                                  Other, 0x117979180, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4322698240.207>
+                                    Other, 0x1179792c0, {{16.0, 261.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337344384.222>
+                                      StaticText, 0x117979400, {{32.0, 277.0}, {34.0, 20.3}}, label: '节点' <AX element pid: 15072, elementOrHash.elementID: 4337343040.230>
+                                      StaticText, 0x117979540, {{16.0, 261.0}, {370.0, 52.3}}, label: '节点、2 / 2 在线' <AX element pid: 15072, elementOrHash.elementID: 4337343936.231>
+                              Other, 0x117979680, {{32.0, 260.0}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4907019264.178>
+                              Cell, 0x1179797c0, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4906467328.179>
+                                Other, 0x117979900, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4905104896.192>
+                                  Other, 0x117979a40, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337328896.208>
+                                Other, 0x117979b80, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337328448.193>
+                                  Other, 0x117979cc0, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4322699776.209>
+                                    Other, 0x117979e00, {{16.0, 313.3}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337346624.223>
+                                      Button, 0x117979f40, {{16.0, 313.3}, {370.0, 52.3}}, label: '管理器、pve (active, 2026年12月31日 20:58:16)' <AX element pid: 15072, elementOrHash.elementID: 4337346176.232>
+                                        StaticText, 0x11797a080, {{32.0, 329.3}, {50.7, 20.3}}, label: '管理器' <AX element pid: 15072, elementOrHash.elementID: 4337345280.239>
+                                        StaticText, 0x11797a1c0, {{125.3, 329.3}, {244.7, 20.3}}, label: 'pve (active, 2026年12月31日 20:58:16)' <AX element pid: 15072, elementOrHash.elementID: 4337345728.240>
+                              Other, 0x11797a300, {{32.0, 312.3}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4905091072.116>
+                              Cell, 0x11797a440, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4906468608.180>
+                                Other, 0x11797a580, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4905106944.194>
+                                  Other, 0x11797a6c0, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337329792.210>
+                                Other, 0x11797a800, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337329344.195>
+                                  Other, 0x11797a940, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4322701312.211>
+                                    Other, 0x11797aa80, {{16.0, 365.7}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337349312.224>
+                                      Button, 0x11797abc0, {{16.0, 365.7}, {370.0, 52.3}}, label: '本地资源管理器、pve (active, 2026年12月31日 20:58:17)' <AX element pid: 15072, elementOrHash.elementID: 4337348864.233>
+                                        StaticText, 0x11797ad00, {{32.0, 381.7}, {118.0, 20.3}}, label: '本地资源管理器' <AX element pid: 15072, elementOrHash.elementID: 4337347072.241>
+                                        StaticText, 0x11797ae40, {{188.3, 381.7}, {181.7, 20.3}}, label: 'pve (active, 2026年12月31日 20:58:17)' <AX element pid: 15072, elementOrHash.elementID: 4337347968.242>
+                              Other, 0x11797af80, {{32.0, 364.7}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4907017216.181>
+                              Cell, 0x11797b0c0, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4906469888.182>
+                                Other, 0x11797b200, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4352023040.196>
+                                  Other, 0x11797b340, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337330688.212>
+                                Other, 0x11797b480, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337330240.197>
+                                  Other, 0x11797b5c0, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4322702848.213>
+                                    Other, 0x11797b700, {{16.0, 418.0}, {370.0, 52.3}} <AX element pid: 15072, elementOrHash.elementID: 4337351104.225>
+                                      Button, 0x11797b840, {{16.0, 418.0}, {370.0, 52.3}}, label: '本地资源管理器、pve2 (idle)' <AX element pid: 15072, elementOrHash.elementID: 4337350656.234>
+                                        StaticText, 0x11797b980, {{32.0, 434.0}, {118.0, 20.3}}, label: '本地资源管理器' <AX element pid: 15072, elementOrHash.elementID: 4337349760.243>
+                                        StaticText, 0x11797bac0, {{288.7, 434.0}, {81.3, 20.3}}, label: 'pve2 (idle)' <AX element pid: 15072, elementOrHash.elementID: 4337350208.244>
+                              Other, 0x11797bc00, {{32.0, 417.0}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4907017728.183>
+                              Other, 0x11797bd40, {{-16.0, 488.0}, {434.0, 203.3}} <AX element pid: 15072, elementOrHash.elementID: 4904417792.107>
+                              Cell, 0x11797be80, {{16.0, 488.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4840334080.108>
+                                Other, 0x11797c000, {{16.0, 488.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4904411136.124>
+                                Other, 0x11797c140, {{16.0, 488.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337289408.125>
+                                  Other, 0x11797c280, {{16.0, 488.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4322692096.142>
+                                    Other, 0x11797c3c0, {{16.0, 488.0}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337277504.153>
+                                      StaticText, 0x11797c500, {{16.0, 488.0}, {370.0, 40.3}}, label: '高可用资源' <AX element pid: 15072, elementOrHash.elementID: 4337277952.165>
+                              Cell, 0x11797c640, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4906471168.184>
+                                Other, 0x11797c780, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4840485888.198>
+                                  Other, 0x11797c8c0, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337332032.214>
+                                Other, 0x11797ca00, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337331136.199>
+                                  Other, 0x11797cb40, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4906876928.215>
+                                    Other, 0x11797cc80, {{16.0, 528.3}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337323072.226>
+                                      StaticText, 0x11797cdc0, {{16.0, 528.3}, {370.0, 66.7}}, label: 'ct:200、started、节点 pve · 请求 started · DNS' <AX element pid: 15072, elementOrHash.elementID: 4337323968.235>
+                                        StaticText, 0x11797cf00, {{32.0, 543.3}, {50.3, 20.3}}, label: 'ct:200' <AX element pid: 15072, elementOrHash.elementID: 4337351552.245>
+                                        StaticText, 0x11797d040, {{315.7, 543.3}, {54.3, 20.3}}, label: 'started' <AX element pid: 15072, elementOrHash.elementID: 4337352000.246>
+                                        StaticText, 0x11797d180, {{32.0, 565.7}, {165.3, 14.3}}, label: '节点 pve · 请求 started · DNS' <AX element pid: 15072, elementOrHash.elementID: 4337324416.247>
+                              Cell, 0x11797d2c0, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4906472448.185>
+                                Other, 0x11797d400, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4907009024.200>
+                                  Other, 0x11797d540, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337332928.216>
+                                Other, 0x11797d680, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337332480.201>
+                                  Other, 0x11797d7c0, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4906878464.217>
+                                    Other, 0x11797d900, {{16.0, 595.0}, {370.0, 66.7}} <AX element pid: 15072, elementOrHash.elementID: 4337326208.227>
+                                      StaticText, 0x11797da40, {{16.0, 595.0}, {370.0, 66.7}}, label: 'vm:100、started、节点 pve · 请求 started' <AX element pid: 15072, elementOrHash.elementID: 4337326656.236>
+                                        StaticText, 0x11797db80, {{32.0, 610.0}, {56.0, 20.3}}, label: 'vm:100' <AX element pid: 15072, elementOrHash.elementID: 4337322624.248>
+                                        StaticText, 0x11797dcc0, {{315.7, 610.0}, {54.3, 20.3}}, label: 'started' <AX element pid: 15072, elementOrHash.elementID: 4337322176.249>
+                                        StaticText, 0x11797de00, {{32.0, 632.3}, {127.7, 14.3}}, label: '节点 pve · 请求 started' <AX element pid: 15072, elementOrHash.elementID: 4337327104.250>
+                              Other, 0x11797df40, {{32.0, 594.0}, {338.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4907018240.186>
+                              Cell, 0x11797e080, {{16.0, 661.7}, {370.0, 29.7}} <AX element pid: 15072, elementOrHash.elementID: 4840335360.109>
+                                Other, 0x11797e1c0, {{16.0, 661.7}, {370.0, 29.7}} <AX element pid: 15072, elementOrHash.elementID: 4904412672.126>
+                                Other, 0x11797e300, {{16.0, 661.7}, {370.0, 29.7}} <AX element pid: 15072, elementOrHash.elementID: 4337289856.127>
+                                  Other, 0x11797e440, {{16.0, 661.7}, {370.0, 29.7}} <AX element pid: 15072, elementOrHash.elementID: 4322693632.143>
+                                    Other, 0x11797e580, {{16.0, 661.7}, {370.0, 29.7}} <AX element pid: 15072, elementOrHash.elementID: 4337278848.154>
+                                      StaticText, 0x11797e6c0, {{16.0, 661.7}, {370.0, 29.7}}, label: '只读。' <AX element pid: 15072, elementOrHash.elementID: 4337278400.166>
+                              Other, 0x11797e800, {{-16.0, 691.3}, {434.0, 341.3}} <AX element pid: 15072, elementOrHash.elementID: 4904418304.110>
+                              Cell, 0x11797e940, {{16.0, 691.3}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4840336640.111>
+                                Other, 0x11797ea80, {{16.0, 691.3}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4904414208.128>
+                                Other, 0x11797ebc0, {{16.0, 691.3}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337290304.129>
+                                  Other, 0x11797ed00, {{16.0, 691.3}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4322695168.144>
+                                    Other, 0x11797ee40, {{16.0, 691.3}, {370.0, 40.3}} <AX element pid: 15072, elementOrHash.elementID: 4337320384.155>
+                                      StaticText, 0x11797ef80, {{16.0, 691.3}, {370.0, 40.3}}, label: '复制' <AX element pid: 15072, elementOrHash.elementID: 4337283328.167>
+                              Cell, 0x11797f0c0, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4906473728.187>
+                                Other, 0x11797f200, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4907011072.202>
+                                  Other, 0x11797f340, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4337334272.218>
+                                Other, 0x11797f480, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4337333376.203>
+                                  Other, 0x11797f5c0, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4906880000.219>
+                                    Other, 0x11797f700, {{16.0, 731.7}, {370.0, 102.3}} <AX element pid: 15072, elementOrHash.elementID: 4337370432.228>
+                                      StaticText, 0x11797f840, {{16.0, 731.7}, {370.0, 102.3}}, label: '100-0、正常、100 → pve2、上次同步：2026/12/31 20:51 · 耗时 6.8 s、下次同步：2026/12/31 21:06' <AX element pid: 15072, elementOrHash.elementID: 4337369984.237>
+                                        StaticText, 0x11797f980, {{32.0, 746.7}, {46.0, 20.3}}, label: '100-0' <AX element pid: 15072, elementOrHash.elementID: 4337325312.251>
+                                        Image, 0x11797fac0, {{310.3, 749.3}, {15.3, 15.3}}, identifier: 'checkmark.circle.fill', label: '已选择', Selected <AX element pid: 15072, elementOrHash.elementID: 4337324864.252>
+                                        StaticText, 0x11797fc00, {{310.3, 749.3}, {59.7, 15.3}}, label: '正常' <AX element pid: 15072, elementOrHash.elementID: 4337321280.253>
+                                        StaticText, 0x11797fd40, {{32.0, 770.0}, {68.3, 14.3}}, label: '100 → pve2' <AX element pid: 15072, elementOrHash.elementID: 4337320832.254>
+                                        StaticText, 0x11797fe80, {{32.0, 787.3}, {233.0, 14.3}}, label: '上次同步：2026/12/31 20:51 · 耗时 6.8 s' <AX element pid: 15072, elementOrHash.elementID: 4337369088.255>
+                                        StaticText, 0x117984000, {{32.0, 804.7}, {165.0, 14.3}}, label: '下次同步：2026/12/31 21:06' <AX element pid: 15072, elementOrHash.elementID: 4337369536.256>
+                              Cell, 0x117984140, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4906475008.188>
+                                Other, 0x117984280, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4907013632.204>
+                                  Other, 0x1179843c0, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4337335168.220>
+                                Other, 0x117984500, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4337334720.205>
+                                  Other, 0x117984640, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4906881536.221>
+                                    Other, 0x117984780, {{16.0, 834.0}, {370.0, 169.0}} <AX element pid: 15072, elementOrHash.elementID: 4337376256.229>
+                                      StaticText, 0x1179848c0, {{16.0, 834.0}, {370.0, 169.0}}, label: '200-0、错误、200 → pve2、上次同步：2026/12/31 18:58 · 耗时 2.1 s、下次同步：2026/12/31 21:03、失败次数：2、command 'zfs snapshot rpool/data/subvol-200-disk-0@__replicate_200-0_1764000000__' failed: dataset is busy' <AX element pid: 15072, elementOrHash.elementID: 4337375808.238>
+                                        StaticText, 0x117984a00, {{32.0, 849.0}, {48.3, 20.3}}, label: '200-0' <AX element pid: 15072, elementOrHash.elementID: 4337370880.257>
+                                        Image, 0x117984b40, {{310.3, 851.7}, {15.3, 15.0}}, identifier: 'xmark.octagon.fill', label: '错误' <AX element pid: 15072, elementOrHash.elementID: 4337371776.258>
+                                        StaticText, 0x117984c80, {{310.3, 851.7}, {59.7, 15.0}}, label: '错误' <AX element pid: 15072, elementOrHash.elementID: 4337372224.259>
+                                        StaticText, 0x117984dc0, {{32.0, 872.3}, {68.3, 14.3}}, label: '200 → pve2' <AX element pid: 15072, elementOrHash.elementID: 4337372672.260>
+                                        StaticText, 0x117984f00, {{32.0, 889.7}, {233.0, 14.3}}, label: '上次同步：2026/12/31 18:58 · 耗时 2.1 s' <AX element pid: 15072, elementOrHash.elementID: 4337373120.261>
+                                        StaticText, 0x117985040, {{32.0, 907.0}, {165.0, 14.3}}, label: '下次同步：2026/12/31 21:03' <AX element pid: 15072, elementOrHash.elementID: 4337374016.262>
+                                        StaticText, 0x117985180, {{32.0, 924.3}, {67.3, 14.3}}, label: '失败次数：2' <AX element pid: 15072, elementOrHash.elementID: 4337374464.263>
+                                        StaticText, 0x1179852c0, {{32.0, 941.7}, {333.7, 46.3}}, label: 'command 'zfs snapshot rpool/data/subvol-200-disk-0@__replicate_200-0_1764000000__' failed: dataset is busy' <AX element pid: 15072, elementOrHash.elementID: 4337375360.264>
+                              Other, 0x117985400, {{346.0, 833.0}, {24.0, 1.0}} <AX element pid: 15072, elementOrHash.elementID: 4907018752.189>
+                              Other, 0x117985540, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 15072, elementOrHash.elementID: 4352019456.117>
+                                Other, 0x117985680, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 15072, elementOrHash.elementID: 4337283776.136>
+                              Other, 0x1179857c0, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 15072, elementOrHash.elementID: 4352019456.117>
+                                Other, 0x117985900, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 15072, elementOrHash.elementID: 4337283776.136>
+                    Other, 0x117985a40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4350534656.16>
+                      Other, 0x117985b80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4350536704.18>
+              Other, 0x117985cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337777088.11>
+                Other, 0x117985e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 15072, elementOrHash.elementID: 4337777536.13>

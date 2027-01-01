@@ -1,0 +1,400 @@
+    t =     0.00s Start Test at 2027-01-01 06:38:12.501
+    t =     0.05s Set Up
+    t =     0.05s         Setting appearance mode to Dark
+    t =     2.07s             Wait for com.apple.springboard to idle
+    t =     2.07s         Open org.sketchain.chelate
+    t =     2.07s             Launch org.sketchain.chelate
+2027-01-01 06:38:14.584 xcodebuild[3508:15112] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 06:38:14.584 xcodebuild[3508:15112] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.75s                 Setting up automation session
+    t =     4.57s                 Wait for org.sketchain.chelate to idle
+    t =     6.91s         Checking existence of `"NotificationShortLookView" Any`
+    t =     7.00s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.00s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.01s         Checking existence of `"node-pve" Any`
+    t =     7.49s         Checking existence of `"NotificationShortLookView" Any`
+    t =     7.63s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.63s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.65s         Waiting 10.0s for "总览" Button to exist
+    t =     8.67s             Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =     8.67s                 Checking existence of `"总览" Button`
+    t =     8.77s         Checking existence of `"node-pve" Any`
+    t =     9.00s         Tap "总览" Button
+    t =     9.00s             Wait for org.sketchain.chelate to idle
+    t =     9.00s             Find the "总览" Button
+    t =     9.09s             Check for interrupting elements affecting "总览" Button
+    t =     9.12s             Synthesize event
+    t =     9.44s             Wait for org.sketchain.chelate to idle
+    t =    10.30s         Waiting 8.0s for "node-pve" Any to exist
+    t =    11.34s             Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    11.34s                 Checking existence of `"node-pve" Any`
+    t =    12.05s         Waiting 5.0s for "node-pve" Any to exist
+    t =    13.10s             Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    13.10s                 Checking existence of `"node-pve" Any`
+    t =    13.54s         Waiting 15.0s for "overview-menu" Any to exist
+    t =    14.54s             Checking `Expect predicate `existsNoRetry == 1` for object "overview-menu" Any`
+    t =    14.54s                 Checking existence of `"overview-menu" Any`
+    t =    14.60s         Checking existence of `"NotificationShortLookView" Any`
+    t =    14.75s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    14.75s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    15.80s         Checking `Expect predicate `isEnabled == 1` for object "overview-menu" Any`
+    t =    15.80s             Find the "overview-menu" Any
+    t =    15.88s         Find the "overview-menu" Other
+    t =    16.27s         Find the "overview-menu" Other
+    t =    16.35s         Tap "overview-menu" Other
+    t =    16.35s             Wait for org.sketchain.chelate to idle
+    t =    16.35s             Find the "overview-menu" Other
+    t =    16.41s             Check for interrupting elements affecting "overview-menu" Other
+    t =    16.57s             Synthesize event
+    t =    16.90s             Wait for org.sketchain.chelate to idle
+    t =    18.04s         Tap "新建容器" Button
+    t =    18.04s             Wait for org.sketchain.chelate to idle
+    t =    18.06s             Find the "新建容器" Button
+    t =    18.26s             Check for interrupting elements affecting "shippingbox" Button
+    t =    18.41s             Synthesize event
+    t =    18.73s             Wait for org.sketchain.chelate to idle
+    t =    21.47s         Waiting 10.0s for "wizard-step-0" Any to exist
+    t =    22.47s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-step-0" Any`
+    t =    22.47s                 Checking existence of `"wizard-step-0" Any`
+    t =    25.18s         Waiting 5.0s for "ct-password-confirm" Any to exist
+    t =    26.21s             Checking `Expect predicate `existsNoRetry == 1` for object "ct-password-confirm" Any`
+    t =    26.21s                 Checking existence of `"ct-password-confirm" Any`
+    t =    27.04s         Find the "ct-password-confirm" Any
+    t =    28.12s         Find the "ct-password-confirm" SecureTextField
+    t =    28.83s         Tap "ct-password-confirm" SecureTextField
+    t =    28.83s             Wait for org.sketchain.chelate to idle
+    t =    28.84s             Find the "ct-password-confirm" SecureTextField
+    t =    29.88s             Check for interrupting elements affecting "ct-password-confirm" SecureTextField
+    t =    30.14s             Synthesize event
+    t =    30.45s             Wait for org.sketchain.chelate to idle
+    t =    31.10s         Type 'demo-password' into "ct-password-confirm" SecureTextField
+    t =    31.10s             Wait for org.sketchain.chelate to idle
+    t =    31.27s             Find the "ct-password-confirm" SecureTextField
+    t =    32.39s             Check for interrupting elements affecting "ct-password-confirm" SecureTextField
+    t =    32.65s             Synthesize event
+    t =    33.07s             Wait for org.sketchain.chelate to idle
+    t =    33.08s         Waiting 5.0s for "ct-password" Any to exist
+    t =    34.16s             Checking `Expect predicate `existsNoRetry == 1` for object "ct-password" Any`
+    t =    34.16s                 Checking existence of `"ct-password" Any`
+    t =    34.95s         Find the "ct-password" Any
+    t =    35.95s         Find the "ct-password" SecureTextField
+    t =    37.17s         Tap "ct-password" SecureTextField
+    t =    37.17s             Wait for org.sketchain.chelate to idle
+    t =    37.17s             Find the "ct-password" SecureTextField
+    t =    38.46s             Check for interrupting elements affecting "ct-password" SecureTextField
+    t =    38.72s             Synthesize event
+    t =    39.05s             Wait for org.sketchain.chelate to idle
+    t =    39.12s         Type 'demo-password' into "ct-password" SecureTextField
+    t =    39.12s             Wait for org.sketchain.chelate to idle
+    t =    39.13s             Find the "ct-password" SecureTextField
+    t =    40.06s             Check for interrupting elements affecting "ct-password" SecureTextField
+    t =    40.26s             Synthesize event
+    t =    40.67s             Wait for org.sketchain.chelate to idle
+    t =    40.80s Added attachment named '14-ct-wizard-general-dark'
+    t =    40.81s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    41.85s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    41.85s                 Checking existence of `"wizard-next" Button`
+    t =    43.03s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    43.03s             Find the "wizard-next" Button
+    t =    43.21s         Tap "wizard-next" Button
+    t =    43.21s             Wait for org.sketchain.chelate to idle
+    t =    43.21s             Find the "wizard-next" Button
+    t =    43.38s             Check for interrupting elements affecting "wizard-next" Button
+    t =    43.51s             Synthesize event
+    t =    43.82s             Wait for org.sketchain.chelate to idle
+    t =    44.84s         Waiting 10.0s for "ct-template" Any to exist
+    t =    45.87s             Checking `Expect predicate `existsNoRetry == 1` for object "ct-template" Any`
+    t =    45.88s                 Checking existence of `"ct-template" Any`
+    t =    46.60s         Waiting 5.0s for "ct-template" Any to exist
+    t =    47.65s             Checking `Expect predicate `existsNoRetry == 1` for object "ct-template" Any`
+    t =    47.65s                 Checking existence of `"ct-template" Any`
+    t =    48.28s         Waiting 15.0s for "ct-template" Any to exist
+    t =    49.34s             Checking `Expect predicate `existsNoRetry == 1` for object "ct-template" Any`
+    t =    49.34s                 Checking existence of `"ct-template" Any`
+    t =    49.98s         Find the Window (First Match)
+    t =    49.99s         Find the "ct-template" Any
+    t =    50.74s         Find the "ct-template" Button
+    t =    51.40s         Find the "ct-template" Button
+    t =    52.19s         Find the Target Application 'org.sketchain.chelate'
+    t =    52.32s         Checking existence of `"NotificationShortLookView" Any`
+    t =    52.43s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    52.43s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    53.47s         Checking `Expect predicate `isEnabled == 1` for object "ct-template" Button`
+    t =    53.47s             Find the "ct-template" Button
+    t =    54.24s         Find the "ct-template" Button
+    t =    55.41s         Find the "ct-template" Button
+    t =    56.08s         Tap "ct-template" Button
+    t =    56.08s             Wait for org.sketchain.chelate to idle
+    t =    56.08s             Find the "ct-template" Button
+    t =    56.80s             Check for interrupting elements affecting "ct-template" Button
+    t =    56.98s             Synthesize event
+    t =    57.30s             Wait for org.sketchain.chelate to idle
+    t =    58.82s         Waiting 8.0s for Button (First Match) to exist
+    t =    59.87s             Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    59.87s                 Checking existence of `Button (First Match)`
+    t =    59.97s         Find the Button (First Match)
+    t =    60.37s         Find the "debian-13-standard_13.1-2_amd64.tar.zst" Button
+    t =    60.48s         Tap "debian-13-standard_13.1-2_amd64.tar.zst" Button
+    t =    60.48s             Wait for org.sketchain.chelate to idle
+    t =    60.49s             Find the "debian-13-standard_13.1-2_amd64.tar.zst" Button
+    t =    60.57s             Check for interrupting elements affecting "debian-13-standard_13.1-2_amd64.tar.zst" Button
+    t =    60.75s             Synthesize event
+    t =    61.06s             Wait for org.sketchain.chelate to idle
+    t =    64.32s         Waiting 5.0s for "wizard-next" Button to exist
+    t =    65.34s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    65.34s                 Checking existence of `"wizard-next" Button`
+    t =    65.47s         Find the "wizard-next" Button
+    t =    65.84s Added attachment named '14-ct-wizard-template-dark'
+    t =    65.84s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    66.87s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    66.87s                 Checking existence of `"wizard-next" Button`
+    t =    68.14s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    68.14s             Find the "wizard-next" Button
+    t =    68.26s         Tap "wizard-next" Button
+    t =    68.26s             Wait for org.sketchain.chelate to idle
+    t =    68.27s             Find the "wizard-next" Button
+    t =    68.38s             Check for interrupting elements affecting "wizard-next" Button
+    t =    68.54s             Synthesize event
+    t =    68.86s             Wait for org.sketchain.chelate to idle
+    t =    70.07s Added attachment named '14-ct-wizard-disks-dark'
+    t =    70.07s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    71.14s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    71.14s                 Checking existence of `"wizard-next" Button`
+    t =    72.36s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    72.36s             Find the "wizard-next" Button
+    t =    72.50s         Tap "wizard-next" Button
+    t =    72.50s             Wait for org.sketchain.chelate to idle
+    t =    72.51s             Find the "wizard-next" Button
+    t =    72.65s             Check for interrupting elements affecting "wizard-next" Button
+    t =    72.85s             Synthesize event
+    t =    73.21s             Wait for org.sketchain.chelate to idle
+    t =    74.27s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    75.30s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    75.31s                 Checking existence of `"wizard-next" Button`
+    t =    76.49s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    76.49s             Find the "wizard-next" Button
+    t =    76.64s         Tap "wizard-next" Button
+    t =    76.64s             Wait for org.sketchain.chelate to idle
+    t =    76.64s             Find the "wizard-next" Button
+    t =    76.80s             Check for interrupting elements affecting "wizard-next" Button
+    t =    76.99s             Synthesize event
+    t =    77.31s             Wait for org.sketchain.chelate to idle
+    t =    78.37s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    79.40s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    79.40s                 Checking existence of `"wizard-next" Button`
+    t =    80.64s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    80.64s             Find the "wizard-next" Button
+    t =    80.79s         Tap "wizard-next" Button
+    t =    80.79s             Wait for org.sketchain.chelate to idle
+    t =    80.80s             Find the "wizard-next" Button
+    t =    81.01s             Check for interrupting elements affecting "wizard-next" Button
+    t =    81.21s             Synthesize event
+    t =    81.54s             Wait for org.sketchain.chelate to idle
+    t =    82.57s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    83.60s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    83.61s                 Checking existence of `"wizard-next" Button`
+    t =    84.81s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    84.81s             Find the "wizard-next" Button
+    t =    84.91s         Tap "wizard-next" Button
+    t =    84.91s             Wait for org.sketchain.chelate to idle
+    t =    84.91s             Find the "wizard-next" Button
+    t =    85.03s             Check for interrupting elements affecting "wizard-next" Button
+    t =    85.29s             Synthesize event
+    t =    85.59s             Wait for org.sketchain.chelate to idle
+    t =    86.61s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    87.64s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    87.64s                 Checking existence of `"wizard-next" Button`
+    t =    88.80s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    88.80s             Find the "wizard-next" Button
+    t =    88.90s         Tap "wizard-next" Button
+    t =    88.90s             Wait for org.sketchain.chelate to idle
+    t =    88.90s             Find the "wizard-next" Button
+    t =    88.98s             Check for interrupting elements affecting "wizard-next" Button
+    t =    89.15s             Synthesize event
+    t =    89.46s             Wait for org.sketchain.chelate to idle
+    t =    90.47s         Waiting 10.0s for "wizard-create" Button to exist
+    t =    91.52s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-create" Button`
+    t =    91.52s                 Checking existence of `"wizard-create" Button`
+    t =    91.85s Added attachment named '14-ct-wizard-confirm-dark'
+    t =    91.85s         Terminate org.sketchain.chelate:64689
+    t =    92.86s Tear Down
+    t =    92.86s             Setting appearance mode to Light
+    t =    94.87s                 Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.WizardScreenshotsDark testCTWizardScreenshots]' passed (94.933 seconds).
+Test Case '-[ChelateUITests.WizardScreenshotsDark testVMWizardScreenshots]' started.
+    t =     0.00s Start Test at 2027-01-01 06:39:47.435
+    t =     0.04s Set Up
+    t =     0.04s         Setting appearance mode to Dark
+    t =     2.06s             Wait for com.apple.springboard to idle
+    t =     2.06s         Open org.sketchain.chelate
+    t =     2.06s             Launch org.sketchain.chelate
+2027-01-01 06:39:49.497 xcodebuild[3508:15112] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 06:39:49.497 xcodebuild[3508:15112] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.61s                 Setting up automation session
+    t =     4.56s                 Wait for org.sketchain.chelate to idle
+    t =     7.04s         Checking existence of `"NotificationShortLookView" Any`
+    t =     7.15s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.16s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.18s         Checking existence of `"node-pve" Any`
+    t =     7.57s         Checking existence of `"NotificationShortLookView" Any`
+    t =     7.66s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.66s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =     7.67s         Waiting 10.0s for "总览" Button to exist
+    t =     8.67s             Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =     8.68s                 Checking existence of `"总览" Button`
+    t =     8.77s         Checking existence of `"node-pve" Any`
+    t =     9.00s         Tap "总览" Button
+    t =     9.00s             Wait for org.sketchain.chelate to idle
+    t =     9.00s             Find the "总览" Button
+    t =     9.07s             Check for interrupting elements affecting "总览" Button
+    t =     9.12s             Synthesize event
+    t =     9.43s             Wait for org.sketchain.chelate to idle
+    t =     9.51s         Waiting 8.0s for "node-pve" Any to exist
+    t =    10.54s             Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    10.54s                 Checking existence of `"node-pve" Any`
+    t =    11.04s         Waiting 5.0s for "node-pve" Any to exist
+    t =    12.04s             Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    12.04s                 Checking existence of `"node-pve" Any`
+    t =    12.53s         Waiting 15.0s for "overview-menu" Any to exist
+    t =    13.54s             Checking `Expect predicate `existsNoRetry == 1` for object "overview-menu" Any`
+    t =    13.54s                 Checking existence of `"overview-menu" Any`
+    t =    13.59s         Checking existence of `"NotificationShortLookView" Any`
+    t =    13.67s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    13.67s Ignoring failure to get hierarchy for remote element in process 36032 (Error getting main window kAXErrorServerNotFound)
+    t =    14.74s         Checking `Expect predicate `isEnabled == 1` for object "overview-menu" Any`
+    t =    14.74s             Find the "overview-menu" Any
+    t =    14.79s         Find the "overview-menu" Other
+    t =    15.16s         Find the "overview-menu" Other
+    t =    15.27s         Tap "overview-menu" Other
+    t =    15.27s             Wait for org.sketchain.chelate to idle
+    t =    15.27s             Find the "overview-menu" Other
+    t =    15.40s             Check for interrupting elements affecting "overview-menu" Other
+    t =    15.61s             Synthesize event
+    t =    15.93s             Wait for org.sketchain.chelate to idle
+    t =    17.13s         Tap "新建虚拟机" Button
+    t =    17.13s             Wait for org.sketchain.chelate to idle
+    t =    17.15s             Find the "新建虚拟机" Button
+    t =    17.31s             Check for interrupting elements affecting "desktopcomputer.and.arrow.down" Button
+    t =    17.45s             Synthesize event
+    t =    17.76s             Wait for org.sketchain.chelate to idle
+    t =    20.55s         Waiting 10.0s for "wizard-step-0" Any to exist
+    t =    21.55s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-step-0" Any`
+    t =    21.56s                 Checking existence of `"wizard-step-0" Any`
+    t =    24.11s Added attachment named '13-vm-wizard-general-dark'
+    t =    24.12s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    25.14s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    25.14s                 Checking existence of `"wizard-next" Button`
+    t =    26.29s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    26.29s             Find the "wizard-next" Button
+    t =    26.42s         Tap "wizard-next" Button
+    t =    26.42s             Wait for org.sketchain.chelate to idle
+    t =    26.42s             Find the "wizard-next" Button
+    t =    26.52s             Check for interrupting elements affecting "wizard-next" Button
+    t =    26.74s             Synthesize event
+    t =    27.15s             Wait for org.sketchain.chelate to idle
+    t =    28.19s         Waiting 5.0s for "不使用任何介质" Button to exist
+    t =    29.22s             Checking `Expect predicate `existsNoRetry == 1` for object "不使用任何介质" Button`
+    t =    29.22s                 Checking existence of `"不使用任何介质" Button`
+    t =    29.58s         Tap "不使用任何介质" Button
+    t =    29.58s             Wait for org.sketchain.chelate to idle
+    t =    29.59s             Find the "不使用任何介质" Button
+    t =    29.97s             Check for interrupting elements affecting "不使用任何介质" Button
+    t =    30.15s             Synthesize event
+    t =    30.46s             Wait for org.sketchain.chelate to idle
+    t =    32.48s Added attachment named '13-vm-wizard-os-dark'
+    t =    32.48s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    33.54s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    33.54s                 Checking existence of `"wizard-next" Button`
+    t =    34.69s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    34.69s             Find the "wizard-next" Button
+    t =    34.86s         Tap "wizard-next" Button
+    t =    34.86s             Wait for org.sketchain.chelate to idle
+    t =    34.86s             Find the "wizard-next" Button
+    t =    34.96s             Check for interrupting elements affecting "wizard-next" Button
+    t =    35.07s             Synthesize event
+    t =    35.39s             Wait for org.sketchain.chelate to idle
+    t =    36.61s Added attachment named '13-vm-wizard-system-dark'
+    t =    36.61s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    37.64s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    37.64s                 Checking existence of `"wizard-next" Button`
+    t =    38.81s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    38.81s             Find the "wizard-next" Button
+    t =    39.06s         Tap "wizard-next" Button
+    t =    39.06s             Wait for org.sketchain.chelate to idle
+    t =    39.06s             Find the "wizard-next" Button
+    t =    39.21s             Check for interrupting elements affecting "wizard-next" Button
+    t =    39.41s             Synthesize event
+    t =    39.73s             Wait for org.sketchain.chelate to idle
+    t =    41.04s Added attachment named '13-vm-wizard-disks-dark'
+    t =    41.04s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    42.10s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    42.10s                 Checking existence of `"wizard-next" Button`
+    t =    43.20s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    43.21s             Find the "wizard-next" Button
+    t =    43.30s         Tap "wizard-next" Button
+    t =    43.30s             Wait for org.sketchain.chelate to idle
+    t =    43.30s             Find the "wizard-next" Button
+    t =    43.43s             Check for interrupting elements affecting "wizard-next" Button
+    t =    43.64s             Synthesize event
+    t =    43.94s             Wait for org.sketchain.chelate to idle
+    t =    44.99s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    46.02s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    46.02s                 Checking existence of `"wizard-next" Button`
+    t =    47.22s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    47.22s             Find the "wizard-next" Button
+    t =    47.30s         Tap "wizard-next" Button
+    t =    47.30s             Wait for org.sketchain.chelate to idle
+    t =    47.30s             Find the "wizard-next" Button
+    t =    47.41s             Check for interrupting elements affecting "wizard-next" Button
+    t =    47.57s             Synthesize event
+    t =    47.87s             Wait for org.sketchain.chelate to idle
+    t =    48.92s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    49.97s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    49.97s                 Checking existence of `"wizard-next" Button`
+    t =    51.12s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    51.12s             Find the "wizard-next" Button
+    t =    51.25s         Tap "wizard-next" Button
+    t =    51.25s             Wait for org.sketchain.chelate to idle
+    t =    51.26s             Find the "wizard-next" Button
+    t =    51.61s             Check for interrupting elements affecting "wizard-next" Button
+    t =    51.86s             Synthesize event
+    t =    52.20s             Wait for org.sketchain.chelate to idle
+    t =    53.24s         Waiting 10.0s for "wizard-next" Button to exist
+    t =    54.27s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-next" Button`
+    t =    54.27s                 Checking existence of `"wizard-next" Button`
+    t =    55.41s         Checking `Expect predicate `isEnabled == 1` for object "wizard-next" Button`
+    t =    55.41s             Find the "wizard-next" Button
+    t =    55.50s         Tap "wizard-next" Button
+    t =    55.50s             Wait for org.sketchain.chelate to idle
+    t =    55.50s             Find the "wizard-next" Button
+    t =    55.60s             Check for interrupting elements affecting "wizard-next" Button
+    t =    55.76s             Synthesize event
+    t =    56.07s             Wait for org.sketchain.chelate to idle
+    t =    57.09s         Waiting 10.0s for "wizard-create" Button to exist
+    t =    58.15s             Checking `Expect predicate `existsNoRetry == 1` for object "wizard-create" Button`
+    t =    58.15s                 Checking existence of `"wizard-create" Button`
+    t =    58.56s Added attachment named '13-vm-wizard-confirm-dark'
+    t =    58.56s         Terminate org.sketchain.chelate:68669
+    t =    59.61s Tear Down
+    t =    59.61s             Setting appearance mode to Light
+    t =    61.62s                 Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.WizardScreenshotsDark testVMWizardScreenshots]' passed (61.645 seconds).
+Test Suite 'WizardScreenshotsDark' passed at 2027-01-01 06:40:49.081.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 156.578 (156.580) seconds
+Test Suite 'ChelateUITests.xctest' failed at 2027-01-01 06:40:49.081.
+	 Executed 36 tests, with 1 failure (0 unexpected) in 5709.983 (5710.098) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 06:40:49.082.
+	 Executed 36 tests, with 1 failure (0 unexpected) in 5709.983 (5710.103) seconds
+2027-01-01 06:41:24.557 xcodebuild[3508:15112] [MT] IDETestOperationsObserverDebug: 6141.486 elapsed -- Testing started completed.
+2027-01-01 06:41:24.557 xcodebuild[3508:15112] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 06:41:24.557 xcodebuild[3508:15112] [MT] IDETestOperationsObserverDebug: 6141.486 sec, +6141.486 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+Failing tests:
+	CloudInitStorageScreenshotsDark.testCloudInit()
+
+** TEST FAILED **
+
+Testing started

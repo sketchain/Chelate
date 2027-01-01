@@ -1,0 +1,400 @@
+    t =   450.68s Tap "edit-save" Other
+    t =   450.68s     Wait for org.sketchain.chelate to idle
+    t =   450.69s     Find the "edit-save" Other
+    t =   450.87s     Check for interrupting elements affecting "edit-save" Other
+    t =   451.09s     Synthesize event
+    t =   451.42s     Wait for org.sketchain.chelate to idle
+    t =   453.94s Checking `Expect predicate `exists == 0` for object "edit-save" Any`
+    t =   453.94s     Checking existence of `"edit-save" Any`
+    t =   455.66s Waiting 10.0s for Any (First Match) to exist
+    t =   456.71s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   456.71s         Checking existence of `Any (First Match)`
+    t =   458.42s Added attachment named '815-jobs-after-create-dark'
+    t =   458.42s Press "backup-job-backup-weekly" Any for 1.2 seconds
+    t =   458.42s     Wait for org.sketchain.chelate to idle
+    t =   458.42s     Find the "backup-job-backup-weekly" Any
+    t =   459.08s     Check for interrupting elements affecting "backup-job-backup-weekly" Button
+    t =   459.28s     Synthesize event
+    t =   460.77s     Wait for org.sketchain.chelate to idle
+    t =   462.79s Added attachment named '816-job-menu-dark'
+    t =   462.79s Get all elements bound by index for: Elements matching predicate 'label == "编辑"'
+    t =   462.91s Find the Button (Element at index 0)
+    t =   463.05s Tap "pencil" Button
+    t =   463.05s     Wait for org.sketchain.chelate to idle
+    t =   463.07s     Find the "pencil" Button
+    t =   463.18s     Check for interrupting elements affecting "pencil" Button
+    t =   463.27s     Synthesize event
+    t =   463.63s     Wait for org.sketchain.chelate to idle
+    t =   465.91s Waiting 12.0s for "job-storage" Any to exist
+    t =   466.93s     Checking `Expect predicate `existsNoRetry == 1` for object "job-storage" Any`
+    t =   466.93s         Checking existence of `"job-storage" Any`
+    t =   471.63s Added attachment named '817-edit-job-dark'
+    t =   471.63s Waiting 15.0s for "edit-cancel" Any to exist
+    t =   472.65s     Checking `Expect predicate `existsNoRetry == 1` for object "edit-cancel" Any`
+    t =   472.65s         Checking existence of `"edit-cancel" Any`
+    t =   472.80s Checking existence of `"NotificationShortLookView" Any`
+    t =   472.93s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   472.93s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   474.03s Checking `Expect predicate `isEnabled == 1` for object "edit-cancel" Any`
+    t =   474.04s     Find the "edit-cancel" Any
+    t =   474.26s Find the "edit-cancel" Other
+    t =   474.78s Find the "edit-cancel" Other
+    t =   474.92s Tap "edit-cancel" Other
+    t =   474.93s     Wait for org.sketchain.chelate to idle
+    t =   474.93s     Find the "edit-cancel" Other
+    t =   475.10s     Check for interrupting elements affecting "edit-cancel" Other
+    t =   475.30s     Synthesize event
+    t =   475.63s     Wait for org.sketchain.chelate to idle
+    t =   477.45s Checking `Expect predicate `exists == 0` for object "edit-cancel" Any`
+    t =   477.45s     Checking existence of `"edit-cancel" Any`
+    t =   478.93s Press "backup-job-backup-weekly" Any for 1.2 seconds
+    t =   478.93s     Wait for org.sketchain.chelate to idle
+    t =   478.93s     Find the "backup-job-backup-weekly" Any
+    t =   479.24s     Check for interrupting elements affecting "backup-job-backup-weekly" Button
+    t =   479.40s     Synthesize event
+    t =   480.85s     Wait for org.sketchain.chelate to idle
+    t =   481.29s Get all elements bound by index for: Elements matching predicate 'label == "编辑"'
+    t =   481.46s Find the Button (Element at index 0)
+    t =   481.58s Tap "pencil" Button
+    t =   481.58s     Wait for org.sketchain.chelate to idle
+    t =   481.59s     Find the "pencil" Button
+    t =   481.66s     Check for interrupting elements affecting "pencil" Button
+    t =   481.73s     Synthesize event
+    t =   482.04s     Wait for org.sketchain.chelate to idle
+    t =   484.21s Waiting 12.0s for "job-node" Any to exist
+    t =   485.27s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   485.27s         Checking existence of `"job-node" Any`
+    t =   487.91s Waiting 2.0s for "job-node" Any to exist
+    t =   488.93s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   488.93s         Checking existence of `"job-node" Any`
+    t =   489.58s Waiting 2.0s for "job-node" Any to exist
+    t =   490.60s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   490.60s         Checking existence of `"job-node" Any`
+    t =   491.24s Waiting 2.0s for "job-node" Any to exist
+    t =   492.27s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   492.27s         Checking existence of `"job-node" Any`
+    t =   492.97s Waiting 2.0s for "job-node" Any to exist
+    t =   493.98s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   493.98s         Checking existence of `"job-node" Any`
+    t =   494.63s Waiting 2.0s for "job-node" Any to exist
+    t =   495.65s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   495.65s         Checking existence of `"job-node" Any`
+    t =   496.30s Waiting 8.0s for "job-node" Any to exist
+    t =   497.31s     Checking `Expect predicate `existsNoRetry == 1` for object "job-node" Any`
+    t =   497.31s         Checking existence of `"job-node" Any`
+    t =   498.10s Find the "job-node" Any
+    t =   498.77s Find the Target Application 'org.sketchain.chelate'
+    t =   498.89s Find the "job-node" Button
+    t =   499.88s Find the "job-node" Button
+    t =   500.63s Tap "job-node" Button[0.85, 0.50]
+    t =   500.63s     Wait for org.sketchain.chelate to idle
+    t =   500.63s     Find the "job-node" Button
+    t =   501.53s     Check for interrupting elements affecting "job-node" Button
+    t =   501.71s     Synthesize event
+    t =   501.72s         Find the "job-node" Button
+    t =   502.61s         Find the "job-node" Button
+    t =   504.42s         Find the "job-node" Button
+    t =   505.92s     Wait for org.sketchain.chelate to idle
+    t =   507.44s Get all elements bound by index for: Elements matching predicate 'label == "所有"'
+    t =   507.64s Find the Button (Element at index 0)
+    t =   507.83s Tap "所有" Button
+    t =   507.83s     Wait for org.sketchain.chelate to idle
+    t =   507.83s     Find the "所有" Button
+    t =   507.97s     Check for interrupting elements affecting "所有" Button
+    t =   508.12s     Synthesize event
+    t =   508.43s     Wait for org.sketchain.chelate to idle
+    t =   511.11s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   512.14s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   512.14s         Checking existence of `"job-selection-mode" Any`
+    t =   513.40s         Capturing element debug description
+    t =   513.40s     Checking existence of `"job-selection-mode" Any`
+    t =   514.29s Collecting debug information to assist test failure triage
+    t =   514.29s     Requesting snapshot of accessibility hierarchy for app with pid 41353
+    t =   514.48s Press Target Application 'org.sketchain.chelate'[0.22, 0.62] for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.22, 0.38] with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   514.48s     Wait for org.sketchain.chelate to idle
+    t =   514.48s     Find the Target Application 'org.sketchain.chelate'
+    t =   514.58s     Check for interrupting elements affecting "Chelate" Application
+    t =   514.68s     Synthesize event
+    t =   514.68s         Find the Target Application 'org.sketchain.chelate'
+    t =   514.76s         Find the Target Application 'org.sketchain.chelate'
+    t =   514.85s         Find the Target Application 'org.sketchain.chelate'
+    t =   514.92s         Find the Target Application 'org.sketchain.chelate'
+    t =   515.01s         Find the Target Application 'org.sketchain.chelate'
+    t =   516.54s     Wait for org.sketchain.chelate to idle
+    t =   517.05s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   518.07s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   518.07s         Checking existence of `"job-selection-mode" Any`
+    t =   518.88s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   519.93s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   519.93s         Checking existence of `"job-selection-mode" Any`
+    t =   520.78s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   521.83s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   521.83s         Checking existence of `"job-selection-mode" Any`
+    t =   523.07s         Capturing element debug description
+    t =   523.07s     Checking existence of `"job-selection-mode" Any`
+    t =   524.65s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   525.66s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   525.66s         Checking existence of `"job-selection-mode" Any`
+    t =   526.68s     Checking existence of `"job-selection-mode" Any`
+    t =   527.54s Waiting 8.0s for "job-selection-mode" Any to exist
+    t =   528.58s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   528.58s         Checking existence of `"job-selection-mode" Any`
+    t =   529.29s Find the "job-selection-mode" Any
+    t =   530.02s Find the Target Application 'org.sketchain.chelate'
+    t =   530.16s Find the "job-selection-mode" Button
+    t =   531.16s Find the "job-selection-mode" Button
+    t =   531.89s Tap "job-selection-mode" Button[0.85, 0.50]
+    t =   531.89s     Wait for org.sketchain.chelate to idle
+    t =   531.90s     Find the "job-selection-mode" Button
+    t =   532.66s     Check for interrupting elements affecting "job-selection-mode" Button
+    t =   532.85s     Synthesize event
+    t =   532.86s         Find the "job-selection-mode" Button
+    t =   533.55s         Find the "job-selection-mode" Button
+    t =   534.35s         Find the "job-selection-mode" Button
+    t =   535.38s     Wait for org.sketchain.chelate to idle
+    t =   536.99s Get all elements bound by index for: Elements matching predicate 'label == "基于资源池"'
+    t =   537.25s Find the Button (Element at index 0)
+    t =   537.45s Tap "基于资源池" Button
+    t =   537.45s     Wait for org.sketchain.chelate to idle
+    t =   537.45s     Find the "基于资源池" Button
+    t =   537.63s     Check for interrupting elements affecting "基于资源池" Button
+    t =   537.80s     Synthesize event
+    t =   538.12s     Wait for org.sketchain.chelate to idle
+    t =   542.47s Added attachment named '818-edit-job-pool-dark'
+    t =   542.47s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   543.49s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   543.49s         Checking existence of `"job-selection-mode" Any`
+    t =   544.73s         Capturing element debug description
+    t =   544.73s     Checking existence of `"job-selection-mode" Any`
+    t =   548.26s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   549.28s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   549.29s         Checking existence of `"job-selection-mode" Any`
+    t =   550.46s     Checking existence of `"job-selection-mode" Any`
+    t =   551.73s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   552.78s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   552.78s         Checking existence of `"job-selection-mode" Any`
+    t =   553.81s     Checking existence of `"job-selection-mode" Any`
+    t =   554.99s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   556.05s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   556.05s         Checking existence of `"job-selection-mode" Any`
+    t =   556.98s Waiting 2.0s for "job-selection-mode" Any to exist
+    t =   558.05s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   558.05s         Checking existence of `"job-selection-mode" Any`
+    t =   559.25s         Capturing element debug description
+    t =   559.25s     Checking existence of `"job-selection-mode" Any`
+    t =   561.94s Waiting 8.0s for "job-selection-mode" Any to exist
+    t =   562.98s     Checking `Expect predicate `existsNoRetry == 1` for object "job-selection-mode" Any`
+    t =   562.98s         Checking existence of `"job-selection-mode" Any`
+    t =   564.79s Find the "job-selection-mode" Any
+    t =   566.55s Find the Target Application 'org.sketchain.chelate'
+    t =   566.73s Find the "job-selection-mode" Button
+    t =   569.86s Find the "job-selection-mode" Button
+    t =   571.20s Tap "job-selection-mode" Button[0.85, 0.50]
+    t =   571.20s     Wait for org.sketchain.chelate to idle
+    t =   571.21s     Find the "job-selection-mode" Button
+    t =   572.87s     Check for interrupting elements affecting "job-selection-mode" Button
+    t =   573.16s     Synthesize event
+    t =   573.16s         Find the "job-selection-mode" Button
+    t =   574.58s         Find the "job-selection-mode" Button
+    t =   575.74s         Find the "job-selection-mode" Button
+    t =   576.85s     Wait for org.sketchain.chelate to idle
+    t =   578.40s Get all elements bound by index for: Elements matching predicate 'label == "所有"'
+    t =   578.76s Find the Button (Element at index 0)
+    t =   578.95s Tap "所有" Button
+    t =   578.95s     Wait for org.sketchain.chelate to idle
+    t =   578.96s     Find the "所有" Button
+    t =   579.13s     Check for interrupting elements affecting "所有" Button
+    t =   579.29s     Synthesize event
+    t =   579.61s     Wait for org.sketchain.chelate to idle
+    t =   583.86s Added attachment named '819-edit-job-all-dark'
+    t =   583.86s Waiting 15.0s for "edit-save" Any to exist
+    t =   584.91s     Checking `Expect predicate `existsNoRetry == 1` for object "edit-save" Any`
+    t =   584.91s         Checking existence of `"edit-save" Any`
+    t =   585.13s Checking existence of `"NotificationShortLookView" Any`
+    t =   585.26s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   585.26s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   586.28s Checking `Expect predicate `isEnabled == 1` for object "edit-save" Any`
+    t =   586.28s     Find the "edit-save" Any
+    t =   586.49s Find the "edit-save" Other
+    t =   587.28s Find the "edit-save" Other
+    t =   587.52s Tap "edit-save" Other
+    t =   587.52s     Wait for org.sketchain.chelate to idle
+    t =   587.52s     Find the "edit-save" Other
+    t =   588.15s     Check for interrupting elements affecting "edit-save" Other
+    t =   588.63s     Synthesize event
+    t =   588.99s     Wait for org.sketchain.chelate to idle
+    t =   591.86s Checking `Expect predicate `exists == 0` for object "edit-save" Any`
+    t =   591.87s     Checking existence of `"edit-save" Any`
+    t =   596.35s Added attachment named '820-jobs-after-edit-dark'
+    t =   596.36s Press "backup-job-backup-weekly" Any for 1.2 seconds
+    t =   596.36s     Wait for org.sketchain.chelate to idle
+    t =   596.38s     Find the "backup-job-backup-weekly" Any
+    t =   597.32s     Check for interrupting elements affecting "backup-job-backup-weekly" Button
+    t =   597.51s     Synthesize event
+    t =   598.98s     Wait for org.sketchain.chelate to idle
+    t =   599.58s Get all elements bound by index for: Elements matching predicate 'label == "现在运行"'
+    t =   600.05s Find the Button (Element at index 0)
+    t =   600.17s Tap "play" Button
+    t =   600.17s     Wait for org.sketchain.chelate to idle
+    t =   600.18s     Find the "play" Button
+    t =   600.35s     Check for interrupting elements affecting "play" Button
+    t =   600.76s     Synthesize event
+    t =   601.14s     Wait for org.sketchain.chelate to idle
+    t =   604.49s Added attachment named '821-run-all-alert-dark'
+    t =   604.49s Waiting 8.0s for "取消" Button to exist
+    t =   605.54s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   605.54s         Checking existence of `"取消" Button`
+    t =   605.70s Tap "取消" Button
+    t =   605.70s     Wait for org.sketchain.chelate to idle
+    t =   605.71s     Find the "取消" Button
+    t =   605.90s     Check for interrupting elements affecting "取消" Button
+    t =   606.10s     Synthesize event
+    t =   606.42s     Wait for org.sketchain.chelate to idle
+    t =   609.94s Checking existence of `"backup-run-pve" Any`
+    t =   610.50s Checking existence of `"任务进度" NavigationBar`
+    t =   610.76s Press "backup-job-backup-weekly" Any for 1.2 seconds
+    t =   610.76s     Wait for org.sketchain.chelate to idle
+    t =   610.77s     Find the "backup-job-backup-weekly" Any
+    t =   611.08s     Check for interrupting elements affecting "backup-job-backup-weekly" Button
+    t =   611.23s     Synthesize event
+    t =   612.70s     Wait for org.sketchain.chelate to idle
+    t =   613.31s Get all elements bound by index for: Elements matching predicate 'label == "现在运行"'
+    t =   613.47s Find the Button (Element at index 0)
+    t =   613.63s Tap "play" Button
+    t =   613.63s     Wait for org.sketchain.chelate to idle
+    t =   613.64s     Find the "play" Button
+    t =   613.80s     Check for interrupting elements affecting "play" Button
+    t =   613.90s     Synthesize event
+    t =   614.28s     Wait for org.sketchain.chelate to idle
+    t =   616.13s Waiting 8.0s for "现在运行" Button to exist
+    t =   617.20s     Checking `Expect predicate `existsNoRetry == 1` for object "现在运行" Button`
+    t =   617.20s         Checking existence of `"现在运行" Button`
+    t =   617.27s Tap "现在运行" Button
+    t =   617.27s     Wait for org.sketchain.chelate to idle
+    t =   617.28s     Find the "现在运行" Button
+    t =   617.35s     Check for interrupting elements affecting "现在运行" Button
+    t =   617.49s     Synthesize event
+    t =   617.80s     Wait for org.sketchain.chelate to idle
+    t =   619.22s Waiting 12.0s for "backup-run-pve" Any to exist
+    t =   620.25s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-run-pve" Any`
+    t =   620.25s         Checking existence of `"backup-run-pve" Any`
+    t =   620.92s Checking existence of `"backup-run-pve2" Any`
+    t =   623.26s Added attachment named '822-run-report-dark'
+    t =   623.26s Waiting 15.0s for "backup-run-pve" Any to exist
+    t =   624.26s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-run-pve" Any`
+    t =   624.27s         Checking existence of `"backup-run-pve" Any`
+    t =   625.09s Checking existence of `"NotificationShortLookView" Any`
+    t =   625.25s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   625.26s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   626.31s Checking `Expect predicate `isEnabled == 1` for object "backup-run-pve" Any`
+    t =   626.32s     Find the "backup-run-pve" Any
+    t =   626.98s Find the "backup-run-pve" Button
+    t =   628.06s Find the "backup-run-pve" Button
+    t =   628.44s Tap "backup-run-pve" Button
+    t =   628.44s     Wait for org.sketchain.chelate to idle
+    t =   628.45s     Find the "backup-run-pve" Button
+    t =   628.95s     Check for interrupting elements affecting "backup-run-pve" Button
+    t =   629.15s     Synthesize event
+    t =   629.47s     Wait for org.sketchain.chelate to idle
+    t =   630.57s Waiting 25.0s for "完成" Button to exist
+    t =   631.58s     Checking `Expect predicate `existsNoRetry == 1` for object "完成" Button`
+    t =   631.58s         Checking existence of `"完成" Button`
+    t =   633.04s Added attachment named '823-run-report-task-dark'
+    t =   633.04s Tap "完成" Button
+    t =   633.04s     Wait for org.sketchain.chelate to idle
+    t =   633.05s     Find the "完成" Button
+    t =   633.13s     Check for interrupting elements affecting "完成" Button
+    t =   633.26s     Synthesize event
+    t =   633.58s     Wait for org.sketchain.chelate to idle
+    t =   635.91s Waiting 15.0s for "backup-run-done" Any to exist
+    t =   636.92s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-run-done" Any`
+    t =   636.92s         Checking existence of `"backup-run-done" Any`
+    t =   637.04s Checking existence of `"NotificationShortLookView" Any`
+    t =   637.16s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   637.16s Ignoring failure to get hierarchy for remote element in process 32770 (Error getting main window kAXErrorServerNotFound)
+    t =   638.21s Checking `Expect predicate `isEnabled == 1` for object "backup-run-done" Any`
+    t =   638.21s     Find the "backup-run-done" Any
+    t =   638.33s Find the "backup-run-done" Other
+    t =   638.78s Find the "backup-run-done" Other
+    t =   638.94s Tap "backup-run-done" Other
+    t =   638.94s     Wait for org.sketchain.chelate to idle
+    t =   638.94s     Find the "backup-run-done" Other
+    t =   639.11s     Check for interrupting elements affecting "backup-run-done" Other
+    t =   639.26s     Synthesize event
+    t =   639.59s     Wait for org.sketchain.chelate to idle
+    t =   641.40s Checking `Expect predicate `exists == 0` for object "backup-run-done" Any`
+    t =   641.40s     Checking existence of `"backup-run-done" Any`
+    t =   642.78s Swipe left Any (First Match)
+    t =   642.78s     Wait for org.sketchain.chelate to idle
+    t =   642.79s     Find the Any (First Match)
+    t =   642.93s     Check for interrupting elements affecting "backup-job-backup-854844d5-87ac" Button
+    t =   643.06s     Synthesize event
+    t =   643.59s     Wait for org.sketchain.chelate to idle
+    t =   645.69s Added attachment named '824-job-swipe-delete-dark'
+    t =   645.69s Get all elements bound by index for: Elements matching predicate 'label == "删除"'
+    t =   645.78s Find the Button (Element at index 0)
+    t =   645.87s Tap "trash" Button
+    t =   645.87s     Wait for org.sketchain.chelate to idle
+    t =   645.87s     Find the "trash" Button
+    t =   645.97s     Check for interrupting elements affecting "trash" Button
+    t =   646.05s     Synthesize event
+    t =   646.38s     Wait for org.sketchain.chelate to idle
+    t =   649.84s Added attachment named '825-swipe-delete-alert-dark'
+    t =   649.85s Waiting 8.0s for "取消" Button to exist
+    t =   650.85s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   650.85s         Checking existence of `"取消" Button`
+    t =   651.10s Tap "取消" Button
+    t =   651.10s     Wait for org.sketchain.chelate to idle
+    t =   651.11s     Find the "取消" Button
+    t =   651.29s     Check for interrupting elements affecting "取消" Button
+    t =   651.50s     Synthesize event
+    t =   651.91s     Wait for org.sketchain.chelate to idle
+    t =   653.31s Checking existence of `"backup-job-backup-854844d5-87ac" Button`
+    t =   653.49s Swipe left "backup-job-backup-854844d5-87ac" Button
+    t =   653.49s     Wait for org.sketchain.chelate to idle
+    t =   653.50s     Find the "backup-job-backup-854844d5-87ac" Button
+    t =   653.72s     Check for interrupting elements affecting "backup-job-backup-854844d5-87ac" Button
+    t =   653.87s     Synthesize event
+    t =   654.47s     Wait for org.sketchain.chelate to idle
+    t =   655.07s Get all elements bound by index for: Elements matching predicate 'label == "删除"'
+    t =   655.16s Find the Button (Element at index 0)
+    t =   655.31s Tap "trash" Button
+    t =   655.31s     Wait for org.sketchain.chelate to idle
+    t =   655.32s     Find the "trash" Button
+    t =   655.44s     Check for interrupting elements affecting "trash" Button
+    t =   655.64s     Synthesize event
+    t =   655.96s     Wait for org.sketchain.chelate to idle
+    t =   658.00s Waiting 8.0s for "删除作业" Button to exist
+    t =   659.03s     Checking `Expect predicate `existsNoRetry == 1` for object "删除作业" Button`
+    t =   659.03s         Checking existence of `"删除作业" Button`
+    t =   659.16s Tap "删除作业" Button
+    t =   659.16s     Wait for org.sketchain.chelate to idle
+    t =   659.16s     Find the "删除作业" Button
+    t =   659.28s     Check for interrupting elements affecting "删除作业" Button
+    t =   659.38s     Synthesize event
+    t =   659.70s     Wait for org.sketchain.chelate to idle
+    t =   661.11s Waiting 10.0s for "backup-job-backup-854844d5-87ac" Button to not exist
+    t =   662.13s     Checking `Expect predicate `existsNoRetry == 0` for object "backup-job-backup-854844d5-87ac" Button`
+    t =   662.13s         Checking existence of `"backup-job-backup-854844d5-87ac" Button`
+    t =   662.48s Terminate org.sketchain.chelate:41353
+    t =   663.60s Tear Down
+    t =   663.60s     Setting appearance mode to Light
+    t =   665.65s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.BackupJobsScreenshotsDark testCreateEditRun]' passed (666.026 seconds).
+Test Suite 'BackupJobsScreenshotsDark' passed at 2026-12-31 23:17:00.845.
+	 Executed 1 test, with 0 failures (0 unexpected) in 666.026 (666.032) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-31 23:17:00.851.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1543.487 (1543.513) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 23:17:00.851.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1543.487 (1543.515) seconds
+2026-12-31 23:17:03.156 xcodebuild[2122:10308] [MT] IDETestOperationsObserverDebug: 1811.705 elapsed -- Testing started completed.
+2026-12-31 23:17:03.156 xcodebuild[2122:10308] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 23:17:03.156 xcodebuild[2122:10308] [MT] IDETestOperationsObserverDebug: 1811.705 sec, +1811.705 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

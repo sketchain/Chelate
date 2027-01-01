@@ -1,0 +1,7 @@
+# backup-job-notes (dark, full tour)
+002 cell|| → no change · restore: in place · 2.2s
+003 field|job-notes-field| → keyboard · restore: keyboard,keyboard,keyboard stays · 21.1s
+viewport 1
+  left untapped above: 听写@805-874; 听写@805-874; 下一个键盘@805-874
+tapped 2 controls; disabled: 
+page time 140s

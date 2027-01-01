@@ -1,0 +1,3 @@
+# ct-wizard-6-adv (light, base only)
+viewport 0: 12 controls
+page time 162s

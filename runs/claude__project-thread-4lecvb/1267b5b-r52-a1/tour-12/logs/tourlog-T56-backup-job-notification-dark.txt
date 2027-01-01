@@ -1,0 +1,11 @@
+# backup-job-notification (dark, full tour)
+002 button||使用全局通知设置 → no change · restore: in place · 3.1s
+003 button||使用 sendmail 发送电子邮件（旧版） → revealed 4 controls · restore: in place · 3.2s
+004 cell|| → no change · restore: in place · 2.8s
+  opt button||总是
+  opt button||仅在失败时
+007 button|job-mailnotification|时间、总是 → menu [总是 | 仅在失败时] · restore: in place · 16.7s
+008 cell||#1 → no change · restore: in place · 2.5s
+009 field|job-mailto|test@example.com, … → keyboard · restore: keyboard · 6.8s
+tapped 6 controls; disabled: 
+page time 147s

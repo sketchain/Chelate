@@ -1,0 +1,12 @@
+# backup-job-retention (dark, full tour)
+002 switch|| → changed · restore: in place · 3.9s
+second pass (fresh start)
+003 cell|| → no change · restore: in place · 2.5s
+004 field|job-keep-last|保留最近 → keyboard · restore: keyboard · 7.5s
+005 field|job-keep-hourly|保留每小时 → keyboard · restore: keyboard · 6.5s
+006 field|job-keep-daily|保留每日 → keyboard · restore: keyboard · 6.9s
+007 field|job-keep-weekly|保留每周 → keyboard · restore: keyboard · 7.1s
+008 field|job-keep-monthly|保留每月 → keyboard · restore: keyboard · 6.3s
+009 field|job-keep-yearly|保留每年 → keyboard · restore: keyboard · 6.8s
+tapped 8 controls; disabled: field|job-keep-daily|保留每日; field|job-keep-hourly|保留每小时; field|job-keep-last|保留最近; field|job-keep-monthly|保留每月; field|job-keep-weekly|保留每周; field|job-keep-yearly|保留每年
+page time 282s

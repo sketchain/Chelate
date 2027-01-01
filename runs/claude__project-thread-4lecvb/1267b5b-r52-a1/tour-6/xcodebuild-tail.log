@@ -1,0 +1,400 @@
+    t =  1167.88s Waiting 6.0s for "backup-job-edit" Any to exist
+    t =  1168.92s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-edit" Any`
+    t =  1168.92s         Checking existence of `"backup-job-edit" Any`
+    t =  1169.02s Checking existence of `"backup-job-edit" Any`
+    t =  1169.18s Find the Target Application 'org.sketchain.chelate'
+    t =  1169.40s Checking existence of `"backup-job-edit" Any`
+    t =  1169.51s Find the "backup-job-edit" Any
+    t =  1169.62s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 255.6) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 499.9) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1169.62s     Wait for org.sketchain.chelate to idle
+    t =  1169.62s     Find the Target Application 'org.sketchain.chelate'
+    t =  1169.71s     Check for interrupting elements affecting "Chelate" Application
+    t =  1169.81s     Synthesize event
+    t =  1169.82s         Find the Target Application 'org.sketchain.chelate'
+    t =  1169.91s         Find the Target Application 'org.sketchain.chelate'
+    t =  1169.98s         Find the Target Application 'org.sketchain.chelate'
+    t =  1170.04s         Find the Target Application 'org.sketchain.chelate'
+    t =  1170.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1171.89s     Wait for org.sketchain.chelate to idle
+    t =  1173.10s Find the Target Application 'org.sketchain.chelate'
+    t =  1173.36s Checking existence of `"backup-job-edit" Other`
+    t =  1173.42s Find the "backup-job-edit" Other
+    t =  1173.51s Checking existence of `"backup-job-edit" Other`
+    t =  1173.58s Find the "backup-job-edit" Other
+    t =  1173.64s Find the Target Application 'org.sketchain.chelate'
+    t =  1173.72s Find the "backup-job-edit" Other
+    t =  1174.10s Find the "backup-job-edit" Other
+    t =  1175.18s Checking `Expect predicate `isEnabled == 1` for object "backup-job-edit" Other`
+    t =  1175.18s     Find the "backup-job-edit" Other
+    t =  1175.24s Checking existence of `"backup-job-edit" Other`
+    t =  1175.32s Find the "backup-job-edit" Other
+    t =  1175.37s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (353.0, 84.0)
+    t =  1175.37s     Wait for org.sketchain.chelate to idle
+    t =  1175.38s     Find the Target Application 'org.sketchain.chelate'
+    t =  1175.45s     Check for interrupting elements affecting "Chelate" Application
+    t =  1175.54s     Synthesize event
+    t =  1175.54s         Find the Target Application 'org.sketchain.chelate'
+    t =  1175.59s         Find the Target Application 'org.sketchain.chelate'
+    t =  1175.65s         Find the Target Application 'org.sketchain.chelate'
+    t =  1176.02s     Wait for org.sketchain.chelate to idle
+    t =  1177.69s Checking existence of `"编辑备份作业" NavigationBar`
+    t =  1178.08s Find the "编辑备份作业" NavigationBar
+    t =  1178.34s Find the Target Application 'org.sketchain.chelate'
+    t =  1178.53s Checking existence of `"编辑备份作业" NavigationBar`
+    t =  1178.72s Find the "编辑备份作业" NavigationBar
+    t =  1178.99s Find the Target Application 'org.sketchain.chelate'
+    t =  1179.14s Waiting 6.0s for "job-simulator" Any to exist
+    t =  1180.18s     Checking `Expect predicate `existsNoRetry == 1` for object "job-simulator" Any`
+    t =  1180.18s         Checking existence of `"job-simulator" Any`
+    t =  1181.01s Checking existence of `"job-simulator" Any`
+    t =  1181.98s Find the Target Application 'org.sketchain.chelate'
+    t =  1182.25s Checking existence of `"job-simulator" Any`
+    t =  1183.21s Find the "job-simulator" Any
+    t =  1184.15s Find the "job-simulator" Button
+    t =  1185.28s Find the "job-simulator" Button
+    t =  1187.38s Checking `Expect predicate `isEnabled == 1` for object "job-simulator" Button`
+    t =  1187.38s     Find the "job-simulator" Button
+    t =  1188.55s Checking existence of `"job-simulator" Button`
+    t =  1189.73s Find the "job-simulator" Button
+    t =  1191.63s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 759.8)
+    t =  1191.63s     Wait for org.sketchain.chelate to idle
+    t =  1191.64s     Find the Target Application 'org.sketchain.chelate'
+    t =  1191.83s     Check for interrupting elements affecting "Chelate" Application
+    t =  1192.04s     Synthesize event
+    t =  1192.04s         Find the Target Application 'org.sketchain.chelate'
+    t =  1192.16s         Find the Target Application 'org.sketchain.chelate'
+    t =  1192.30s         Find the Target Application 'org.sketchain.chelate'
+    t =  1192.73s     Wait for org.sketchain.chelate to idle
+    t =  1193.07s Checking existence of `"调度模拟器" NavigationBar`
+    t =  1193.93s Find the "调度模拟器" NavigationBar
+    t =  1194.35s Find the Target Application 'org.sketchain.chelate'
+    t =  1194.61s Checking existence of `"调度模拟器" NavigationBar`
+    t =  1195.27s Find the "调度模拟器" NavigationBar
+    t =  1195.56s Find the Target Application 'org.sketchain.chelate'
+    t =  1196.90s Find the Target Application 'org.sketchain.chelate'
+    t =  1197.31s Added attachment named 'T61-backup-job-edit-simulator-001-v0-base-light'
+    t =  1197.31s Find the Target Application 'org.sketchain.chelate'
+    t =  1197.48s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1197.48s     Wait for org.sketchain.chelate to idle
+    t =  1197.48s     Find the Target Application 'org.sketchain.chelate'
+    t =  1197.61s     Check for interrupting elements affecting "Chelate" Application
+    t =  1197.78s     Synthesize event
+    t =  1197.79s         Find the Target Application 'org.sketchain.chelate'
+    t =  1197.90s         Find the Target Application 'org.sketchain.chelate'
+    t =  1198.02s         Find the Target Application 'org.sketchain.chelate'
+    t =  1198.12s         Find the Target Application 'org.sketchain.chelate'
+    t =  1198.29s         Find the Target Application 'org.sketchain.chelate'
+    t =  1200.49s     Wait for org.sketchain.chelate to idle
+    t =  1201.64s Find the Target Application 'org.sketchain.chelate'
+    t =  1201.89s Added attachment named 'tourlog-T61-backup-job-edit-simulator-light'
+    t =  1201.90s Terminate org.sketchain.chelate:43931
+    t =  1202.93s Open org.sketchain.chelate
+    t =  1202.94s     Launch org.sketchain.chelate
+2027-01-01 06:49:45.797 xcodebuild[2583:12237] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 06:49:45.797 xcodebuild[2583:12237] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1204.05s         Setting up automation session
+    t =  1206.02s         Wait for org.sketchain.chelate to idle
+    t =  1208.14s Waiting 15.0s for "home-title" Any to exist
+    t =  1209.18s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1209.18s         Checking existence of `"home-title" Any`
+    t =  1209.82s Checking existence of `"NotificationShortLookView" Any`
+    t =  1210.92s Checking existence of `"home-title" Any`
+    t =  1211.11s Find the "home-title" Any
+    t =  1211.30s Waiting 6.0s for "home-datacenter" Any to exist
+    t =  1212.31s     Checking `Expect predicate `existsNoRetry == 1` for object "home-datacenter" Any`
+    t =  1212.32s         Checking existence of `"home-datacenter" Any`
+    t =  1212.47s Checking existence of `"home-datacenter" Any`
+    t =  1212.61s Find the Target Application 'org.sketchain.chelate'
+    t =  1212.69s Checking existence of `"home-datacenter" Any`
+    t =  1212.84s Find the "home-datacenter" Any
+    t =  1212.97s Checking existence of `"home-datacenter" Button`
+    t =  1213.10s Find the "home-datacenter" Button
+    t =  1213.25s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 303.8)
+    t =  1213.25s     Wait for org.sketchain.chelate to idle
+    t =  1213.25s     Find the Target Application 'org.sketchain.chelate'
+    t =  1213.28s     Check for interrupting elements affecting "Chelate" Application
+    t =  1213.32s     Synthesize event
+    t =  1213.32s         Find the Target Application 'org.sketchain.chelate'
+    t =  1213.34s         Find the Target Application 'org.sketchain.chelate'
+    t =  1213.37s         Find the Target Application 'org.sketchain.chelate'
+    t =  1213.68s     Wait for org.sketchain.chelate to idle
+    t =  1213.72s Checking existence of `"数据中心" NavigationBar`
+    t =  1214.52s Checking existence of `"数据中心" NavigationBar`
+    t =  1214.74s Find the "数据中心" NavigationBar
+    t =  1214.86s Find the Target Application 'org.sketchain.chelate'
+    t =  1214.92s Waiting 6.0s for "datacenter-backup" Any to exist
+    t =  1215.98s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1215.98s         Checking existence of `"datacenter-backup" Any`
+    t =  1216.37s         Capturing element debug description
+    t =  1216.98s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1216.98s         Checking existence of `"datacenter-backup" Any`
+    t =  1217.54s         Capturing element debug description
+    t =  1217.94s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1217.94s         Checking existence of `"datacenter-backup" Any`
+    t =  1218.26s         Capturing element debug description
+    t =  1218.98s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1218.98s         Checking existence of `"datacenter-backup" Any`
+    t =  1219.24s         Capturing element debug description
+    t =  1219.98s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1219.98s         Checking existence of `"datacenter-backup" Any`
+    t =  1220.24s         Capturing element debug description
+    t =  1220.93s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1220.93s         Checking existence of `"datacenter-backup" Any`
+    t =  1221.23s         Capturing element debug description
+    t =  1221.23s     Checking existence of `"datacenter-backup" Any`
+    t =  1221.63s Collecting debug information to assist test failure triage
+    t =  1221.63s     Requesting snapshot of accessibility hierarchy for app with pid 47295
+    t =  1221.72s Checking existence of `"datacenter-backup" Any`
+    t =  1222.47s Find the Target Application 'org.sketchain.chelate'
+    t =  1222.58s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1222.59s     Wait for org.sketchain.chelate to idle
+    t =  1222.59s     Find the Target Application 'org.sketchain.chelate'
+    t =  1222.65s     Check for interrupting elements affecting "Chelate" Application
+    t =  1222.71s     Synthesize event
+    t =  1222.71s         Find the Target Application 'org.sketchain.chelate'
+    t =  1222.76s         Find the Target Application 'org.sketchain.chelate'
+    t =  1222.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1222.86s         Find the Target Application 'org.sketchain.chelate'
+    t =  1222.91s         Find the Target Application 'org.sketchain.chelate'
+    t =  1225.07s     Wait for org.sketchain.chelate to idle
+    t =  1225.92s Find the Target Application 'org.sketchain.chelate'
+    t =  1226.05s Checking existence of `"datacenter-backup" Any`
+    t =  1226.66s Checking existence of `"datacenter-backup" Any`
+    t =  1227.34s Checking existence of `"datacenter-backup" Any`
+    t =  1227.78s Checking existence of `"datacenter-backup" Any`
+    t =  1228.30s Checking existence of `"datacenter-backup" Any`
+    t =  1228.70s Checking existence of `"datacenter-backup" Any`
+    t =  1229.07s Find the Target Application 'org.sketchain.chelate'
+    t =  1229.22s Checking existence of `"datacenter-backup" Any`
+    t =  1229.56s Find the "datacenter-backup" Any
+    t =  1229.92s Find the "datacenter-backup" Button
+    t =  1230.58s Find the "datacenter-backup" Button
+    t =  1232.10s Checking `Expect predicate `isEnabled == 1` for object "datacenter-backup" Button`
+    t =  1232.10s     Find the "datacenter-backup" Button
+    t =  1232.58s Checking existence of `"datacenter-backup" Button`
+    t =  1232.96s Find the "datacenter-backup" Button
+    t =  1233.33s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 741.5)
+    t =  1233.33s     Wait for org.sketchain.chelate to idle
+    t =  1233.33s     Find the Target Application 'org.sketchain.chelate'
+    t =  1233.40s     Check for interrupting elements affecting "Chelate" Application
+    t =  1233.46s     Synthesize event
+    t =  1233.47s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.53s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.58s         Find the Target Application 'org.sketchain.chelate'
+    t =  1233.92s     Wait for org.sketchain.chelate to idle
+    t =  1234.25s Checking existence of `"backup-job-backup-nightly" Any`
+    t =  1235.74s Find the "backup-job-backup-nightly" Any
+    t =  1236.08s Checking existence of `"backup-job-backup-nightly" Any`
+    t =  1236.41s Find the "backup-job-backup-nightly" Any
+    t =  1236.65s Waiting 6.0s for "backup-uncovered" Any to exist
+    t =  1237.73s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-uncovered" Any`
+    t =  1237.73s         Checking existence of `"backup-uncovered" Any`
+    t =  1237.99s Checking existence of `"backup-uncovered" Any`
+    t =  1238.18s Find the Target Application 'org.sketchain.chelate'
+    t =  1238.28s Checking existence of `"backup-uncovered" Any`
+    t =  1238.49s Find the "backup-uncovered" Any
+    t =  1238.69s Find the "backup-uncovered" Button
+    t =  1239.20s Find the "backup-uncovered" Button
+    t =  1240.41s Checking `Expect predicate `isEnabled == 1` for object "backup-uncovered" Button`
+    t =  1240.41s     Find the "backup-uncovered" Button
+    t =  1240.66s Checking existence of `"backup-uncovered" Button`
+    t =  1240.88s Find the "backup-uncovered" Button
+    t =  1241.16s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 177.2)
+    t =  1241.16s     Wait for org.sketchain.chelate to idle
+    t =  1241.16s     Find the Target Application 'org.sketchain.chelate'
+    t =  1241.21s     Check for interrupting elements affecting "Chelate" Application
+    t =  1241.26s     Synthesize event
+    t =  1241.26s         Find the Target Application 'org.sketchain.chelate'
+    t =  1241.31s         Find the Target Application 'org.sketchain.chelate'
+    t =  1241.36s         Find the Target Application 'org.sketchain.chelate'
+    t =  1241.71s     Wait for org.sketchain.chelate to idle
+    t =  1242.06s Checking existence of `"没有备份作业的客户机" NavigationBar`
+    t =  1243.19s Find the "没有备份作业的客户机" NavigationBar
+    t =  1243.32s Find the Target Application 'org.sketchain.chelate'
+    t =  1243.38s Checking existence of `"没有备份作业的客户机" NavigationBar`
+    t =  1243.43s Find the "没有备份作业的客户机" NavigationBar
+    t =  1243.49s Find the Target Application 'org.sketchain.chelate'
+    t =  1244.74s Find the Target Application 'org.sketchain.chelate'
+    t =  1244.98s Added attachment named 'T62-backup-uncovered-001-v0-base-light'
+    t =  1244.99s Find the Target Application 'org.sketchain.chelate'
+    t =  1245.07s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1245.07s     Wait for org.sketchain.chelate to idle
+    t =  1245.08s     Find the Target Application 'org.sketchain.chelate'
+    t =  1245.12s     Check for interrupting elements affecting "Chelate" Application
+    t =  1245.17s     Synthesize event
+    t =  1245.17s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.20s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.24s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.27s         Find the Target Application 'org.sketchain.chelate'
+    t =  1245.31s         Find the Target Application 'org.sketchain.chelate'
+    t =  1247.47s     Wait for org.sketchain.chelate to idle
+    t =  1248.50s Find the Target Application 'org.sketchain.chelate'
+    t =  1248.59s Added attachment named 'tourlog-T62-backup-uncovered-light'
+    t =  1248.59s Terminate org.sketchain.chelate:47295
+    t =  1249.60s Open org.sketchain.chelate
+    t =  1249.60s     Launch org.sketchain.chelate
+2027-01-01 06:50:32.455 xcodebuild[2583:12237] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2027-01-01 06:50:32.455 xcodebuild[2583:12237] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =  1250.56s         Setting up automation session
+    t =  1252.14s         Wait for org.sketchain.chelate to idle
+    t =  1254.27s Waiting 15.0s for "home-title" Any to exist
+    t =  1255.31s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =  1255.31s         Checking existence of `"home-title" Any`
+    t =  1255.55s Checking existence of `"NotificationShortLookView" Any`
+    t =  1256.65s Checking existence of `"home-title" Any`
+    t =  1256.86s Find the "home-title" Any
+    t =  1257.09s Waiting 6.0s for "home-datacenter" Any to exist
+    t =  1258.12s     Checking `Expect predicate `existsNoRetry == 1` for object "home-datacenter" Any`
+    t =  1258.12s         Checking existence of `"home-datacenter" Any`
+    t =  1258.43s Checking existence of `"home-datacenter" Any`
+    t =  1258.70s Find the Target Application 'org.sketchain.chelate'
+    t =  1258.80s Checking existence of `"home-datacenter" Any`
+    t =  1259.05s Find the "home-datacenter" Any
+    t =  1259.25s Checking existence of `"home-datacenter" Button`
+    t =  1259.46s Find the "home-datacenter" Button
+    t =  1259.63s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 303.8)
+    t =  1259.63s     Wait for org.sketchain.chelate to idle
+    t =  1259.64s     Find the Target Application 'org.sketchain.chelate'
+    t =  1259.68s     Check for interrupting elements affecting "Chelate" Application
+    t =  1259.71s     Synthesize event
+    t =  1259.71s         Find the Target Application 'org.sketchain.chelate'
+    t =  1259.73s         Find the Target Application 'org.sketchain.chelate'
+    t =  1259.76s         Find the Target Application 'org.sketchain.chelate'
+    t =  1260.07s     Wait for org.sketchain.chelate to idle
+    t =  1260.20s Checking existence of `"数据中心" NavigationBar`
+    t =  1261.23s Checking existence of `"数据中心" NavigationBar`
+    t =  1261.38s Find the "数据中心" NavigationBar
+    t =  1261.45s Find the Target Application 'org.sketchain.chelate'
+    t =  1261.50s Waiting 6.0s for "datacenter-backup" Any to exist
+    t =  1262.52s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1262.52s         Checking existence of `"datacenter-backup" Any`
+    t =  1262.93s         Capturing element debug description
+    t =  1263.51s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1263.52s         Checking existence of `"datacenter-backup" Any`
+    t =  1263.93s         Capturing element debug description
+    t =  1264.51s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1264.52s         Checking existence of `"datacenter-backup" Any`
+    t =  1264.99s         Capturing element debug description
+    t =  1265.51s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1265.51s         Checking existence of `"datacenter-backup" Any`
+    t =  1265.91s         Capturing element debug description
+    t =  1266.52s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1266.52s         Checking existence of `"datacenter-backup" Any`
+    t =  1266.87s         Capturing element debug description
+    t =  1267.51s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =  1267.51s         Checking existence of `"datacenter-backup" Any`
+    t =  1267.79s         Capturing element debug description
+    t =  1267.79s     Checking existence of `"datacenter-backup" Any`
+    t =  1268.58s Collecting debug information to assist test failure triage
+    t =  1268.58s     Requesting snapshot of accessibility hierarchy for app with pid 49496
+    t =  1268.71s Checking existence of `"datacenter-backup" Any`
+    t =  1269.21s Find the Target Application 'org.sketchain.chelate'
+    t =  1269.34s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 730.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 381.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1269.34s     Wait for org.sketchain.chelate to idle
+    t =  1269.34s     Find the Target Application 'org.sketchain.chelate'
+    t =  1269.39s     Check for interrupting elements affecting "Chelate" Application
+    t =  1269.45s     Synthesize event
+    t =  1269.46s         Find the Target Application 'org.sketchain.chelate'
+    t =  1269.51s         Find the Target Application 'org.sketchain.chelate'
+    t =  1269.56s         Find the Target Application 'org.sketchain.chelate'
+    t =  1269.62s         Find the Target Application 'org.sketchain.chelate'
+    t =  1269.69s         Find the Target Application 'org.sketchain.chelate'
+    t =  1271.85s     Wait for org.sketchain.chelate to idle
+    t =  1272.71s Find the Target Application 'org.sketchain.chelate'
+    t =  1272.90s Checking existence of `"datacenter-backup" Any`
+    t =  1273.39s Checking existence of `"datacenter-backup" Any`
+    t =  1273.93s Checking existence of `"datacenter-backup" Any`
+    t =  1274.66s Checking existence of `"datacenter-backup" Any`
+    t =  1275.09s Checking existence of `"datacenter-backup" Any`
+    t =  1275.56s Checking existence of `"datacenter-backup" Any`
+    t =  1275.98s Find the Target Application 'org.sketchain.chelate'
+    t =  1276.14s Checking existence of `"datacenter-backup" Any`
+    t =  1276.70s Find the "datacenter-backup" Any
+    t =  1277.47s Find the "datacenter-backup" Button
+    t =  1278.27s Find the "datacenter-backup" Button
+    t =  1279.74s Checking `Expect predicate `isEnabled == 1` for object "datacenter-backup" Button`
+    t =  1279.74s     Find the "datacenter-backup" Button
+    t =  1280.10s Checking existence of `"datacenter-backup" Button`
+    t =  1280.45s Find the "datacenter-backup" Button
+    t =  1280.81s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 741.5)
+    t =  1280.81s     Wait for org.sketchain.chelate to idle
+    t =  1280.81s     Find the Target Application 'org.sketchain.chelate'
+    t =  1280.88s     Check for interrupting elements affecting "Chelate" Application
+    t =  1280.95s     Synthesize event
+    t =  1280.95s         Find the Target Application 'org.sketchain.chelate'
+    t =  1281.00s         Find the Target Application 'org.sketchain.chelate'
+    t =  1281.06s         Find the Target Application 'org.sketchain.chelate'
+    t =  1281.41s     Wait for org.sketchain.chelate to idle
+    t =  1281.87s Checking existence of `"backup-job-backup-nightly" Any`
+    t =  1283.44s Find the "backup-job-backup-nightly" Any
+    t =  1283.80s Checking existence of `"backup-job-backup-nightly" Any`
+    t =  1284.08s Find the "backup-job-backup-nightly" Any
+    t =  1284.35s Waiting 6.0s for "backup-simulator" Any to exist
+    t =  1285.41s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-simulator" Any`
+    t =  1285.41s         Checking existence of `"backup-simulator" Any`
+    t =  1285.58s Checking existence of `"backup-simulator" Any`
+    t =  1285.72s Find the Target Application 'org.sketchain.chelate'
+    t =  1285.80s Checking existence of `"backup-simulator" Any`
+    t =  1285.98s Find the "backup-simulator" Any
+    t =  1286.14s Find the "backup-simulator" Button
+    t =  1286.62s Find the "backup-simulator" Button
+    t =  1287.86s Checking `Expect predicate `isEnabled == 1` for object "backup-simulator" Button`
+    t =  1287.86s     Find the "backup-simulator" Button
+    t =  1288.06s Checking existence of `"backup-simulator" Button`
+    t =  1288.28s Find the "backup-simulator" Button
+    t =  1288.64s Tap Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (201.0, 529.8)
+    t =  1288.64s     Wait for org.sketchain.chelate to idle
+    t =  1288.64s     Find the Target Application 'org.sketchain.chelate'
+    t =  1288.70s     Check for interrupting elements affecting "Chelate" Application
+    t =  1288.77s     Synthesize event
+    t =  1288.77s         Find the Target Application 'org.sketchain.chelate'
+    t =  1288.81s         Find the Target Application 'org.sketchain.chelate'
+    t =  1288.85s         Find the Target Application 'org.sketchain.chelate'
+    t =  1289.22s     Wait for org.sketchain.chelate to idle
+    t =  1289.56s Checking existence of `"调度模拟器" NavigationBar`
+    t =  1289.87s Find the "调度模拟器" NavigationBar
+    t =  1290.25s Find the Target Application 'org.sketchain.chelate'
+    t =  1290.36s Checking existence of `"调度模拟器" NavigationBar`
+    t =  1290.47s Find the "调度模拟器" NavigationBar
+    t =  1290.57s Find the Target Application 'org.sketchain.chelate'
+    t =  1291.86s Find the Target Application 'org.sketchain.chelate'
+    t =  1292.14s Added attachment named 'T63-backup-simulator-001-v0-base-light'
+    t =  1292.14s Find the Target Application 'org.sketchain.chelate'
+    t =  1292.25s Press Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 732.2) for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.00, 0.00] -> (88.4, 391.2) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =  1292.25s     Wait for org.sketchain.chelate to idle
+    t =  1292.25s     Find the Target Application 'org.sketchain.chelate'
+    t =  1292.34s     Check for interrupting elements affecting "Chelate" Application
+    t =  1292.42s     Synthesize event
+    t =  1292.44s         Find the Target Application 'org.sketchain.chelate'
+    t =  1292.50s         Find the Target Application 'org.sketchain.chelate'
+    t =  1292.60s         Find the Target Application 'org.sketchain.chelate'
+    t =  1292.66s         Find the Target Application 'org.sketchain.chelate'
+    t =  1292.74s         Find the Target Application 'org.sketchain.chelate'
+    t =  1294.88s     Wait for org.sketchain.chelate to idle
+    t =  1295.94s Find the Target Application 'org.sketchain.chelate'
+    t =  1296.04s Added attachment named 'tourlog-T63-backup-simulator-light'
+    t =  1296.04s Terminate org.sketchain.chelate:49496
+    t =  1297.08s Setting appearance mode to Light
+    t =  1297.09s     Wait for com.apple.springboard to idle
+    t =  1297.09s Added attachment named 'tourlog-summary-TourLightPages-test3BackupJobs'
+    t =  1297.12s Tear Down
+    t =  1297.12s     Setting appearance mode to Light
+    t =  1297.12s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.TourLightPages test3BackupJobs]' passed (1297.604 seconds).
+Test Suite 'TourLightPages' passed at 2027-01-01 06:51:20.454.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 3901.359 (3901.370) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2027-01-01 06:51:20.455.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 3901.359 (3901.371) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 06:51:20.456.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 3901.359 (3901.385) seconds
+2027-01-01 06:51:29.306 xcodebuild[2583:12237] [MT] IDETestOperationsObserverDebug: 4137.881 elapsed -- Testing started completed.
+2027-01-01 06:51:29.307 xcodebuild[2583:12237] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 06:51:29.307 xcodebuild[2583:12237] [MT] IDETestOperationsObserverDebug: 4137.881 sec, +4137.881 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

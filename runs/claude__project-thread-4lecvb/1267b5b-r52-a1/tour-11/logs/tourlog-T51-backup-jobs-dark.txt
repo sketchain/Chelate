@@ -1,0 +1,11 @@
+# backup-jobs (dark, full tour)
+002 button|backup-job-add|新增 → opened "新增备份作业" · restore: back · 12.8s
+003 button|backup-uncovered|4 台客户机没有备份作业 → opened "没有备份作业的客户机" · restore: back · 10.1s
+004 cell|| → no change · restore: in place · 2.9s
+005 button|backup-job-backup-nightly|hh:mm、已启用、下次运行：2027/01/01 hh:mm、nas · 所有节点 · 100, 102, 200、每晚备份在跑的服务 → opened "每晚备份在跑的服务" · restore: back · 7.1s
+006 button|backup-job-backup-weekly|sun hh:mm、已停用、local · pve · 101, 201, 9000, 9001 以外的所有、每周冷备份 → opened "每周冷备份" · restore: back · 6.9s
+007 cell||#1 → no change · restore: in place · 7.4s
+008 button|backup-simulator|调度模拟器 → opened "调度模拟器" · restore: back,back,back,back,back,back,relaunch · 186.8s
+009 cell||#2 → no change · restore: in place · 2.8s
+tapped 8 controls; disabled: 
+page time 344s

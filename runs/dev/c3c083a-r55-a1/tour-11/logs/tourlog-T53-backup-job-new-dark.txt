@@ -1,0 +1,67 @@
+# backup-job-new (dark, full tour)
+002 cell|| → no change · restore: in place · 2.8s
+  opt button||所有
+  opt button||pve
+  opt button||pve2
+006 button|job-node|节点、所有 → menu [所有 | pve | pve2] · restore: in place · 25.5s
+  opt button||local
+  opt button||nas
+  opt button||pbs
+010 button|job-storage|存储、local → menu [local | nas | pbs] · restore: in place · 24.3s
+011 cell||#5 → no change · restore: in place · 2.9s
+  opt button||快照
+  opt button||挂起
+  opt button||停机
+015 button|job-mode|备份模式、快照 → menu [快照 | 挂起 | 停机] · restore: in place · 23.3s
+016 cell||#1 → no change · restore: in place · 2.3s
+017 switch|| → no change · restore: in place · 3.7s
+018 cell||#2 → no change · restore: in place · 2.4s
+019 cell||#3 → no change · restore: in place · 2.4s
+  opt button||每 30 分钟
+  opt button||每 2 小时
+  opt button||每天 hh:mm
+  opt button||每天 hh:mm、hh:mm
+  opt button||周一到周五 hh:mm
+  opt button||周一到周五，每小时
+  opt button||周一到周五，hh:mm 到 hh:mm，每 15 分钟
+  opt button||周日 hh:mm
+  opt button||每月第一天 hh:mm
+  opt button||每月第一个周六 hh:mm
+  opt button||每年第一天 hh:mm
+031 button|| → menu [每 30 分钟 | 每 2 小时 | 每天 21:00 | 每天 02:30、22:30 | 周一到周五 00:00 | 周一到周五，每小时 | 周一到周五，07:00 到 18:45，每 15 分钟 | 周日 01:00 | 每月第一天 00:00 | 每月第一个周六 15:00 | 每年第一天 00:00] · restore: in place · 92.9s
+032 cell||#4 → no change · restore: in place · 2.5s
+  ! step 3 "new job" did not arrive
+033 button|job-simulator|调度模拟器 → opened "调度模拟器" · restore: replay failed,relaunch · 116.2s
+  opt button||无
+  opt button||LZO（快）
+  opt button||GZIP（好）
+  opt button||ZSTD（快且好）
+038 button|job-compress|压缩、ZSTD（快且好） → menu [无 | LZO（快） | GZIP（好） | ZSTD（快且好）] · restore: in place · 31.4s
+039 field|job-comment|备注 → keyboard · restore: keyboard · 9.4s
+040 field|schedule-field|例如 hh:mm → keyboard · restore: keyboard · 6.6s
+viewport 1
+  left untapped above: 选择模式、包括选中的客户机@821-855; 要包括的客户机、未选择@864-917
+  opt button||包括选中的客户机
+  opt button||所有
+  opt button||不包括选中的客户机
+  opt button||基于资源池
+046 button|job-selection-mode|选择模式、包括选中的客户机 → menu [包括选中的客户机 | 所有 | 不包括选中的客户机 | 基于资源池] · restore: in place · 31.0s
+  opt button||请选择
+  opt button||lab
+  opt button||prod
+050 button|job-pool|要备份的资源池、请选择 → menu [请选择 | lab | prod] · restore: in place · 23.7s
+  ! step 3 "new job" did not arrive
+051 button|job-notification|通知、全局设置 → opened "通知" · restore: replay failed,relaunch · 119.5s
+  ! step 3 "new job" did not arrive
+052 button|job-guests|要包括的客户机、未选择 → opened "要包括的客户机" · restore: replay failed,relaunch · 125.5s
+  ! step 3 "new job" did not arrive
+053 button|job-retention|保留、按存储的配置 → opened "保留" · restore: replay failed,relaunch · 109.1s
+  ! step 3 "new job" did not arrive
+054 button|job-notes|备注模板、{{guestname}} → opened "备注模板" · restore: replay failed,relaunch · 114.1s
+viewport 2
+  left untapped above: @821-873
+  ! step 3 "new job" did not arrive
+056 button|job-advanced| → opened "高级" · restore: replay failed,relaunch · 115.3s
+057 button|edit-cancel|取消 → opened "备份作业" · restore: replay from 3 · 21.5s
+tapped 23 controls; disabled: button|edit-save|新增
+page time 1077s

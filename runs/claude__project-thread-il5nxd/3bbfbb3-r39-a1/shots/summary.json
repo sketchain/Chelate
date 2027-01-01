@@ -1,0 +1,579 @@
+{
+ "branch": "claude/project-thread-il5nxd",
+ "sha": "3bbfbb3",
+ "shard": "shots",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47632078000",
+ "status": "failed",
+ "step_outcome": "failure",
+ "error": null,
+ "tests": [
+  {
+   "suite": "App model",
+   "name": "serverConfigRoundTripAndTolerantDecoding()",
+   "result": "Passed",
+   "duration": "0.013s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "storePersistsServers()",
+   "result": "Passed",
+   "duration": "0.0039s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "addEditDelete()",
+   "result": "Passed",
+   "duration": "0.062s",
+   "failures": []
+  },
+  {
+   "suite": "App model",
+   "name": "keychainRoundTrip()",
+   "result": "Passed",
+   "duration": "0.038s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "errorMessagesAreHumanReadable()",
+   "result": "Passed",
+   "duration": "0.0076s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "buildInfoSummaryFormat()",
+   "result": "Passed",
+   "duration": "0.055s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "mimeTypes()",
+   "result": "Passed",
+   "duration": "0.00053s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "bundledNoVNC()",
+   "result": "Passed",
+   "duration": "0.0066s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "byteFormattingUsesBinaryUnits()",
+   "result": "Passed",
+   "duration": "0.00058s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskProgressFromLog()",
+   "result": "Passed",
+   "duration": "0.0035s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "storageContentNames()",
+   "result": "Passed",
+   "duration": "0.00053s",
+   "failures": []
+  },
+  {
+   "suite": "Presentation",
+   "name": "taskTypeNames()",
+   "result": "Passed",
+   "duration": "0.00036s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "deepLinkRoundTrip()",
+   "result": "Passed",
+   "duration": "0.006s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "snapshotSummary()",
+   "result": "Passed",
+   "duration": "0.00093s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "widgetTexts()",
+   "result": "Passed",
+   "duration": "0.016s",
+   "failures": []
+  },
+  {
+   "suite": "Widgets and links",
+   "name": "accentGradient()",
+   "result": "Passed",
+   "duration": "0.00036s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "defaultsAndPersistence()",
+   "result": "Passed",
+   "duration": "0.0085s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "dangerousActionConfirmation()",
+   "result": "Passed",
+   "duration": "0.0064s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "launchSelectionAndDeepLinks()",
+   "result": "Passed",
+   "duration": "0.38s",
+   "failures": []
+  },
+  {
+   "suite": "Settings",
+   "name": "forgetCertificateAndAddWithoutSelecting()",
+   "result": "Passed",
+   "duration": "0.022s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "exportIsRedacted()",
+   "result": "Passed",
+   "duration": "0.01s",
+   "failures": []
+  },
+  {
+   "suite": "Log",
+   "name": "rotation()",
+   "result": "Passed",
+   "duration": "54s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "flipsToTheFarSideOfTheRule()",
+   "result": "Passed",
+   "duration": "0.0054s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "movesDownWhenThePointIsHigh()",
+   "result": "Passed",
+   "duration": "0.00038s",
+   "failures": []
+  },
+  {
+   "suite": "Chart selection popover",
+   "name": "staysInsideThePlot()",
+   "result": "Passed",
+   "duration": "0.0015s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshots",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Failed",
+   "duration": "1m 39s",
+   "failures": [
+    "ScreenshotTests.swift:137: XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - node-pve is disabled"
+   ]
+  },
+  {
+   "suite": "ChartSelectionScreenshotsDark",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "1m 6s",
+   "failures": []
+  },
+  {
+   "suite": "CloudInitStorageScreenshots",
+   "name": "testCloudInit()",
+   "result": "Passed",
+   "duration": "1m 7s",
+   "failures": []
+  },
+  {
+   "suite": "CloudInitStorageScreenshots",
+   "name": "testStorageUploadDelete()",
+   "result": "Passed",
+   "duration": "45s",
+   "failures": []
+  },
+  {
+   "suite": "CloudInitStorageScreenshotsDark",
+   "name": "testCloudInit()",
+   "result": "Passed",
+   "duration": "9m 56s",
+   "failures": []
+  },
+  {
+   "suite": "CloudInitStorageScreenshotsDark",
+   "name": "testStorageUploadDelete()",
+   "result": "Passed",
+   "duration": "4m 8s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshots",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "3m 18s",
+   "failures": []
+  },
+  {
+   "suite": "GuestManagementScreenshotsDark",
+   "name": "testGuestManagementScreenshots()",
+   "result": "Passed",
+   "duration": "3m 14s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshots",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "13s",
+   "failures": []
+  },
+  {
+   "suite": "HomeScreenshotsDark",
+   "name": "testHomeScreenshot()",
+   "result": "Passed",
+   "duration": "16s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshots",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 33s",
+   "failures": []
+  },
+  {
+   "suite": "NodeAndDatacenterScreenshotsDark",
+   "name": "testNodeAndDatacenterScreenshots()",
+   "result": "Passed",
+   "duration": "1m 34s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testCTOptionsAndResources()",
+   "result": "Passed",
+   "duration": "57s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testVMHardware()",
+   "result": "Passed",
+   "duration": "45s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshots",
+   "name": "testVMOptions()",
+   "result": "Passed",
+   "duration": "40s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testCTOptionsAndResources()",
+   "result": "Passed",
+   "duration": "7m 28s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testVMHardware()",
+   "result": "Passed",
+   "duration": "8m 25s",
+   "failures": []
+  },
+  {
+   "suite": "OptionsHardwareScreenshotsDark",
+   "name": "testVMOptions()",
+   "result": "Passed",
+   "duration": "3m 38s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshots",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "55s",
+   "failures": []
+  },
+  {
+   "suite": "SettingsScreenshotsDark",
+   "name": "testSettingsScreenshots()",
+   "result": "Passed",
+   "duration": "1m",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshots",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "2m 34s",
+   "failures": []
+  },
+  {
+   "suite": "WalkthroughScreenshotsDark",
+   "name": "testScreenshots()",
+   "result": "Passed",
+   "duration": "2m 19s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 42s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshots",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 2s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testCTWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 42s",
+   "failures": []
+  },
+  {
+   "suite": "WizardScreenshotsDark",
+   "name": "testVMWizardScreenshots()",
+   "result": "Passed",
+   "duration": "1m 3s",
+   "failures": []
+  }
+ ],
+ "screenshots": [
+  "00-home-dark-3bbfbb3.jpg",
+  "00-home-light-3bbfbb3.jpg",
+  "01-overview-dark-3bbfbb3.jpg",
+  "01-overview-light-3bbfbb3.jpg",
+  "02-node-detail-dark-3bbfbb3.jpg",
+  "02-node-detail-light-3bbfbb3.jpg",
+  "03-node-monitor-dark-3bbfbb3.jpg",
+  "03-node-monitor-light-3bbfbb3.jpg",
+  "04-node-monitor-selection-dark-3bbfbb3.jpg",
+  "05-guest-detail-dark-3bbfbb3.jpg",
+  "05-guest-detail-light-3bbfbb3.jpg",
+  "06-storage-detail-dark-3bbfbb3.jpg",
+  "06-storage-detail-light-3bbfbb3.jpg",
+  "07-download-url-dark-3bbfbb3.jpg",
+  "07-download-url-light-3bbfbb3.jpg",
+  "08-templates-dark-3bbfbb3.jpg",
+  "08-templates-dialog-dark-3bbfbb3.jpg",
+  "08-templates-dialog-light-3bbfbb3.jpg",
+  "08-templates-light-3bbfbb3.jpg",
+  "09-tasks-dark-3bbfbb3.jpg",
+  "09-tasks-light-3bbfbb3.jpg",
+  "10-settings-dark-3bbfbb3.jpg",
+  "10-settings-light-3bbfbb3.jpg",
+  "11-server-settings-dark-3bbfbb3.jpg",
+  "11-server-settings-light-3bbfbb3.jpg",
+  "12-widget-gallery-dark-3bbfbb3.jpg",
+  "12-widget-gallery-light-3bbfbb3.jpg",
+  "13-vm-wizard-confirm-dark-3bbfbb3.jpg",
+  "13-vm-wizard-confirm-light-3bbfbb3.jpg",
+  "13-vm-wizard-disks-dark-3bbfbb3.jpg",
+  "13-vm-wizard-disks-light-3bbfbb3.jpg",
+  "13-vm-wizard-general-dark-3bbfbb3.jpg",
+  "13-vm-wizard-general-light-3bbfbb3.jpg",
+  "13-vm-wizard-os-dark-3bbfbb3.jpg",
+  "13-vm-wizard-os-light-3bbfbb3.jpg",
+  "13-vm-wizard-system-dark-3bbfbb3.jpg",
+  "13-vm-wizard-system-light-3bbfbb3.jpg",
+  "14-ct-wizard-confirm-dark-3bbfbb3.jpg",
+  "14-ct-wizard-confirm-light-3bbfbb3.jpg",
+  "14-ct-wizard-disks-dark-3bbfbb3.jpg",
+  "14-ct-wizard-disks-light-3bbfbb3.jpg",
+  "14-ct-wizard-general-dark-3bbfbb3.jpg",
+  "14-ct-wizard-general-light-3bbfbb3.jpg",
+  "14-ct-wizard-template-dark-3bbfbb3.jpg",
+  "14-ct-wizard-template-light-3bbfbb3.jpg",
+  "15-backups-dark-3bbfbb3.jpg",
+  "15-backups-light-3bbfbb3.jpg",
+  "16-backup-now-dark-3bbfbb3.jpg",
+  "16-backup-now-light-3bbfbb3.jpg",
+  "17-restore-dark-3bbfbb3.jpg",
+  "17-restore-light-3bbfbb3.jpg",
+  "18-clone-dark-3bbfbb3.jpg",
+  "18-clone-light-3bbfbb3.jpg",
+  "19-migrate-dark-3bbfbb3.jpg",
+  "19-migrate-light-3bbfbb3.jpg",
+  "20-destroy-dark-3bbfbb3.jpg",
+  "20-destroy-light-3bbfbb3.jpg",
+  "21-hardware-dark-3bbfbb3.jpg",
+  "21-hardware-light-3bbfbb3.jpg",
+  "22-syslog-dark-3bbfbb3.jpg",
+  "22-syslog-light-3bbfbb3.jpg",
+  "23-updates-dark-3bbfbb3.jpg",
+  "23-updates-light-3bbfbb3.jpg",
+  "24-datacenter-dark-3bbfbb3.jpg",
+  "24-datacenter-light-3bbfbb3.jpg",
+  "25-firewall-dark-3bbfbb3.jpg",
+  "25-firewall-light-3bbfbb3.jpg",
+  "601-ct-options-dark-3bbfbb3.jpg",
+  "601-ct-options-light-3bbfbb3.jpg",
+  "601-vm-hardware-dark-3bbfbb3.jpg",
+  "601-vm-hardware-light-3bbfbb3.jpg",
+  "601-vm-options-dark-3bbfbb3.jpg",
+  "601-vm-options-light-3bbfbb3.jpg",
+  "602-ct-option-startup-dark-3bbfbb3.jpg",
+  "602-ct-resources-light-3bbfbb3.jpg",
+  "602-vm-hw-processor-dark-3bbfbb3.jpg",
+  "602-vm-option-name-dark-3bbfbb3.jpg",
+  "603-ct-option-tty-dark-3bbfbb3.jpg",
+  "603-vm-hw-memory-dark-3bbfbb3.jpg",
+  "603-vm-option-startup-dark-3bbfbb3.jpg",
+  "604-ct-option-cmode-dark-3bbfbb3.jpg",
+  "604-vm-hw-bios-dark-3bbfbb3.jpg",
+  "604-vm-option-ostype-dark-3bbfbb3.jpg",
+  "605-ct-option-features-dark-3bbfbb3.jpg",
+  "605-vm-hw-display-dark-3bbfbb3.jpg",
+  "605-vm-option-boot-dark-3bbfbb3.jpg",
+  "606-ct-option-entrypoint-dark-3bbfbb3.jpg",
+  "606-vm-hw-machine-dark-3bbfbb3.jpg",
+  "606-vm-option-hotplug-dark-3bbfbb3.jpg",
+  "607-ct-option-env-dark-3bbfbb3.jpg",
+  "607-vm-hw-scsihw-dark-3bbfbb3.jpg",
+  "607-vm-option-localtime-dark-3bbfbb3.jpg",
+  "608-ct-option-env-added-row-dark-3bbfbb3.jpg",
+  "608-vm-hw-disk-menu-dark-3bbfbb3.jpg",
+  "608-vm-option-startdate-dark-3bbfbb3.jpg",
+  "609-ct-option-hostname-dark-3bbfbb3.jpg",
+  "609-vm-hw-disk-options-dark-3bbfbb3.jpg",
+  "609-vm-option-agent-dark-3bbfbb3.jpg",
+  "610-ct-option-dns-dark-3bbfbb3.jpg",
+  "610-vm-hw-disk-options-task-dark-3bbfbb3.jpg",
+  "610-vm-option-agent-off-dark-3bbfbb3.jpg",
+  "611-ct-option-dns-typed-dark-3bbfbb3.jpg",
+  "611-vm-hw-after-disk-options-dark-3bbfbb3.jpg",
+  "611-vm-options-after-agent-dark-3bbfbb3.jpg",
+  "612-ct-options-after-dns-dark-3bbfbb3.jpg",
+  "612-vm-hw-disk-resize-dark-3bbfbb3.jpg",
+  "612-vm-option-vmstate-dark-3bbfbb3.jpg",
+  "613-ct-options-after-onboot-dark-3bbfbb3.jpg",
+  "613-vm-hw-disk-move-dark-3bbfbb3.jpg",
+  "613-vm-options-after-protection-dark-3bbfbb3.jpg",
+  "614-ct-options-bottom-dark-3bbfbb3.jpg",
+  "614-vm-hw-cd-dark-3bbfbb3.jpg",
+  "614-vm-options-bottom-dark-3bbfbb3.jpg",
+  "615-ct-resources-dark-3bbfbb3.jpg",
+  "615-vm-hw-cd-eject-task-dark-3bbfbb3.jpg",
+  "616-ct-res-memory-dark-3bbfbb3.jpg",
+  "616-vm-hw-after-eject-dark-3bbfbb3.jpg",
+  "617-ct-res-cpu-dark-3bbfbb3.jpg",
+  "617-vm-hw-net-dark-3bbfbb3.jpg",
+  "618-ct-res-rootfs-menu-dark-3bbfbb3.jpg",
+  "618-vm-hw-after-net-dark-3bbfbb3.jpg",
+  "619-ct-res-rootfs-edit-dark-3bbfbb3.jpg",
+  "619-vm-hw-attach-dark-3bbfbb3.jpg",
+  "620-ct-res-mp-edit-dark-3bbfbb3.jpg",
+  "620-vm-hw-attach-task-dark-3bbfbb3.jpg",
+  "621-ct-res-mp-resize-dark-3bbfbb3.jpg",
+  "621-vm-hw-after-attach-dark-3bbfbb3.jpg",
+  "622-ct-res-mp-move-dark-3bbfbb3.jpg",
+  "622-vm-hw-add-menu-dark-3bbfbb3.jpg",
+  "623-ct-res-attach-dark-3bbfbb3.jpg",
+  "623-vm-hw-add-disk-dark-3bbfbb3.jpg",
+  "624-ct-res-after-attach-dark-3bbfbb3.jpg",
+  "624-vm-hw-add-disk-task-dark-3bbfbb3.jpg",
+  "625-ct-res-net-dark-3bbfbb3.jpg",
+  "625-vm-hw-after-add-disk-dark-3bbfbb3.jpg",
+  "626-ct-res-net-static-dark-3bbfbb3.jpg",
+  "626-vm-hw-add-cd-dark-3bbfbb3.jpg",
+  "627-ct-res-add-menu-dark-3bbfbb3.jpg",
+  "627-vm-hw-add-net-dark-3bbfbb3.jpg",
+  "628-ct-res-add-mount-dark-3bbfbb3.jpg",
+  "628-vm-hw-add-tpm-dark-3bbfbb3.jpg",
+  "629-ct-res-add-mount-filled-dark-3bbfbb3.jpg",
+  "629-vm-hw-add-usb-dark-3bbfbb3.jpg",
+  "630-ct-res-after-add-mount-dark-3bbfbb3.jpg",
+  "630-vm-hw-add-serial-dark-3bbfbb3.jpg",
+  "631-ct-res-add-net-dark-3bbfbb3.jpg",
+  "631-vm-hw-add-audio-dark-3bbfbb3.jpg",
+  "632-ct-res-after-add-net-dark-3bbfbb3.jpg",
+  "632-vm-hw-after-add-net-dark-3bbfbb3.jpg",
+  "633-ct-res-detach-alert-dark-3bbfbb3.jpg",
+  "633-vm-hw-remove-alert-dark-3bbfbb3.jpg",
+  "634-ct-res-detach-cancelled-dark-3bbfbb3.jpg",
+  "634-vm-hw-remove-cancelled-dark-3bbfbb3.jpg",
+  "635-ct-res-after-detach-dark-3bbfbb3.jpg",
+  "635-vm-hw-after-remove-dark-3bbfbb3.jpg",
+  "636-ct-res-bottom-dark-3bbfbb3.jpg",
+  "636-vm-hw-bottom-dark-3bbfbb3.jpg",
+  "701-storage-local-dark-3bbfbb3.jpg",
+  "701-storage-local-light-3bbfbb3.jpg",
+  "701-vm-cloudinit-dark-3bbfbb3.jpg",
+  "701-vm-cloudinit-light-3bbfbb3.jpg",
+  "702-ci-user-dark-3bbfbb3.jpg",
+  "702-upload-empty-dark-3bbfbb3.jpg",
+  "702-upload-empty-light-3bbfbb3.jpg",
+  "702-vm-cloudinit-no-drive-light-3bbfbb3.jpg",
+  "703-ci-password-dark-3bbfbb3.jpg",
+  "703-upload-picked-dark-3bbfbb3.jpg",
+  "703-upload-picked-light-3bbfbb3.jpg",
+  "704-ci-dns-dark-3bbfbb3.jpg",
+  "704-upload-checksum-invalid-dark-3bbfbb3.jpg",
+  "705-ci-sshkeys-dark-3bbfbb3.jpg",
+  "705-upload-bad-name-dark-3bbfbb3.jpg",
+  "706-ci-ipconfig0-dark-3bbfbb3.jpg",
+  "706-upload-discard-alert-dark-3bbfbb3.jpg",
+  "707-ci-user-typed-dark-3bbfbb3.jpg",
+  "707-upload-progress-dark-3bbfbb3.jpg",
+  "708-ci-after-user-dark-3bbfbb3.jpg",
+  "708-upload-stop-alert-dark-3bbfbb3.jpg",
+  "709-ci-password-mismatch-dark-3bbfbb3.jpg",
+  "709-upload-task-dark-3bbfbb3.jpg",
+  "710-ci-sshkeys-invalid-dark-3bbfbb3.jpg",
+  "710-storage-after-upload-dark-3bbfbb3.jpg",
+  "711-ci-ipconfig-edited-dark-3bbfbb3.jpg",
+  "711-upload-stopped-dark-3bbfbb3.jpg",
+  "712-ci-after-ipconfig-dark-3bbfbb3.jpg",
+  "712-delete-alert-dark-3bbfbb3.jpg",
+  "713-ci-remove-password-alert-dark-3bbfbb3.jpg",
+  "713-delete-task-dark-3bbfbb3.jpg",
+  "714-ci-after-remove-password-dark-3bbfbb3.jpg",
+  "714-storage-after-delete-dark-3bbfbb3.jpg",
+  "715-ci-regenerated-dark-3bbfbb3.jpg",
+  "715-template-menu-dark-3bbfbb3.jpg",
+  "716-ci-bottom-dark-3bbfbb3.jpg",
+  "716-template-delete-alert-dark-3bbfbb3.jpg",
+  "717-vm-cloudinit-no-drive-dark-3bbfbb3.jpg"
+ ],
+ "logs": [
+  "Debug-description-for-node-pve-Any.txt",
+  "home-title-gap-dark.txt",
+  "home-title-gap-light.txt"
+ ],
+ "log_excerpts": [
+  "/Users/runner/work/Chelate/Chelate/App/UITests/ScreenshotTests.swift:137: error: -[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot] : XCTAssertEqual failed: (\"XCTWaiterResult(rawValue: 2)\") is not equal to (\"XCTWaiterResult(rawValue: 1)\") - node-pve is disabled",
+  "Test Case '-[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot]' failed (99.274 seconds).",
+  "Failing tests:",
+  "** TEST FAILED **"
+ ],
+ "tour_coverage": null
+}

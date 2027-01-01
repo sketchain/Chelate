@@ -1,0 +1,23 @@
+# backup-simulator (dark, full tour)
+002 cell|| → no change · restore: in place · 2.4s
+  opt button||每 30 分钟
+  opt button||每 2 小时
+  opt button||每天 hh:mm
+  opt button||每天 hh:mm、hh:mm
+  opt button||周一到周五 hh:mm
+  opt button||周一到周五，每小时
+  opt button||周一到周五，hh:mm 到 hh:mm，每 15 分钟
+  opt button||周日 hh:mm
+  opt button||每月第一天 hh:mm
+  opt button||每月第一个周六 hh:mm
+  opt button||每年第一天 hh:mm
+014 button|| → menu [每 30 分钟 | 每 2 小时 | 每天 21:00 | 每天 02:30、22:30 | 周一到周五 00:00 | 周一到周五，每小时 | 周一到周五，07:00 到 18:45，每 15 分钟 | 周日 01:00 | 每月第一天 00:00 | 每月第一个周六 15:00 | 每年第一天 00:00] · restore: in place · 82.7s
+015 button|simulator-iterations-Decrement|迭代次数, 减量 → changed · restore: in place · 2.4s
+016 button|simulator-iterations-Increment|迭代次数, 增量 → changed · restore: in place · 2.5s
+017 cell||#1 → no change · restore: in place · 2.5s
+018 cell||#2 → no change · restore: in place · 2.5s
+019 cell||#3 → no change · restore: in place · 2.6s
+020 field|schedule-field|例如 hh:mm → keyboard · restore: keyboard · 7.3s
+021 button|simulator-done|完成 → opened "备份作业" · restore: replay from 3 · 12.2s
+tapped 9 controls; disabled: 
+page time 175s

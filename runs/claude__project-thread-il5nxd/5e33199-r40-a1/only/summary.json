@@ -1,0 +1,34 @@
+{
+ "branch": "claude/project-thread-il5nxd",
+ "sha": "5e33199",
+ "shard": "only",
+ "url": "https://github.com/sketchain/Chelate/actions/runs/47644813107",
+ "status": "passed",
+ "step_outcome": "success",
+ "error": null,
+ "tests": [
+  {
+   "suite": "ChartSelectionScreenshots",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "1m 6s",
+   "failures": []
+  },
+  {
+   "suite": "ChartSelectionScreenshotsDark",
+   "name": "testChartSelectionScreenshot()",
+   "result": "Passed",
+   "duration": "2m 3s",
+   "failures": []
+  }
+ ],
+ "screenshots": [
+  "04-node-monitor-selection-dark-5e33199.jpg",
+  "04-node-monitor-selection-light-5e33199.jpg"
+ ],
+ "logs": [],
+ "log_excerpts": [
+  "** TEST SUCCEEDED **"
+ ],
+ "tour_coverage": null
+}

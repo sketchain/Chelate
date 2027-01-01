@@ -1,0 +1,36 @@
+# backup-job-detail (dark, full tour)
+002 button|backup-job-edit|编辑 → opened "编辑备份作业" · restore: back · 11.0s
+003 switch|| → changed · restore: in place · 4.1s
+004 cell|| → no change · restore: in place · 2.7s
+005 cell||#1 → no change · restore: in place · 2.9s
+008 button|backup-job-run|现在运行 → alert "现在运行" [取消 | 现在运行] · restore: close:后台运行 · 15.2s
+009 cell||#2 → no change · restore: in place · 2.7s
+010 cell||#3 → no change · restore: in place · 2.8s
+011 cell||#4 → no change · restore: in place · 2.9s
+012 cell||#5 → no change · restore: in place · 5.3s
+013 cell||#6 → no change · restore: in place · 2.9s
+014 cell||#7 → no change · restore: in place · 3.6s
+015 button||作业 ID、backup-nightly → no change · restore: in place · 3.1s
+016 button||备注、每晚备份在跑的服务 → opened "备注" · restore: close:完成 · 6.2s
+viewport 1
+  left untapped above: @837-877
+018 button|| → changed · restore: in place · 2.7s
+019 cell||#8 → no change · restore: in place · 2.3s
+020 cell||#9 → no change · restore: in place · 2.4s
+viewport 2
+  left untapped above: @847-861
+022 button||#1 → changed · restore: in place · 2.8s
+023 button||#2 → changed · restore: in place · 2.8s
+viewport 3
+025 cell||#10 → no change · restore: in place · 2.3s
+viewport 4
+  left untapped above: @822-875
+027 cell||#11 → no change · restore: in place · 3.9s
+028 button||备注模板、{{guestname}} → no change · restore: in place · 2.8s
+029 cell||#12 → no change · restore: in place · 2.8s
+viewport 5
+  left untapped above: @802-855; @855-907
+  ! step 2 "backup jobs" did not arrive
+033 button|backup-job-delete|删除备份作业 → alert "删除备份作业" [取消 | 删除作业] · restore: back,replay failed,relaunch · 219.0s
+tapped 23 controls; disabled: 
+page time 386s

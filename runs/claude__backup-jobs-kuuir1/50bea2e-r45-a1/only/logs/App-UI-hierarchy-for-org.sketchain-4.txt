@@ -1,0 +1,266 @@
+Application, 0x117f9b980, pid: 62030, label: 'Chelate' <App element pid: 62030>
+  Window (Main), 0x117f98f00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4364732416.4>
+    Other, 0x117f98140, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388115456.5>
+      Other, 0x117f98000, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4389487872.6>
+        Other, 0x117f9a440, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 62030, elementOrHash.elementID: 4981950336.2028>
+        Other, 0x117f9a940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4364731392.7>
+          Other, 0x117f997c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4387518912.8>
+            Other, 0x117f98dc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388107840.9>
+              Other, 0x117f98c80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388108288.10>
+                Other, 0x117f9a580, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4389494912.12>
+                  Other, 0x117f99900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4365801152.14>
+                    NavigationBar, 0x117f99e00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '备份作业' <AX element pid: 62030, elementOrHash.elementID: 4390389248.94>
+                      Button, 0x117f9a800, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: '数据中心' <AX element pid: 62030, elementOrHash.elementID: 4881963392.95>
+                      StaticText, 0x117f9b5c0, {{167.0, 73.7}, {67.7, 20.7}}, label: '备份作业' <AX element pid: 62030, elementOrHash.elementID: 4949214080.275>
+                      Button, 0x117f99680, {{346.0, 66.0}, {36.0, 36.0}}, identifier: 'backup-job-add', label: '新增' <AX element pid: 62030, elementOrHash.elementID: 4943091968.276>
+                    Other, 0x117f9a300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4365802944.15>
+                      Other, 0x117f99cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4365910016.17>
+                        Other, 0x117f99b80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4364758400.277>
+                          Other, 0x117f9ad00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4387615424.278>
+                            CollectionView, 0x117f98780, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4392806912.279>
+                              Other, 0x117f9ae40, {{-16.0, -1632.0}, {434.0, 1853.0}} <AX element pid: 62030, elementOrHash.elementID: 4958311936.280>
+                              Other, 0x117f99f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4387594560.281>
+                              Other, 0x117f99400, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4387595904.282>
+                              Cell, 0x117f98a00, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948920832.283>
+                                Other, 0x117f99180, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4943021056.294>
+                                  Other, 0x117f9b340, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387695104.309>
+                                Other, 0x117f9b700, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387694656.295>
+                                  Other, 0x117f99a40, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4944360960.310>
+                                    Other, 0x117f9bac0, {{16.0, 151.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387538688.320>
+                                      Button, 0x117987700, {{16.0, 151.0}, {370.0, 52.3}}, identifier: 'backup-uncovered', label: '2 台客户机没有备份作业' <AX element pid: 62030, elementOrHash.elementID: 4387537344.327>
+                                        Image, 0x117986300, {{32.7, 167.0}, {22.7, 20.3}}, identifier: 'exclamationmark.triangle', label: '警告' <AX element pid: 62030, elementOrHash.elementID: 4387614528.334>
+                                        StaticText, 0x117986440, {{32.7, 167.0}, {222.3, 20.3}}, label: '2 台客户机没有备份作业' <AX element pid: 62030, elementOrHash.elementID: 4387614080.335>
+                                        Image, 0x117985900, {{360.7, 171.3}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 62030, elementOrHash.elementID: 4387613632.336>
+                              Other, 0x1179875c0, {{-16.0, 221.0}, {434.0, 354.3}} <AX element pid: 62030, elementOrHash.elementID: 4948513280.284>
+                              Cell, 0x117986bc0, {{16.0, 221.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4948918272.285>
+                                Other, 0x117986940, {{16.0, 221.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4948511232.296>
+                                Other, 0x117987980, {{16.0, 221.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387677824.297>
+                                  Other, 0x117984b40, {{16.0, 221.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4944357888.311>
+                                    Other, 0x117986580, {{16.0, 221.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387539136.321>
+                                      StaticText, 0x117986d00, {{16.0, 221.0}, {370.0, 40.3}}, label: '作业' <AX element pid: 62030, elementOrHash.elementID: 4387543616.328>
+                              Cell, 0x117986e40, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4948922112.286>
+                                Other, 0x117987ac0, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4958306304.298>
+                                  Other, 0x117987c00, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4387519360.312>
+                                Other, 0x117986a80, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4387519808.299>
+                                  Other, 0x117987840, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4958339072.313>
+                                    Other, 0x117987340, {{16.0, 261.3}, {370.0, 106.3}} <AX element pid: 62030, elementOrHash.elementID: 4387636096.322>
+                                      Button, 0x117978500, {{16.0, 261.3}, {370.0, 106.3}}, identifier: 'backup-job-backup-nightly', label: '21:00、已启用、下次运行：2027/01/01 21:00、nas · 所有节点 · 100, 102, 200、每晚备份在跑的服务' <AX element pid: 62030, elementOrHash.elementID: 4387636544.329>
+                                        StaticText, 0x117868dc0, {{32.0, 278.3}, {316.0, 72.3}}, label: '21:00、已启用、下次运行：2027/01/01 21:00、nas · 所有节点 · 100, 102, 200、每晚备份在跑的服务' <AX element pid: 62030, elementOrHash.elementID: 4387637440.337>
+                                          StaticText, 0x117869e00, {{32.0, 278.3}, {44.0, 20.3}}, label: '21:00' <AX element pid: 62030, elementOrHash.elementID: 4387640576.343>
+                                          StaticText, 0x11786abc0, {{312.0, 281.3}, {36.0, 14.3}}, label: '已启用' <AX element pid: 62030, elementOrHash.elementID: 4387639680.344>
+                                          StaticText, 0x11786ad00, {{32.0, 301.7}, {165.0, 14.3}}, label: '下次运行：2027/01/01 21:00' <AX element pid: 62030, elementOrHash.elementID: 4387639232.345>
+                                          StaticText, 0x117869b80, {{32.0, 319.0}, {174.7, 14.3}}, label: 'nas · 所有节点 · 100, 102, 200' <AX element pid: 62030, elementOrHash.elementID: 4387638336.346>
+                                          StaticText, 0x117869f40, {{32.0, 336.3}, {107.3, 14.3}}, label: '每晚备份在跑的服务' <AX element pid: 62030, elementOrHash.elementID: 4387637888.347>
+                                        Image, 0x117868780, {{360.7, 308.7}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 62030, elementOrHash.elementID: 4387636992.338>
+                              Cell, 0x11786be80, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4948923392.287>
+                                Other, 0x117869a40, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4958308864.300>
+                                  Other, 0x10a890000, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4387547648.314>
+                                Other, 0x10a890140, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4387546752.301>
+                                  Other, 0x10a890280, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4958340608.315>
+                                    Other, 0x10a8903c0, {{16.0, 367.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4387673344.323>
+                                      Button, 0x10a890500, {{16.0, 367.7}, {370.0, 89.0}}, identifier: 'backup-job-backup-weekly', label: 'sun 01:00、已停用、local · pve · 101, 201, 9000, 9001 以外的所有、每周冷备份' <AX element pid: 62030, elementOrHash.elementID: 4387679168.330>
+                                        StaticText, 0x10a890640, {{32.0, 384.7}, {316.0, 55.0}}, label: 'sun 01:00、已停用、local · pve · 101, 201, 9000, 9001 以外的所有、每周冷备份' <AX element pid: 62030, elementOrHash.elementID: 4387689280.339>
+                                          StaticText, 0x10a890780, {{32.0, 384.7}, {77.0, 20.3}}, label: 'sun 01:00' <AX element pid: 62030, elementOrHash.elementID: 4387635648.348>
+                                          StaticText, 0x10a8908c0, {{312.0, 387.7}, {36.0, 14.3}}, label: '已停用' <AX element pid: 62030, elementOrHash.elementID: 4387635200.349>
+                                          StaticText, 0x10a890a00, {{32.0, 408.0}, {261.3, 14.3}}, label: 'local · pve · 101, 201, 9000, 9001 以外的所有' <AX element pid: 62030, elementOrHash.elementID: 4365842432.350>
+                                          StaticText, 0x10a890b40, {{32.0, 425.3}, {59.7, 14.3}}, label: '每周冷备份' <AX element pid: 62030, elementOrHash.elementID: 4365840640.351>
+                                        Image, 0x10a890c80, {{360.7, 406.3}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 62030, elementOrHash.elementID: 4387668416.340>
+                              Other, 0x10a890dc0, {{32.0, 366.7}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4958312448.288>
+                              Cell, 0x10a890f00, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4997014272.1768>
+                                Other, 0x10a891040, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4961622528.1770>
+                                  Other, 0x10a891180, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4982793856.1772>
+                                Other, 0x10a8912c0, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4982796992.1771>
+                                  Other, 0x10a891400, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4997655040.1773>
+                                    Other, 0x10a891540, {{16.0, 456.7}, {370.0, 89.0}} <AX element pid: 62030, elementOrHash.elementID: 4982787584.1774>
+                                      Button, 0x10a891680, {{16.0, 456.7}, {370.0, 89.0}}, identifier: 'backup-job-backup-505bc871-d30d', label: 'mon..fri 02:30、已启用、下次运行：2027/01/01 02:30、nas · pve · 101, 201' <AX element pid: 62030, elementOrHash.elementID: 4982791168.1775>
+                                        StaticText, 0x10a8917c0, {{32.0, 473.7}, {316.0, 55.0}}, label: 'mon..fri 02:30、已启用、下次运行：2027/01/01 02:30、nas · pve · 101, 201' <AX element pid: 62030, elementOrHash.elementID: 4982785344.1776>
+                                          StaticText, 0x10a891900, {{32.0, 473.7}, {111.0, 20.3}}, label: 'mon..fri 02:30' <AX element pid: 62030, elementOrHash.elementID: 4982798336.1778>
+                                          StaticText, 0x10a891a40, {{312.0, 476.7}, {36.0, 14.3}}, label: '已启用' <AX element pid: 62030, elementOrHash.elementID: 4982799680.1779>
+                                          StaticText, 0x10a891b80, {{32.0, 497.0}, {165.0, 14.3}}, label: '下次运行：2027/01/01 02:30' <AX element pid: 62030, elementOrHash.elementID: 4982797440.1780>
+                                          StaticText, 0x10a891cc0, {{32.0, 514.3}, {117.7, 14.3}}, label: 'nas · pve · 101, 201' <AX element pid: 62030, elementOrHash.elementID: 4982792064.1781>
+                                        Image, 0x10a891e00, {{360.7, 495.3}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 62030, elementOrHash.elementID: 4982792960.1777>
+                              Other, 0x10a891f40, {{32.0, 455.7}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961618944.1769>
+                              Cell, 0x10a892080, {{16.0, 545.7}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4948924672.289>
+                                Other, 0x10a8921c0, {{16.0, 545.7}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4958311424.302>
+                                Other, 0x10a892300, {{16.0, 545.7}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4387545856.303>
+                                  Other, 0x10a892440, {{16.0, 545.7}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4958342144.316>
+                                    Other, 0x10a892580, {{16.0, 545.7}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4387682304.324>
+                                      StaticText, 0x10a8926c0, {{16.0, 545.7}, {370.0, 29.7}}, label: '左滑删除，右滑启用或停用，长按有更多操作。' <AX element pid: 62030, elementOrHash.elementID: 4387672896.331>
+                              Other, 0x10a892800, {{-16.0, 575.3}, {434.0, 1847.7}} <AX element pid: 62030, elementOrHash.elementID: 4948513792.290>
+                              Cell, 0x10a892940, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4944017152.291>
+                                Other, 0x10a892a80, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948510208.304>
+                                  Other, 0x10a892bc0, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387676928.317>
+                                Other, 0x10a892d00, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387676480.305>
+                                  Other, 0x10a892e40, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4944356352.318>
+                                    Other, 0x10a892f80, {{16.0, 592.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387681408.325>
+                                      Button, 0x10a8930c0, {{16.0, 592.7}, {370.0, 52.3}}, identifier: 'backup-simulator', label: '调度模拟器' <AX element pid: 62030, elementOrHash.elementID: 4387680960.332>
+                                        Image, 0x10a893200, {{33.3, 607.3}, {27.3, 23.0}}, identifier: 'calendar.badge.clock', label: '日期和时间' <AX element pid: 62030, elementOrHash.elementID: 4387679616.341>
+                                        StaticText, 0x10a893340, {{33.3, 607.3}, {123.0, 23.0}}, label: '调度模拟器' <AX element pid: 62030, elementOrHash.elementID: 4387680064.342>
+                              Cell, 0x10a893480, {{16.0, 645.0}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4948919552.292>
+                                Other, 0x10a8935c0, {{16.0, 645.0}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4948512768.306>
+                                Other, 0x10a893700, {{16.0, 645.0}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4387678272.307>
+                                  Other, 0x10a893840, {{16.0, 645.0}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4944359424.319>
+                                    Other, 0x10a893980, {{16.0, 645.0}, {370.0, 29.7}} <AX element pid: 62030, elementOrHash.elementID: 4387674240.326>
+                                      StaticText, 0x10a893ac0, {{16.0, 645.0}, {370.0, 29.7}}, label: '查看一个计划接下来会在哪些时间运行。' <AX element pid: 62030, elementOrHash.elementID: 4387673792.333>
+                              Other, 0x10a893c00, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 1页', value: 0% <AX element pid: 62030, elementOrHash.elementID: 4944722432.293>
+                                Other, 0x10a893d40, {{396.0, 284.3}, {3.0, 524.7}} <AX element pid: 62030, elementOrHash.elementID: 4387674688.308>
+                              Other, 0x10a893e80, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 1页', value: 0% <AX element pid: 62030, elementOrHash.elementID: 4944722432.293>
+                                Other, 0x117f74000, {{396.0, 284.3}, {3.0, 524.7}} <AX element pid: 62030, elementOrHash.elementID: 4387674688.308>
+                    Other, 0x117f74140, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4392446976.16>
+                      Other, 0x117f74280, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4392449024.18>
+              Other, 0x117f743c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388108736.11>
+                Other, 0x117f74500, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388109184.13>
+    Other, 0x117f74640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4392445952.2025>
+      Other, 0x117f74780, {{-402.0, -874.0}, {1206.0, 2622.0}} <AX element pid: 62030, elementOrHash.elementID: 4981961856.2026>
+      Other, 0x117f748c0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4392491904.2027>
+        Other, 0x117f74a00, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4979185792.2029>
+          Other, 0x117f74b40, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4387971392.2030>
+            Other, 0x117f74c80, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 5001193472.2031>
+              Other, 0x117f74dc0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4387668864.2032>
+                Other, 0x117f74f00, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981291904.2033>
+                  NavigationBar, 0x117f75040, {{0.0, 78.0}, {402.0, 54.0}}, identifier: '编辑备份作业' <AX element pid: 62030, elementOrHash.elementID: 4976827904.2034>
+                    Other, 0x117f75180, {{20.0, 82.0}, {58.0, 36.0}}, identifier: 'edit-cancel', label: '取消' <AX element pid: 62030, elementOrHash.elementID: 4981464576.2037>
+                      Other, 0x117f752c0, {{20.0, 82.0}, {58.0, 36.0}} <AX element pid: 62030, elementOrHash.elementID: 4388067008.2042>
+                        Button, 0x117f75400, {{20.0, 82.0}, {58.0, 36.0}}, identifier: 'edit-cancel', label: '取消' <AX element pid: 62030, elementOrHash.elementID: 4388065664.2045>
+                    StaticText, 0x117f75540, {{150.3, 89.7}, {101.3, 20.7}}, label: '编辑备份作业' <AX element pid: 62030, elementOrHash.elementID: 4949226624.2038>
+                    Other, 0x117f75680, {{324.0, 82.0}, {58.0, 36.0}}, identifier: 'edit-save', label: '保存' <AX element pid: 62030, elementOrHash.elementID: 4981468416.2039>
+                      Other, 0x117f757c0, {{324.0, 82.0}, {58.0, 36.0}} <AX element pid: 62030, elementOrHash.elementID: 4388067456.2043>
+                        Button, 0x117f75900, {{324.0, 82.0}, {58.0, 36.0}}, identifier: 'edit-save', label: '保存' <AX element pid: 62030, elementOrHash.elementID: 4388069696.2046>
+                  Other, 0x117f75a40, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981281600.2035>
+                    Other, 0x117f75b80, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4388066112.2040>
+                      Other, 0x117f75cc0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4949219456.2044>
+                        Other, 0x117f75e00, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981282944.2047>
+                          CollectionView, 0x117f75f40, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4982161408.2048>
+                            Other, 0x117f76080, {{-16.0, -1492.0}, {434.0, 1996.0}} <AX element pid: 62030, elementOrHash.elementID: 5006810112.2049>
+                            Other, 0x117f761c0, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981282496.2050>
+                            Other, 0x117f76300, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981291008.2051>
+                            Cell, 0x117f76440, {{16.0, 132.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4974542848.2052>
+                              Other, 0x117f76580, {{16.0, 132.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4972069376.2077>
+                              Other, 0x117f766c0, {{16.0, 132.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387894848.2078>
+                                Other, 0x117f76800, {{16.0, 132.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4974925824.2106>
+                                  Other, 0x117f76940, {{16.0, 132.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387970496.2130>
+                                    StaticText, 0x117f76a80, {{16.0, 132.0}, {370.0, 40.3}}, label: '常规' <AX element pid: 62030, elementOrHash.elementID: 4387974976.2144>
+                            Cell, 0x117f76bc0, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4981463296.2053>
+                              Other, 0x117f76d00, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4979603968.2079>
+                                Other, 0x117f76e40, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007216576.2107>
+                              Other, 0x117f76f80, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007213440.2080>
+                                Other, 0x117f770c0, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4958349824.2108>
+                                  Other, 0x117f77200, {{16.0, 172.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387970944.2131>
+                                    StaticText, 0x117f77340, {{32.0, 188.3}, {34.0, 20.3}}, label: '节点' <AX element pid: 62030, elementOrHash.elementID: 4387974080.2145>
+                                    Button, 0x117f77480, {{32.0, 181.3}, {338.0, 34.3}}, identifier: 'job-node', label: '节点、所有' <AX element pid: 62030, elementOrHash.elementID: 5001105920.2146>
+                                      StaticText, 0x117f775c0, {{319.7, 188.3}, {34.0, 20.3}}, label: '所有' <AX element pid: 62030, elementOrHash.elementID: 4949228416.2147>
+                            Cell, 0x117f77700, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4981460736.2054>
+                              Other, 0x117f77840, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4979603456.2081>
+                                Other, 0x117f77980, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007218816.2109>
+                              Other, 0x117f77ac0, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007219264.2082>
+                                Other, 0x117f77c00, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4958348288.2110>
+                                  Other, 0x117f77d40, {{16.0, 224.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387976320.2132>
+                                    StaticText, 0x117f77e80, {{32.0, 240.7}, {34.0, 20.3}}, label: '存储' <AX element pid: 62030, elementOrHash.elementID: 4387968704.2150>
+                                    Button, 0x117f80000, {{32.0, 233.7}, {338.0, 34.3}}, identifier: 'job-storage', label: '存储、local' <AX element pid: 62030, elementOrHash.elementID: 5001116672.2151>
+                                      StaticText, 0x117f80140, {{318.0, 240.7}, {35.7, 20.3}}, label: 'local' <AX element pid: 62030, elementOrHash.elementID: 4949218560.2167>
+                            Other, 0x117f80280, {{32.0, 223.7}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961629696.2055>
+                            Cell, 0x117f803c0, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4981465856.2056>
+                              Other, 0x117f80500, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4392440320.2083>
+                                Other, 0x117f80640, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007215232.2111>
+                              Other, 0x117f80780, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007216128.2084>
+                                Other, 0x117f808c0, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4958346752.2112>
+                                  Other, 0x117f80a00, {{16.0, 277.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387964672.2133>
+                                    StaticText, 0x117f80b40, {{32.0, 293.0}, {67.7, 20.3}}, label: '备份模式' <AX element pid: 62030, elementOrHash.elementID: 4387968256.2152>
+                                    Button, 0x117f80c80, {{32.0, 286.0}, {338.0, 34.3}}, identifier: 'job-mode', label: '备份模式、停机' <AX element pid: 62030, elementOrHash.elementID: 5001115904.2153>
+                                      StaticText, 0x117f80dc0, {{319.7, 293.0}, {34.0, 20.3}}, label: '停机' <AX element pid: 62030, elementOrHash.elementID: 4364755712.2168>
+                            Other, 0x117f80f00, {{32.0, 276.0}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961620480.2057>
+                            Cell, 0x117f81040, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948928512.2058>
+                              Other, 0x117f81180, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5006814720.2085>
+                                Other, 0x117f812c0, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007222400.2113>
+                              Other, 0x117f81400, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007221952.2086>
+                                Other, 0x117f81540, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4958345216.2114>
+                                  Other, 0x117f81680, {{16.0, 329.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387963328.2134>
+                                    StaticText, 0x117f817c0, {{32.0, 345.3}, {34.0, 20.3}}, label: '压缩' <AX element pid: 62030, elementOrHash.elementID: 4387975424.2154>
+                                    Button, 0x117f81900, {{32.0, 338.3}, {338.0, 34.3}}, identifier: 'job-compress', label: '压缩、ZSTD（快且好）' <AX element pid: 62030, elementOrHash.elementID: 5001110528.2155>
+                                      StaticText, 0x117f81a40, {{238.7, 345.3}, {115.0, 20.3}}, label: 'ZSTD（快且好）' <AX element pid: 62030, elementOrHash.elementID: 4364753920.2169>
+                            Other, 0x117f81b80, {{32.0, 328.3}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961616896.2059>
+                            Cell, 0x117f81cc0, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948927232.2060>
+                              Other, 0x117f81e00, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5006816768.2087>
+                                Other, 0x117f81f40, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007217472.2115>
+                              Other, 0x117f82080, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007226432.2088>
+                                Other, 0x117f821c0, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974919680.2116>
+                                  Other, 0x117f82300, {{16.0, 381.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387973632.2135>
+                                    Switch, 0x117f82440, {{16.0, 381.7}, {370.0, 52.3}}, identifier: 'job-enabled', label: '启用', value: 0 <AX element pid: 62030, elementOrHash.elementID: 4387973184.2156>
+                                      StaticText, 0x117f82580, {{32.0, 397.7}, {34.0, 20.3}}, label: '启用' <AX element pid: 62030, elementOrHash.elementID: 4387967808.2170>
+                                      Switch, 0x117f826c0, {{309.0, 394.0}, {63.0, 28.0}}, value: 0 <AX element pid: 62030, elementOrHash.elementID: 4943100288.2171>
+                            Other, 0x117f82800, {{32.0, 380.7}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961617408.2061>
+                            Cell, 0x117f82940, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948929792.2062>
+                              Other, 0x117f82a80, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4973670912.2089>
+                                Other, 0x117f82bc0, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007225984.2117>
+                              Other, 0x117f82d00, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007217024.2090>
+                                Other, 0x117f82e40, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974921216.2118>
+                                  Other, 0x117f82f80, {{16.0, 434.0}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387974528.2136>
+                                    TextField, 0x117f830c0, {{32.0, 449.3}, {338.0, 22.0}}, identifier: 'job-comment', placeholderValue: '备注', value: 每周冷备份 <AX element pid: 62030, elementOrHash.elementID: 4948931072.2157>
+                            Other, 0x117f83200, {{32.0, 433.0}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961630208.2063>
+                            Other, 0x117f83340, {{-16.0, 504.0}, {434.0, 344.0}} <AX element pid: 62030, elementOrHash.elementID: 4961631232.2064>
+                            Cell, 0x117f83480, {{16.0, 504.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4974545408.2065>
+                              Other, 0x117f835c0, {{16.0, 504.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4972082688.2091>
+                              Other, 0x117f83700, {{16.0, 504.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387887680.2092>
+                                Other, 0x117f83840, {{16.0, 504.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4997647360.2119>
+                                  Other, 0x117f83980, {{16.0, 504.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387969152.2137>
+                                    StaticText, 0x117f83ac0, {{16.0, 504.0}, {370.0, 40.3}}, label: '计划' <AX element pid: 62030, elementOrHash.elementID: 4387967360.2158>
+                            Cell, 0x117f83c00, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4948932352.2066>
+                              Other, 0x117f83d40, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4972082176.2093>
+                                Other, 0x117f83e80, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007221056.2120>
+                              Other, 0x117f88000, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007224640.2094>
+                                Other, 0x117f88140, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974930432.2121>
+                                  Other, 0x117f88280, {{16.0, 544.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387966464.2138>
+                                    TextField, 0x117f883c0, {{32.0, 559.7}, {338.0, 22.0}}, identifier: 'schedule-field', placeholderValue: '例如 21:00', value: sun 01:00 <AX element pid: 62030, elementOrHash.elementID: 4948925952.2159>
+                            Cell, 0x117f88500, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974544128.2067>
+                              Other, 0x117f88640, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4972069888.2095>
+                                Other, 0x117f88780, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007226880.2122>
+                              Other, 0x117f888c0, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007222848.2096>
+                                Other, 0x117f88a00, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974931968.2123>
+                                  Other, 0x117f88b40, {{16.0, 596.3}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4388064768.2139>
+                                    Button, 0x117f88c80, {{16.0, 596.3}, {370.0, 52.3}}, identifier: 'schedule-presets', label: '常用计划' <AX element pid: 62030, elementOrHash.elementID: 4387969600.2160>
+                                      Button, 0x117f88dc0, {{32.0, 612.3}, {338.0, 20.3}} <AX element pid: 62030, elementOrHash.elementID: 4981848064.2172>
+                                        Image, 0x117f88f00, {{33.0, 614.7}, {21.7, 15.7}}, identifier: 'list.bullet', label: '列表' <AX element pid: 62030, elementOrHash.elementID: 4387962880.2183>
+                                        StaticText, 0x117f89040, {{32.0, 612.3}, {338.0, 20.3}}, label: '常用计划' <AX element pid: 62030, elementOrHash.elementID: 4387972736.2184>
+                            Other, 0x117f89180, {{32.0, 595.3}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961616384.2068>
+                            Cell, 0x117f892c0, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4997009152.2069>
+                              Other, 0x117f89400, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4973664768.2097>
+                                Other, 0x117f89540, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4387599936.2124>
+                              Other, 0x117f89680, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4387600832.2098>
+                                Other, 0x117f897c0, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4997648896.2125>
+                                  Other, 0x117f89900, {{16.0, 648.7}, {370.0, 85.0}} <AX element pid: 62030, elementOrHash.elementID: 4388062080.2140>
+                                    StaticText, 0x117f89a40, {{32.0, 663.7}, {140.0, 15.7}}, identifier: 'schedule-preview', label: '2027/01/03周日 01:00' <AX element pid: 62030, elementOrHash.elementID: 4388063424.2161>
+                                    StaticText, 0x117f89b80, {{32.0, 683.3}, {140.0, 15.7}}, identifier: 'schedule-preview', label: '2027/01/10周日 01:00' <AX element pid: 62030, elementOrHash.elementID: 4388067904.2162>
+                                    StaticText, 0x117f89cc0, {{32.0, 703.0}, {140.0, 15.7}}, identifier: 'schedule-preview', label: '2027/01/17周日 01:00' <AX element pid: 62030, elementOrHash.elementID: 4388068352.2163>
+                            Other, 0x117f89e00, {{72.0, 647.7}, {298.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4961617920.2070>
+                            Cell, 0x117f89f40, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974547968.2071>
+                              Other, 0x117f8a080, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4972079616.2099>
+                                Other, 0x117f8a1c0, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387889920.2126>
+                              Other, 0x117f8a300, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4387888576.2100>
+                                Other, 0x117f8a440, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 4974933504.2127>
+                                  Other, 0x117f8a580, {{16.0, 733.7}, {370.0, 52.3}} <AX element pid: 62030, elementOrHash.elementID: 5007215680.2141>
+                                    Button, 0x117f8a6c0, {{16.0, 733.7}, {370.0, 52.3}}, identifier: 'job-simulator', label: '调度模拟器' <AX element pid: 62030, elementOrHash.elementID: 4388061184.2164>
+                                      StaticText, 0x117f8a800, {{32.0, 749.7}, {84.3, 20.3}}, label: '调度模拟器' <AX element pid: 62030, elementOrHash.elementID: 4388062976.2173>
+                                      Image, 0x117f8a940, {{360.7, 754.0}, {7.0, 12.0}}, identifier: 'chevron.forward' <AX element pid: 62030, elementOrHash.elementID: 4388062528.2174>
+                            Other, 0x117f8aa80, {{32.0, 732.7}, {338.0, 1.0}} <AX element pid: 62030, elementOrHash.elementID: 4944719872.2072>
+                            Cell, 0x117f8abc0, {{16.0, 786.3}, {370.0, 61.7}} <AX element pid: 62030, elementOrHash.elementID: 4974546688.2073>
+                              Other, 0x117f8ad00, {{16.0, 786.3}, {370.0, 61.7}} <AX element pid: 62030, elementOrHash.elementID: 4961631744.2101>
+                              Other, 0x117f8ae40, {{16.0, 786.3}, {370.0, 61.7}} <AX element pid: 62030, elementOrHash.elementID: 4387887232.2102>
+                                Other, 0x117f8af80, {{16.0, 786.3}, {370.0, 61.7}} <AX element pid: 62030, elementOrHash.elementID: 4997644288.2128>
+                                  Other, 0x117f8b0c0, {{16.0, 786.3}, {370.0, 61.7}} <AX element pid: 62030, elementOrHash.elementID: 4387802176.2142>
+                                    StaticText, 0x117f8b200, {{16.0, 786.3}, {370.0, 61.7}}, label: '可以从常用计划里选，也可以手写，例如 mon..fri 02:30、*/2:00、sat *-1..7 15:00。计划按服务器的时区计算，预览是手机上的时间。' <AX element pid: 62030, elementOrHash.elementID: 5007212544.2165>
+                            Other, 0x117f8b340, {{-16.0, 848.0}, {434.0, 162.7}} <AX element pid: 62030, elementOrHash.elementID: 4944709632.2074>
+                            Cell, 0x117f8b480, {{16.0, 848.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4997006592.2075>
+                              Other, 0x117f8b5c0, {{16.0, 848.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4961618432.2103>
+                              Other, 0x117f8b700, {{16.0, 848.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387888128.2104>
+                                Other, 0x117f8b840, {{16.0, 848.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4997658112.2129>
+                                  Other, 0x117f8b980, {{16.0, 848.0}, {370.0, 40.3}} <AX element pid: 62030, elementOrHash.elementID: 4387811136.2143>
+                                    StaticText, 0x117f8bac0, {{16.0, 848.0}, {370.0, 40.3}}, label: '客户机' <AX element pid: 62030, elementOrHash.elementID: 4387799488.2166>
+                            Other, 0x117f8bc00, {{369.0, 132.0}, {30.0, 680.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 62030, elementOrHash.elementID: 4948511744.2076>
+                              Other, 0x117f8bd40, {{396.0, 135.0}, {3.0, 445.7}} <AX element pid: 62030, elementOrHash.elementID: 4387749888.2105>
+                            Other, 0x117f8be80, {{369.0, 132.0}, {30.0, 680.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 62030, elementOrHash.elementID: 4948511744.2076>
+                              Other, 0x119184000, {{396.0, 135.0}, {3.0, 445.7}} <AX element pid: 62030, elementOrHash.elementID: 4387749888.2105>
+                  Other, 0x119184140, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981138432.2036>
+                    Other, 0x119184280, {{0.0, 62.0}, {402.0, 812.0}} <AX element pid: 62030, elementOrHash.elementID: 4981136896.2041>
+  Window, 0x1191843c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4974556928.648>
+    Other, 0x119184500, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388070592.650>
+      Other, 0x119184640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 62030, elementOrHash.elementID: 4388076864.652>

@@ -1,0 +1,24 @@
+# vm-wizard-7-adv (dark, full tour)
+002 switch|wizard-advanced|高级 → wizard step changed · restore: in place · 4.1s
+003 button|wizard-step-3|磁盘 → wizard step changed · restore: step bar,step bar · 14.6s
+004 button|wizard-step-4|CPU → wizard step changed · restore: step bar,step bar · 12.0s
+005 button|wizard-step-5|内存 → wizard step changed · restore: step bar · 7.0s
+006 button|wizard-step-6|网络 → wizard step changed · restore: step bar · 8.8s
+007 button|wizard-step-7|8、确认 → wizard step changed · restore: in place · 3.3s
+008 button|confirm-group-常规|常规、修改 → wizard step changed · restore: step bar,step bar,step bar · 15.9s
+009 cell|| → no change · restore: in place · 2.7s
+010 cell||#1 → no change · restore: in place · 2.6s
+011 button|confirm-group-操作系统|操作系统、修改 → wizard step changed · restore: step bar,step bar,step bar · 18.1s
+012 cell||#2 → no change · restore: in place · 2.6s
+013 cell||#3 → no change · restore: in place · 2.8s
+014 button|confirm-group-系统|系统、修改 → wizard step changed · restore: step bar,step bar,step bar · 15.5s
+015 cell||#4 → no change · restore: in place · 3.5s
+016 button|confirm-group-磁盘|磁盘、修改 → wizard step changed · restore: step bar,step bar · 11.1s
+017 cell||#5 → no change · restore: in place · 2.6s
+018 switch|| → no change · restore: in place · 3.8s
+019 button|wizard-back|上一步 → wizard step changed · restore: step bar · 6.8s
+  ! step 2 "open" did not arrive
+020 button|wizard-create|创建 → wizard step changed · restore: replay failed,relaunch · 136.3s
+023 button||取消 → alert "放弃新建虚拟机？" [继续编辑 | 放弃] · restore: replay from 2 · 113.8s
+tapped 20 controls; disabled: 
+page time 514s

@@ -1,0 +1,400 @@
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/ChelateTests --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Frameworks --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/PlugIns --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/SystemExtensions --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FQUtDR/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'ChelateTests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Info.plist --temp-dir-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateTests.build/ssu --bundle-id org.sketchain.chelate.tests --product-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest --extracted-metadata-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateTests.build/ChelateTests.DependencyMetadataFileList --source-file /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest/Info.plist --archive-ssu-assets
+2026-12-06 11:40:47.735 appintentsnltrainingprocessor[11373:35174] Parsing options for appintentsnltrainingprocessor
+2026-12-06 11:40:47.735 appintentsnltrainingprocessor[11373:35174] Starting AppIntents SSU YAML Generation
+2026-12-06 11:40:47.735 appintentsnltrainingprocessor[11373:35174] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest (in target 'ChelateTests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest (in target 'ChelateTests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest
+
+Touch /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest (in target 'ChelateTests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /usr/bin/touch -c /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateTests.xctest
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/Chelate.debug.dylib (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/Chelate.debug.dylib
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/__preview.dylib (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/__preview.dylib
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateWidgets.build/Chelate.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app
+
+ValidateEmbeddedBinary /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateWidgetExtension.appex (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/PlugIns/ChelateWidgetExtension.appex -signing-cert - -info-plist-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app
+
+Validate /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-validationUtility /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app (in target 'ChelateWidgets' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /usr/bin/touch -c /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/Chelate.app
+
+ProcessInfoPlistFile /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Info.plist /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/empty-ChelateUITests.plist (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-infoPlistUtility /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/empty-ChelateUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Info.plist
+
+Ld /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/ChelateUITests normal (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests.swiftmodule @/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ChelateUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ChelateUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/ChelateUITests
+
+CopySwiftLibs /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/ChelateUITests --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Frameworks --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/PlugIns --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FQUtDR/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.FQUtDR/Metal.xctoolchain --module-name ChelateUITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 26.0 --bundle-identifier org.sketchain.chelate.uitests --output /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest --target-triple arm64-apple-ios26.0-simulator --binary-file /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/ChelateUITests --dependency-file /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests_dependency_info.dat --stringsdata-file /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests.SwiftFileList --metadata-file-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ChelateUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ChelateUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/Objects-normal/arm64/ChelateUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-06 11:40:49.342 appintentsmetadataprocessor[11389:35244] Starting appintentsmetadataprocessor export
+2026-12-06 11:40:49.344 appintentsmetadataprocessor[11389:35244] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ssu --bundle-id org.sketchain.chelate.uitests --product-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest --extracted-metadata-path /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Intermediates.noindex/Chelate.build/Debug-iphonesimulator/ChelateUITests.build/ChelateUITests.DependencyMetadataFileList --source-file /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-06 11:40:49.368 appintentsnltrainingprocessor[11390:35250] Parsing options for appintentsnltrainingprocessor
+2026-12-06 11:40:49.368 appintentsnltrainingprocessor[11390:35250] Starting AppIntents SSU YAML Generation
+2026-12-06 11:40:49.369 appintentsnltrainingprocessor[11390:35250] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /bin/mkdir -p /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/ChelateUITests-Runner (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/ChelateUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME ChelateUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER org.sketchain.chelate.uitests.xctrunner --macro-expansion TESTPRODUCTNAME ChelateUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER org.sketchain.chelate.uitests --copy-value UIDeviceFamily /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest/Info.plist --outdir /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest
+
+CodeSign /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app
+/Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    builtin-RegisterExecutionPolicyException /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest
+
+Touch /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest (in target 'ChelateUITests' from project 'Chelate')
+    cd /Users/runner/work/Chelate/Chelate
+    /usr/bin/touch -c /Users/runner/work/Chelate/Chelate/build/DerivedData-test/Build/Products/Debug-iphonesimulator/ChelateUITests-Runner.app/PlugIns/ChelateUITests.xctest
+
+2026-12-06 11:43:21.120992+0000 ChelateUITests-Runner[13286:42332] [Default] Running tests...
+2026-12-06 11:43:21.186510+0000 ChelateUITests-Runner[13286:43844] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-06 11:43:21.230119+0000 ChelateUITests-Runner[13286:43844] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[13286]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108864310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1088ec398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-06 11:43:32.952.
+Test Suite 'ChelateUITests.xctest' started at 2026-12-06 11:43:32.953.
+Test Suite 'ChartSelectionScreenshots' started at 2026-12-06 11:43:32.953.
+Test Case '-[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot]' started.
+    t =     0.00s Start Test at 2026-12-06 11:43:32.954
+    t =     1.21s Set Up
+    t =     1.21s Setting appearance mode to Light
+    t =     1.28s     Wait for com.apple.springboard to idle
+    t =     1.36s Open org.sketchain.chelate
+    t =     1.36s     Launch org.sketchain.chelate
+2026-12-06 11:43:40.058 xcodebuild[7901:26351] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 11:43:40.058 xcodebuild[7901:26351] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.18s         Setting up automation session
+    t =    15.40s         Wait for org.sketchain.chelate to idle
+    t =    18.22s Checking existence of `"NotificationShortLookView" Any`
+    t =    18.35s Checking existence of `"node-pve" Any`
+    t =    18.73s Checking existence of `"NotificationShortLookView" Any`
+    t =    18.84s Waiting 10.0s for "总览" Button to exist
+    t =    19.89s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =    19.89s         Checking existence of `"总览" Button`
+    t =    20.14s Checking existence of `"node-pve" Any`
+    t =    20.39s Tap "总览" Button
+    t =    20.39s     Wait for org.sketchain.chelate to idle
+    t =    20.40s     Find the "总览" Button
+    t =    20.51s     Check for interrupting elements affecting "总览" Button
+    t =    20.59s     Synthesize event
+    t =    21.03s     Wait for org.sketchain.chelate to idle
+    t =    21.18s Waiting 8.0s for "node-pve" Any to exist
+    t =    22.18s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    22.18s         Checking existence of `"node-pve" Any`
+    t =    23.34s Waiting 5.0s for "node-pve" Any to exist
+    t =    24.36s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    24.36s         Checking existence of `"node-pve" Any`
+    t =    27.05s Waiting 5.0s for "node-pve" Any to exist
+    t =    28.11s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    28.11s         Checking existence of `"node-pve" Any`
+    t =    30.42s Waiting 15.0s for "node-pve" Any to exist
+    t =    31.48s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    31.48s         Checking existence of `"node-pve" Any`
+    t =    32.60s Find the Window (First Match)
+    t =    32.61s Find the "node-pve" Any
+    t =    34.07s Find the "node-pve" Button
+    t =    36.03s Find the "node-pve" Button
+    t =    36.92s Find the Target Application 'org.sketchain.chelate'
+    t =    37.04s Checking existence of `"NotificationShortLookView" Any`
+    t =    38.16s Checking `Expect predicate `isEnabled == 1` for object "node-pve" Button`
+    t =    38.16s     Find the "node-pve" Button
+    t =    39.58s Find the "node-pve" Button
+    t =    40.94s Find the "node-pve" Button
+    t =    41.28s Tap "node-pve" Button
+    t =    41.28s     Wait for org.sketchain.chelate to idle
+    t =    41.29s     Find the "node-pve" Button
+    t =    41.55s     Check for interrupting elements affecting "node-pve" Button
+    t =    41.71s     Synthesize event
+    t =    42.03s     Wait for org.sketchain.chelate to idle
+    t =    43.07s Waiting 5.0s for "node-charts" Any to exist
+    t =    44.09s     Checking `Expect predicate `existsNoRetry == 1` for object "node-charts" Any`
+    t =    44.09s         Checking existence of `"node-charts" Any`
+    t =    44.60s Waiting 15.0s for "node-charts" Any to exist
+    t =    45.65s     Checking `Expect predicate `existsNoRetry == 1` for object "node-charts" Any`
+    t =    45.65s         Checking existence of `"node-charts" Any`
+    t =    46.01s Find the Window (First Match)
+    t =    46.02s Find the "node-charts" Any
+    t =    46.36s Find the "node-charts" Button
+    t =    47.02s Swipe up Target Application 'org.sketchain.chelate'
+    t =    47.02s     Wait for org.sketchain.chelate to idle
+    t =    47.03s     Find the Target Application 'org.sketchain.chelate'
+    t =    47.11s     Check for interrupting elements affecting "Chelate" Application
+    t =    47.19s     Synthesize event
+    t =    47.63s     Wait for org.sketchain.chelate to idle
+    t =    49.30s Find the "node-charts" Button
+    t =    49.68s Find the "node-charts" Button
+    t =    49.99s Find the "node-charts" Button
+    t =    50.34s Find the Target Application 'org.sketchain.chelate'
+    t =    50.40s Checking existence of `"NotificationShortLookView" Any`
+    t =    51.55s Checking `Expect predicate `isEnabled == 1` for object "node-charts" Button`
+    t =    51.55s     Find the "node-charts" Button
+    t =    52.20s Find the "node-charts" Button
+    t =    54.19s Find the "node-charts" Button
+    t =    55.72s Tap "node-charts" Button
+    t =    55.72s     Wait for org.sketchain.chelate to idle
+    t =    55.73s     Find the "node-charts" Button
+    t =    57.74s     Check for interrupting elements affecting "node-charts" Button
+    t =    58.29s     Synthesize event
+    t =    58.62s     Wait for org.sketchain.chelate to idle
+    t =    60.41s Waiting 10.0s for "chart-cpu" Any to exist
+    t =    61.45s     Checking `Expect predicate `existsNoRetry == 1` for object "chart-cpu" Any`
+    t =    61.45s         Checking existence of `"chart-cpu" Any`
+    t =    64.58s Added attachment named '04-node-monitor-selection-light'
+    t =    64.58s Terminate org.sketchain.chelate:14081
+    t =    65.60s Tear Down
+    t =    65.60s     Setting appearance mode to Light
+    t =    65.62s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.ChartSelectionScreenshots testChartSelectionScreenshot]' passed (66.173 seconds).
+Test Suite 'ChartSelectionScreenshots' passed at 2026-12-06 11:44:39.130.
+	 Executed 1 test, with 0 failures (0 unexpected) in 66.173 (66.177) seconds
+Test Suite 'ChartSelectionScreenshotsDark' started at 2026-12-06 11:44:39.131.
+Test Case '-[ChelateUITests.ChartSelectionScreenshotsDark testChartSelectionScreenshot]' started.
+    t =     0.00s Start Test at 2026-12-06 11:44:39.132
+    t =     0.10s Set Up
+    t =     0.10s Setting appearance mode to Dark
+    t =     2.11s     Wait for com.apple.springboard to idle
+    t =     2.12s Open org.sketchain.chelate
+    t =     2.12s     Launch org.sketchain.chelate
+2026-12-06 11:44:41.292 xcodebuild[7901:26351] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-06 11:44:41.292 xcodebuild[7901:26351] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.25s         Setting up automation session
+    t =     5.33s         Wait for org.sketchain.chelate to idle
+    t =     7.87s Checking existence of `"NotificationShortLookView" Any`
+    t =     8.13s Checking existence of `"node-pve" Any`
+    t =     9.24s Checking existence of `"NotificationShortLookView" Any`
+    t =     9.40s Waiting 10.0s for "总览" Button to exist
+    t =    10.44s     Checking `Expect predicate `existsNoRetry == 1` for object "总览" Button`
+    t =    10.45s         Checking existence of `"总览" Button`
+    t =    10.58s Checking existence of `"node-pve" Any`
+    t =    10.88s Tap "总览" Button
+    t =    10.88s     Wait for org.sketchain.chelate to idle
+    t =    10.89s     Find the "总览" Button
+    t =    11.05s     Check for interrupting elements affecting "总览" Button
+    t =    11.10s     Synthesize event
+    t =    11.43s     Wait for org.sketchain.chelate to idle
+    t =    11.53s Waiting 8.0s for "node-pve" Any to exist
+    t =    12.58s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    12.58s         Checking existence of `"node-pve" Any`
+    t =    13.10s Waiting 5.0s for "node-pve" Any to exist
+    t =    14.11s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    14.12s         Checking existence of `"node-pve" Any`
+    t =    15.45s Waiting 5.0s for "node-pve" Any to exist
+    t =    16.46s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    16.46s         Checking existence of `"node-pve" Any`
+    t =    16.90s Waiting 15.0s for "node-pve" Any to exist
+    t =    17.98s     Checking `Expect predicate `existsNoRetry == 1` for object "node-pve" Any`
+    t =    17.98s         Checking existence of `"node-pve" Any`
+    t =    18.34s Find the Window (First Match)
+    t =    18.36s Find the "node-pve" Any
+    t =    18.70s Find the "node-pve" Button
+    t =    19.03s Find the "node-pve" Button
+    t =    19.42s Find the Target Application 'org.sketchain.chelate'
+    t =    19.55s Checking existence of `"NotificationShortLookView" Any`
+    t =    20.65s Checking `Expect predicate `isEnabled == 1` for object "node-pve" Button`
+    t =    20.65s     Find the "node-pve" Button
+    t =    21.24s Find the "node-pve" Button
+    t =    22.15s Find the "node-pve" Button
+    t =    23.43s Tap "node-pve" Button
+    t =    23.44s     Wait for org.sketchain.chelate to idle
+    t =    23.44s     Find the "node-pve" Button
+    t =    25.79s     Check for interrupting elements affecting "node-pve" Button
+    t =    25.95s     Synthesize event
+    t =    26.27s     Wait for org.sketchain.chelate to idle
+    t =    26.49s Waiting 5.0s for "node-charts" Any to exist
+    t =    27.51s     Checking `Expect predicate `existsNoRetry == 1` for object "node-charts" Any`
+    t =    27.51s         Checking existence of `"node-charts" Any`
+    t =    28.61s Waiting 15.0s for "node-charts" Any to exist
+    t =    29.65s     Checking `Expect predicate `existsNoRetry == 1` for object "node-charts" Any`
+    t =    29.65s         Checking existence of `"node-charts" Any`
+    t =    31.19s Find the Window (First Match)
+    t =    31.20s Find the "node-charts" Any
+    t =    32.39s Find the "node-charts" Button
+    t =    33.39s Swipe up Target Application 'org.sketchain.chelate'
+    t =    33.39s     Wait for org.sketchain.chelate to idle
+    t =    33.40s     Find the Target Application 'org.sketchain.chelate'
+    t =    33.50s     Check for interrupting elements affecting "Chelate" Application
+    t =    33.61s         Wait for com.apple.springboard to idle
+    t =    33.75s     Found 1 interrupting element:
+    t =    33.75s         Find the "NotificationShortLookView" BannerNotification
+    t =    33.80s "NotificationShortLookView" BannerNotification from Application 'com.apple.springboard'
+    t =    33.80s     Invoking UI interruption monitors for "NotificationShortLookView" BannerNotification from Application 'com.apple.springboard'
+    t =    33.80s         Find the "NotificationShortLookView" BannerNotification
+    t =    33.83s Default interruption handler ignoring non-alert type element "NotificationShortLookView" BannerNotification.
+    t =    33.83s         Find the "NotificationShortLookView" BannerNotification
+    t =    33.87s         Default interruption handler waiting for banner notification to expire/automatically dismiss
+    t =    33.87s             Waiting 15.0s for "NotificationShortLookView" BannerNotification to not exist
+    t =    34.91s                 Checking `Expect predicate `existsNoRetry == 0` for object "NotificationShortLookView" BannerNotification`
+    t =    34.91s                     Checking existence of `"NotificationShortLookView" BannerNotification`
+    t =    34.96s                     Capturing element debug description
+    t =    34.97s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    35.05s                         Find: Descendants matching type BannerNotification
+    t =    35.05s                         Find: Identity Binding
+    t =    35.06s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    35.11s                         Find: Descendants matching type BannerNotification
+    t =    35.11s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    35.88s                 Checking `Expect predicate `existsNoRetry == 0` for object "NotificationShortLookView" BannerNotification`
+    t =    35.88s                     Checking existence of `"NotificationShortLookView" BannerNotification`
+    t =    35.92s                     Capturing element debug description
+    t =    35.92s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    35.99s                         Find: Descendants matching type BannerNotification
+    t =    35.99s                         Find: Identity Binding
+    t =    35.99s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    36.04s                         Find: Descendants matching type BannerNotification
+    t =    36.05s                         Requesting snapshot of accessibility hierarchy for app with pid 11429
+    t =    36.94s                 Checking `Expect predicate `existsNoRetry == 0` for object "NotificationShortLookView" BannerNotification`
+    t =    36.95s                     Checking existence of `"NotificationShortLookView" BannerNotification`
+    t =    36.99s         Verifying handling...
+    t =    49.30s Confirmed successful handling of interrupting element
+    t =    49.30s     Synthesize event
+    t =    53.35s     Wait for org.sketchain.chelate to idle
+    t =    54.97s Find the "node-charts" Button
+    t =    86.12s     Find the "node-charts" Button (retry 1)
+    t =   110.27s Find the "node-charts" Button
+    t =   110.84s Find the "node-charts" Button
+    t =   111.35s Find the Target Application 'org.sketchain.chelate'
+    t =   111.50s Checking existence of `"NotificationShortLookView" Any`
+    t =   112.78s Checking `Expect predicate `isEnabled == 1` for object "node-charts" Button`
+    t =   112.78s     Find the "node-charts" Button
+    t =   113.09s Find the "node-charts" Button
+    t =   113.74s Find the "node-charts" Button
+    t =   114.08s Tap "node-charts" Button
+    t =   114.08s     Wait for org.sketchain.chelate to idle
+    t =   114.09s     Find the "node-charts" Button
+    t =   114.44s     Check for interrupting elements affecting "node-charts" Button
+    t =   114.63s     Synthesize event
+    t =   114.97s     Wait for org.sketchain.chelate to idle
+    t =   116.69s Waiting 10.0s for "chart-cpu" Any to exist
+    t =   117.73s     Checking `Expect predicate `existsNoRetry == 1` for object "chart-cpu" Any`
+    t =   117.73s         Checking existence of `"chart-cpu" Any`
+    t =   120.37s Added attachment named '04-node-monitor-selection-dark'
+    t =   120.37s Terminate org.sketchain.chelate:15983
+    t =   121.42s Tear Down
+    t =   121.42s     Setting appearance mode to Light
+    t =   123.54s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.ChartSelectionScreenshotsDark testChartSelectionScreenshot]' passed (123.710 seconds).
+Test Suite 'ChartSelectionScreenshotsDark' passed at 2026-12-06 11:46:42.847.
+	 Executed 1 test, with 0 failures (0 unexpected) in 123.710 (123.716) seconds
+Test Suite 'ChelateUITests.xctest' passed at 2026-12-06 11:46:42.849.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 189.883 (189.896) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 11:46:42.850.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 189.883 (189.898) seconds
+2026-12-06 11:46:44.320 xcodebuild[7901:26351] [MT] IDETestOperationsObserverDebug: 354.541 elapsed -- Testing started completed.
+2026-12-06 11:46:44.320 xcodebuild[7901:26351] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-06 11:46:44.320 xcodebuild[7901:26351] [MT] IDETestOperationsObserverDebug: 354.541 sec, +354.541 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+::endgroup::

@@ -1,0 +1,7 @@
+# node-firewall (dark, full tour)
+002 switch|| → no change · restore: in place · 3.3s
+003 cell|| → no change · restore: in place · 1.8s
+004 cell||#1 → no change · restore: in place · 2.0s
+005 cell||#2 → no change · restore: in place · 2.0s
+tapped 4 controls; disabled: 
+page time 48s

@@ -1,0 +1,25 @@
+# backup-job-new-advanced (dark, full tour)
+002 cell|| → no change · restore: in place · 2.4s
+003 cell||#1 → no change · restore: in place · 2.2s
+004 cell||#2 → no change · restore: in place · 2.4s
+005 switch|| → revealed 1 controls · restore: in place · 4.0s
+  opt button||请选择
+  opt button||local-zfs
+  opt button||nas
+009 button|job-fleecing-storage|Fleecing 存储、请选择 → menu [请选择 | local-zfs | nas] · restore: in place · 21.3s
+010 cell||#3 → no change · restore: in place · 2.3s
+011 switch||#1 → no change · restore: in place · 3.7s
+012 cell||#4 → no change · restore: in place · 2.5s
+013 field|job-id|作业 ID → keyboard · restore: keyboard · 6.6s
+014 field|job-bwlimit|带宽限制 (MiB/s) → keyboard · restore: keyboard · 7.0s
+015 field|job-zstd|Zstd 线程 → keyboard · restore: keyboard · 6.4s
+016 field|job-max-workers|IO 工作线程 → keyboard · restore: keyboard · 6.8s
+viewport 1
+  left untapped above: PBS 变更检测模式、默认@834-868
+  opt button||默认
+  opt button||Data
+  opt button||Metadata
+021 button|job-change-detection|PBS 变更检测模式、默认 → menu [默认 | Data | Metadata] · restore: in place · 23.7s
+022 cell||#5 → no change · restore: in place · 2.2s
+tapped 14 controls; disabled: 
+page time 207s

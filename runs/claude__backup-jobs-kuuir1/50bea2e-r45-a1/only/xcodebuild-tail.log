@@ -1,0 +1,400 @@
+    t =   248.83s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   248.84s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   249.91s Checking `Expect predicate `isEnabled == 1` for object "backup-job-delete" Button`
+    t =   249.91s     Find the "backup-job-delete" Button
+    t =   250.37s Find the "backup-job-delete" Button
+    t =   251.17s Find the "backup-job-delete" Button
+    t =   251.67s Tap "backup-job-delete" Button
+    t =   251.67s     Wait for org.sketchain.chelate to idle
+    t =   251.68s     Find the "backup-job-delete" Button
+    t =   252.14s     Check for interrupting elements affecting "backup-job-delete" Button
+    t =   252.31s     Synthesize event
+    t =   252.63s     Wait for org.sketchain.chelate to idle
+    t =   252.80s Waiting 8.0s for Alert (First Match) to exist
+    t =   253.85s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   253.85s         Checking existence of `Alert (First Match)`
+    t =   255.28s Added attachment named '815-delete-alert-dark'
+    t =   255.28s Waiting 8.0s for "取消" Button to exist
+    t =   256.36s     Checking `Expect predicate `existsNoRetry == 1` for object "取消" Button`
+    t =   256.36s         Checking existence of `"取消" Button`
+    t =   256.44s Tap "取消" Button
+    t =   256.45s     Wait for org.sketchain.chelate to idle
+    t =   256.45s     Find the "取消" Button
+    t =   256.54s     Check for interrupting elements affecting "取消" Button
+    t =   256.71s     Synthesize event
+    t =   257.03s     Wait for org.sketchain.chelate to idle
+    t =   258.65s Checking existence of `"backup-job-delete" Any`
+    t =   259.33s Waiting 5.0s for "backup-job-delete" Any to exist
+    t =   260.35s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-delete" Any`
+    t =   260.35s         Checking existence of `"backup-job-delete" Any`
+    t =   260.96s Waiting 15.0s for "backup-job-delete" Any to exist
+    t =   261.98s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-delete" Any`
+    t =   261.98s         Checking existence of `"backup-job-delete" Any`
+    t =   262.82s Find the Window (First Match)
+    t =   262.84s Find the "backup-job-delete" Any
+    t =   263.55s Find the "backup-job-delete" Button
+    t =   264.43s Find the "backup-job-delete" Button
+    t =   265.43s Find the Target Application 'org.sketchain.chelate'
+    t =   265.55s Press Target Application 'org.sketchain.chelate'[0.22, 0.62] for 0.1 seconds, then drag to Target Application 'org.sketchain.chelate'[0.22, 0.38] with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =   265.55s     Wait for org.sketchain.chelate to idle
+    t =   265.55s     Find the Target Application 'org.sketchain.chelate'
+    t =   265.65s     Check for interrupting elements affecting "Chelate" Application
+    t =   265.78s     Synthesize event
+    t =   265.79s         Find the Target Application 'org.sketchain.chelate'
+    t =   265.88s         Find the Target Application 'org.sketchain.chelate'
+    t =   265.96s         Find the Target Application 'org.sketchain.chelate'
+    t =   266.05s         Find the Target Application 'org.sketchain.chelate'
+    t =   266.18s         Find the Target Application 'org.sketchain.chelate'
+    t =   267.77s     Wait for org.sketchain.chelate to idle
+    t =   268.84s Find the "backup-job-delete" Button
+    t =   270.20s Checking existence of `"NotificationShortLookView" Any`
+    t =   270.40s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   270.41s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   271.48s Checking `Expect predicate `isEnabled == 1` for object "backup-job-delete" Button`
+    t =   271.48s     Find the "backup-job-delete" Button
+    t =   272.34s Find the "backup-job-delete" Button
+    t =   273.37s Find the "backup-job-delete" Button
+    t =   274.33s Tap "backup-job-delete" Button
+    t =   274.33s     Wait for org.sketchain.chelate to idle
+    t =   274.34s     Find the "backup-job-delete" Button
+    t =   275.11s     Check for interrupting elements affecting "backup-job-delete" Button
+    t =   275.35s     Synthesize event
+    t =   275.69s     Wait for org.sketchain.chelate to idle
+    t =   275.88s Waiting 8.0s for "删除作业" Button to exist
+    t =   276.91s     Checking `Expect predicate `existsNoRetry == 1` for object "删除作业" Button`
+    t =   276.91s         Checking existence of `"删除作业" Button`
+    t =   277.01s Tap "删除作业" Button
+    t =   277.01s     Wait for org.sketchain.chelate to idle
+    t =   277.02s     Find the "删除作业" Button
+    t =   277.13s     Check for interrupting elements affecting "删除作业" Button
+    t =   277.28s     Synthesize event
+    t =   277.61s     Wait for org.sketchain.chelate to idle
+    t =   280.13s Checking `Expect predicate `exists == 0` for object "backup-job-delete" Any`
+    t =   280.13s     Checking existence of `"backup-job-delete" Any`
+    t =   281.84s Waiting 8.0s for "backup-job-backup-weekly" Button to exist
+    t =   282.87s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-weekly" Button`
+    t =   282.87s         Checking existence of `"backup-job-backup-weekly" Button`
+    t =   283.40s Checking existence of `"backup-job-backup-nightly" Any`
+    t =   285.74s Added attachment named '816-jobs-after-delete-dark'
+    t =   285.74s Waiting 5.0s for "backup-job-backup-weekly" Any to exist
+    t =   286.78s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-weekly" Any`
+    t =   286.78s         Checking existence of `"backup-job-backup-weekly" Any`
+    t =   287.24s Waiting 15.0s for "backup-job-backup-weekly" Any to exist
+    t =   288.26s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-weekly" Any`
+    t =   288.26s         Checking existence of `"backup-job-backup-weekly" Any`
+    t =   288.77s Find the Window (First Match)
+    t =   288.78s Find the "backup-job-backup-weekly" Any
+    t =   289.46s Find the "backup-job-backup-weekly" Button
+    t =   290.07s Find the "backup-job-backup-weekly" Button
+    t =   290.66s Find the Target Application 'org.sketchain.chelate'
+    t =   290.75s Checking existence of `"NotificationShortLookView" Any`
+    t =   290.96s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   290.96s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =   292.04s Checking `Expect predicate `isEnabled == 1` for object "backup-job-backup-weekly" Button`
+    t =   292.04s     Find the "backup-job-backup-weekly" Button
+    t =   292.32s Find the "backup-job-backup-weekly" Button
+    t =   292.92s Find the "backup-job-backup-weekly" Button
+    t =   293.26s Tap "backup-job-backup-weekly" Button
+    t =   293.27s     Wait for org.sketchain.chelate to idle
+    t =   293.27s     Find the "backup-job-backup-weekly" Button
+    t =   293.56s     Check for interrupting elements affecting "backup-job-backup-weekly" Button
+    t =   293.70s     Synthesize event
+    t =   294.03s     Wait for org.sketchain.chelate to idle
+    t =   294.64s Waiting 8.0s for "backup-job-enabled" Any to exist
+    t =   295.66s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =   295.66s         Checking existence of `"backup-job-enabled" Any`
+    t =   296.12s Swipe up Target Application 'org.sketchain.chelate'
+    t =   296.12s     Wait for org.sketchain.chelate to idle
+    t =   296.13s     Find the Target Application 'org.sketchain.chelate'
+    t =   296.22s     Check for interrupting elements affecting "Chelate" Application
+    t =   296.33s     Synthesize event
+    t =   296.77s     Wait for org.sketchain.chelate to idle
+    t =   298.89s Swipe up Target Application 'org.sketchain.chelate'
+    t =   298.89s     Wait for org.sketchain.chelate to idle
+    t =   299.45s     Find the Target Application 'org.sketchain.chelate'
+    t =   299.58s     Check for interrupting elements affecting "Chelate" Application
+    t =   299.68s     Synthesize event
+    t =   300.12s     Wait for org.sketchain.chelate to idle
+    t =   300.59s Swipe up Target Application 'org.sketchain.chelate'
+    t =   300.59s     Wait for org.sketchain.chelate to idle
+    t =   300.61s     Find the Target Application 'org.sketchain.chelate'
+    t =   300.83s     Check for interrupting elements affecting "Chelate" Application
+    t =   301.01s     Synthesize event
+    t =   301.45s     Wait for org.sketchain.chelate to idle
+    t =   302.16s Swipe up Target Application 'org.sketchain.chelate'
+    t =   302.16s     Wait for org.sketchain.chelate to idle
+    t =   302.16s     Find the Target Application 'org.sketchain.chelate'
+    t =   302.26s     Check for interrupting elements affecting "Chelate" Application
+    t =   302.34s     Synthesize event
+    t =   302.79s     Wait for org.sketchain.chelate to idle
+    t =   303.29s Swipe up Target Application 'org.sketchain.chelate'
+    t =   303.29s     Wait for org.sketchain.chelate to idle
+    t =   303.29s     Find the Target Application 'org.sketchain.chelate'
+    t =   303.47s     Check for interrupting elements affecting "Chelate" Application
+    t =   303.61s     Synthesize event
+    t =   304.04s     Wait for org.sketchain.chelate to idle
+    t =   305.95s Added attachment named '817-job-other-options-dark'
+    t =   305.95s Terminate org.sketchain.chelate:91225
+    t =   307.00s Tear Down
+    t =   307.00s     Setting appearance mode to Light
+    t =   309.02s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.BackupJobsScreenshotsDark testListAndDetail]' passed (309.256 seconds).
+Test Case '-[ChelateUITests.BackupJobsScreenshotsDark testReadOnly]' started.
+    t =     0.00s Start Test at 2026-12-31 21:34:38.236
+    t =     0.10s Set Up
+    t =     0.10s Setting appearance mode to Dark
+    t =     2.11s     Wait for com.apple.springboard to idle
+    t =     2.11s Open org.sketchain.chelate
+    t =     2.11s     Launch org.sketchain.chelate
+2026-12-31 21:34:40.442 xcodebuild[2267:11028] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 21:34:40.443 xcodebuild[2267:11028] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.60s         Setting up automation session
+    t =     6.18s         Wait for org.sketchain.chelate to idle
+    t =     8.92s Checking existence of `"NotificationShortLookView" Any`
+    t =     9.02s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =     9.02s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =     9.04s Waiting 15.0s for "home-title" Any to exist
+    t =    10.05s     Checking `Expect predicate `existsNoRetry == 1` for object "home-title" Any`
+    t =    10.05s         Checking existence of `"home-title" Any`
+    t =    10.22s Waiting 5.0s for "home-datacenter" Any to exist
+    t =    11.29s     Checking `Expect predicate `existsNoRetry == 1` for object "home-datacenter" Any`
+    t =    11.29s         Checking existence of `"home-datacenter" Any`
+    t =    11.42s Waiting 15.0s for "home-datacenter" Any to exist
+    t =    12.45s     Checking `Expect predicate `existsNoRetry == 1` for object "home-datacenter" Any`
+    t =    12.45s         Checking existence of `"home-datacenter" Any`
+    t =    12.60s Find the Window (First Match)
+    t =    12.62s Find the "home-datacenter" Any
+    t =    12.82s Find the "home-datacenter" Button
+    t =    13.07s Find the "home-datacenter" Button
+    t =    13.28s Find the Target Application 'org.sketchain.chelate'
+    t =    13.34s Checking existence of `"NotificationShortLookView" Any`
+    t =    13.47s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    13.47s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    14.56s Checking `Expect predicate `isEnabled == 1` for object "home-datacenter" Button`
+    t =    14.56s     Find the "home-datacenter" Button
+    t =    14.71s Find the "home-datacenter" Button
+    t =    15.15s Find the "home-datacenter" Button
+    t =    15.35s Tap "home-datacenter" Button
+    t =    15.35s     Wait for org.sketchain.chelate to idle
+    t =    15.36s     Find the "home-datacenter" Button
+    t =    15.59s     Check for interrupting elements affecting "home-datacenter" Button
+    t =    15.68s     Synthesize event
+    t =    15.99s     Wait for org.sketchain.chelate to idle
+    t =    16.12s Waiting 8.0s for "数据中心" NavigationBar to exist
+    t =    17.19s     Checking `Expect predicate `existsNoRetry == 1` for object "数据中心" NavigationBar`
+    t =    17.19s         Checking existence of `"数据中心" NavigationBar`
+    t =    17.30s Waiting 5.0s for "datacenter-backup" Any to exist
+    t =    18.32s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    18.32s         Checking existence of `"datacenter-backup" Any`
+    t =    18.71s         Capturing element debug description
+    t =    19.32s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    19.32s         Checking existence of `"datacenter-backup" Any`
+    t =    19.99s         Capturing element debug description
+    t =    20.31s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    20.31s         Checking existence of `"datacenter-backup" Any`
+    t =    20.81s         Capturing element debug description
+    t =    21.32s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    21.32s         Checking existence of `"datacenter-backup" Any`
+    t =    22.17s         Capturing element debug description
+    t =    22.31s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    22.31s         Checking existence of `"datacenter-backup" Any`
+    t =    22.60s         Capturing element debug description
+    t =    22.61s     Checking existence of `"datacenter-backup" Any`
+    t =    23.74s Collecting debug information to assist test failure triage
+    t =    23.74s     Requesting snapshot of accessibility hierarchy for app with pid 6530
+    t =    23.93s Checking existence of `"datacenter-backup" Any`
+    t =    24.45s Swipe up Target Application 'org.sketchain.chelate'
+    t =    24.46s     Wait for org.sketchain.chelate to idle
+    t =    24.46s     Find the Target Application 'org.sketchain.chelate'
+    t =    24.52s     Check for interrupting elements affecting "Chelate" Application
+    t =    24.62s     Synthesize event
+    t =    25.08s     Wait for org.sketchain.chelate to idle
+    t =    25.76s Checking existence of `"datacenter-backup" Any`
+    t =    26.51s Waiting 15.0s for "datacenter-backup" Any to exist
+    t =    27.54s     Checking `Expect predicate `existsNoRetry == 1` for object "datacenter-backup" Any`
+    t =    27.54s         Checking existence of `"datacenter-backup" Any`
+    t =    28.06s Find the Window (First Match)
+    t =    28.08s Find the "datacenter-backup" Any
+    t =    28.60s Find the "datacenter-backup" Button
+    t =    29.11s Find the "datacenter-backup" Button
+    t =    29.66s Find the Target Application 'org.sketchain.chelate'
+    t =    29.74s Checking existence of `"NotificationShortLookView" Any`
+    t =    29.90s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    29.90s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    30.94s Checking `Expect predicate `isEnabled == 1` for object "datacenter-backup" Button`
+    t =    30.94s     Find the "datacenter-backup" Button
+    t =    31.61s Find the "datacenter-backup" Button
+    t =    32.51s Find the "datacenter-backup" Button
+    t =    33.23s Tap "datacenter-backup" Button
+    t =    33.23s     Wait for org.sketchain.chelate to idle
+    t =    33.24s     Find the "datacenter-backup" Button
+    t =    34.19s     Check for interrupting elements affecting "datacenter-backup" Button
+    t =    34.54s     Synthesize event
+    t =    34.89s     Wait for org.sketchain.chelate to idle
+    t =    35.53s Waiting 8.0s for "backup-job-backup-nightly" Any to exist
+    t =    36.55s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-nightly" Any`
+    t =    36.55s         Checking existence of `"backup-job-backup-nightly" Any`
+    t =    38.92s Waiting 10.0s for "backup-job-add" Any to exist
+    t =    39.94s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-add" Any`
+    t =    39.94s         Checking existence of `"backup-job-add" Any`
+    t =    40.01s Find the "backup-job-add" Any
+    t =    40.41s Find the "backup-job-add" Button
+    t =    40.53s Tap "backup-job-add" Button[0.50, 0.50]
+    t =    40.53s     Wait for org.sketchain.chelate to idle
+    t =    40.54s     Find the "backup-job-add" Button
+    t =    40.62s     Check for interrupting elements affecting "backup-job-add" Button
+    t =    40.74s     Synthesize event
+    t =    40.74s         Find the "backup-job-add" Button
+    t =    40.84s         Find the "backup-job-add" Button
+    t =    40.98s         Find the "backup-job-add" Button
+    t =    41.42s     Wait for org.sketchain.chelate to idle
+    t =    44.16s Checking existence of `"job-storage" Any`
+    t =    46.11s Added attachment named '801-readonly-jobs-dark'
+    t =    46.12s Waiting 5.0s for "backup-job-backup-nightly" Any to exist
+    t =    47.14s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-nightly" Any`
+    t =    47.14s         Checking existence of `"backup-job-backup-nightly" Any`
+    t =    47.40s Waiting 15.0s for "backup-job-backup-nightly" Any to exist
+    t =    48.45s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-backup-nightly" Any`
+    t =    48.45s         Checking existence of `"backup-job-backup-nightly" Any`
+    t =    48.75s Find the Window (First Match)
+    t =    48.76s Find the "backup-job-backup-nightly" Any
+    t =    49.12s Find the "backup-job-backup-nightly" Button
+    t =    49.42s Find the "backup-job-backup-nightly" Button
+    t =    49.68s Find the Target Application 'org.sketchain.chelate'
+    t =    49.73s Checking existence of `"NotificationShortLookView" Any`
+    t =    49.92s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    49.92s Ignoring failure to get hierarchy for remote element in process 36763 (Error getting main window kAXErrorServerNotFound)
+    t =    51.00s Checking `Expect predicate `isEnabled == 1` for object "backup-job-backup-nightly" Button`
+    t =    51.00s     Find the "backup-job-backup-nightly" Button
+    t =    51.40s Find the "backup-job-backup-nightly" Button
+    t =    52.12s Find the "backup-job-backup-nightly" Button
+    t =    52.52s Tap "backup-job-backup-nightly" Button
+    t =    52.52s     Wait for org.sketchain.chelate to idle
+    t =    52.52s     Find the "backup-job-backup-nightly" Button
+    t =    52.83s     Check for interrupting elements affecting "backup-job-backup-nightly" Button
+    t =    52.98s     Synthesize event
+    t =    53.33s     Wait for org.sketchain.chelate to idle
+    t =    54.06s Waiting 8.0s for "backup-job-enabled" Any to exist
+    t =    55.07s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    55.08s         Checking existence of `"backup-job-enabled" Any`
+    t =    58.44s Added attachment named '802-readonly-detail-dark'
+    t =    58.44s Waiting 10.0s for "backup-job-edit" Any to exist
+    t =    59.45s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-edit" Any`
+    t =    59.45s         Checking existence of `"backup-job-edit" Any`
+    t =    59.52s Find the "backup-job-edit" Any
+    t =    59.92s Find the "backup-job-edit" Other
+    t =    59.98s Tap "backup-job-edit" Other[0.50, 0.50]
+    t =    59.98s     Wait for org.sketchain.chelate to idle
+    t =    59.99s     Find the "backup-job-edit" Other
+    t =    60.04s     Check for interrupting elements affecting "backup-job-edit" Other
+    t =    60.19s     Synthesize event
+    t =    60.19s         Find the "backup-job-edit" Other
+    t =    60.28s         Find the "backup-job-edit" Other
+    t =    60.36s         Find the "backup-job-edit" Other
+    t =    60.74s     Wait for org.sketchain.chelate to idle
+    t =    63.59s Checking existence of `"job-storage" Any`
+    t =    64.13s Waiting 10.0s for "backup-job-run" Any to exist
+    t =    65.19s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-run" Any`
+    t =    65.19s         Checking existence of `"backup-job-run" Any`
+    t =    65.59s Find the "backup-job-run" Any
+    t =    66.25s Find the "backup-job-run" Button
+    t =    66.62s Tap "backup-job-run" Button[0.50, 0.50]
+    t =    66.62s     Wait for org.sketchain.chelate to idle
+    t =    66.63s     Find the "backup-job-run" Button
+    t =    67.00s     Check for interrupting elements affecting "backup-job-run" Button
+    t =    67.12s     Synthesize event
+    t =    67.13s         Find the "backup-job-run" Button
+    t =    67.52s         Find the "backup-job-run" Button
+    t =    68.13s         Find the "backup-job-run" Button
+    t =    68.91s     Wait for org.sketchain.chelate to idle
+    t =    70.96s Checking existence of `Alert (First Match)`
+    t =    71.32s Waiting 2.0s for "backup-job-enabled" Any to exist
+    t =    72.34s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    72.34s         Checking existence of `"backup-job-enabled" Any`
+    t =    73.05s Waiting 2.0s for "backup-job-enabled" Any to exist
+    t =    74.09s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    74.09s         Checking existence of `"backup-job-enabled" Any`
+    t =    75.32s         Capturing element debug description
+    t =    75.32s     Checking existence of `"backup-job-enabled" Any`
+    t =    77.72s Waiting 2.0s for "backup-job-enabled" Any to exist
+    t =    78.74s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    78.74s         Checking existence of `"backup-job-enabled" Any`
+    t =    79.30s Waiting 2.0s for "backup-job-enabled" Any to exist
+    t =    80.32s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    80.32s         Checking existence of `"backup-job-enabled" Any`
+    t =    80.95s Waiting 2.0s for "backup-job-enabled" Any to exist
+    t =    82.01s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    82.01s         Checking existence of `"backup-job-enabled" Any`
+    t =    82.55s Waiting 8.0s for "backup-job-enabled" Any to exist
+    t =    83.60s     Checking `Expect predicate `existsNoRetry == 1` for object "backup-job-enabled" Any`
+    t =    83.60s         Checking existence of `"backup-job-enabled" Any`
+    t =    84.10s Find the "backup-job-enabled" Any
+    t =    84.59s Find the Target Application 'org.sketchain.chelate'
+    t =    84.66s Find the "backup-job-enabled" Switch
+    t =    85.47s Find the "backup-job-enabled" Switch
+    t =    85.93s Tap "backup-job-enabled" Switch[0.92, 0.50]
+    t =    85.93s     Wait for org.sketchain.chelate to idle
+    t =    85.94s     Find the "backup-job-enabled" Switch
+    t =    86.50s     Check for interrupting elements affecting "backup-job-enabled" Switch
+    t =    86.65s     Synthesize event
+    t =    86.65s         Find the "backup-job-enabled" Switch
+    t =    86.97s         Find the "backup-job-enabled" Switch
+    t =    87.49s         Find the "backup-job-enabled" Switch
+    t =    88.25s     Wait for org.sketchain.chelate to idle
+    t =    89.27s Checking existence of `"已停用" StaticText`
+    t =    89.39s Swipe up Target Application 'org.sketchain.chelate'
+    t =    89.39s     Wait for org.sketchain.chelate to idle
+    t =    89.40s     Find the Target Application 'org.sketchain.chelate'
+    t =    89.48s     Check for interrupting elements affecting "Chelate" Application
+    t =    89.55s     Synthesize event
+    t =    90.00s     Wait for org.sketchain.chelate to idle
+    t =    92.21s Swipe up Target Application 'org.sketchain.chelate'
+    t =    92.21s     Wait for org.sketchain.chelate to idle
+    t =    92.21s     Find the Target Application 'org.sketchain.chelate'
+    t =    92.52s     Check for interrupting elements affecting "Chelate" Application
+    t =    92.75s     Synthesize event
+    t =    93.20s     Wait for org.sketchain.chelate to idle
+    t =    93.89s Swipe up Target Application 'org.sketchain.chelate'
+    t =    93.89s     Wait for org.sketchain.chelate to idle
+    t =    94.30s     Find the Target Application 'org.sketchain.chelate'
+    t =    94.54s     Check for interrupting elements affecting "Chelate" Application
+    t =    94.66s     Synthesize event
+    t =    95.11s     Wait for org.sketchain.chelate to idle
+    t =    95.90s Swipe up Target Application 'org.sketchain.chelate'
+    t =    95.90s     Wait for org.sketchain.chelate to idle
+    t =    95.91s     Find the Target Application 'org.sketchain.chelate'
+    t =    96.02s     Check for interrupting elements affecting "Chelate" Application
+    t =    96.15s     Synthesize event
+    t =    96.58s     Wait for org.sketchain.chelate to idle
+    t =    97.63s Swipe up Target Application 'org.sketchain.chelate'
+    t =    97.63s     Wait for org.sketchain.chelate to idle
+    t =    97.63s     Find the Target Application 'org.sketchain.chelate'
+    t =    97.79s     Check for interrupting elements affecting "Chelate" Application
+    t =    97.93s     Synthesize event
+    t =    98.36s     Wait for org.sketchain.chelate to idle
+    t =   100.35s Added attachment named '803-readonly-detail-bottom-dark'
+    t =   100.35s Terminate org.sketchain.chelate:6530
+    t =   101.40s Tear Down
+    t =   101.40s     Setting appearance mode to Light
+    t =   103.41s         Wait for com.apple.springboard to idle
+Test Case '-[ChelateUITests.BackupJobsScreenshotsDark testReadOnly]' passed (103.470 seconds).
+Test Suite 'BackupJobsScreenshotsDark' failed at 2026-12-31 21:36:21.707.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 1072.345 (1072.350) seconds
+Test Suite 'ChelateUITests.xctest' failed at 2026-12-31 21:36:21.707.
+	 Executed 6 tests, with 2 failures (0 unexpected) in 2347.188 (2347.206) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:36:21.708.
+	 Executed 6 tests, with 2 failures (0 unexpected) in 2347.188 (2347.208) seconds
+2026-12-31 21:36:51.206 xcodebuild[2267:11028] [MT] IDETestOperationsObserverDebug: 2742.372 elapsed -- Testing started completed.
+2026-12-31 21:36:51.206 xcodebuild[2267:11028] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 21:36:51.206 xcodebuild[2267:11028] [MT] IDETestOperationsObserverDebug: 2742.372 sec, +2742.372 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Chelate/Chelate/build/TestResults.xcresult
+
+Failing tests:
+	BackupJobsScreenshots.testCreateEditRun()
+	BackupJobsScreenshotsDark.testCreateEditRun()
+
+** TEST FAILED **
+
+Testing started

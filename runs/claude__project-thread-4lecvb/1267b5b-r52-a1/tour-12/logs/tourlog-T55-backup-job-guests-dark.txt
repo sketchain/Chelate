@@ -1,0 +1,20 @@
+# backup-job-guests (dark, full tour)
+002 button|picker-toggle-all|全选 → revealed 1 controls · restore: in place · 4.6s
+003 button|picker-toggle-all|全不选 → revealed 1 controls · restore: in place · 4.3s
+004 search||名称、VMID 或类型 → keyboard · restore: keyboard,keyboard,keyboard stays · 42.6s
+005 switch|| → no change · restore: keyboard stays · 3.7s
+006 cell|| → no change · restore: keyboard stays · 2.8s
+007 button|picker-guest-100|debian-web、100 · 虚拟机 · pve · 运行中 → changed · restore: keyboard stays · 3.3s
+008 button|picker-guest-101|win11-desktop、101 · 虚拟机 · pve · 已停止 → changed · restore: keyboard stays · 3.1s
+009 button|picker-guest-102|homeassistant、102 · 虚拟机 · pve · 运行中 → changed · restore: keyboard stays · 2.9s
+010 button|picker-guest-200|pihole、200 · 容器 · pve · 运行中 → changed · restore: keyboard stays · 3.0s
+viewport 1
+  left untapped above: build-runner、201 · 容器 · pve · 已停止@550-616; tpl-debian-13、9000 · 虚拟机 · pve · 模板@616-683; tpl-alpine、9001 · 容器 · pve · 模板@683-750; 听写@805-874
+012 button|picker-guest-201|build-runner、201 · 容器 · pve · 已停止 → changed · restore: keyboard stays · 51.4s
+013 button|picker-guest-9000|tpl-debian-13、9000 · 虚拟机 · pve · 模板 → changed · restore: keyboard stays · 6.7s
+014 button|picker-guest-9001|tpl-alpine、9001 · 容器 · pve · 模板 → changed · restore: keyboard stays · 5.4s
+viewport 2
+  left untapped above: 听写@805-874; 听写@805-874; 下一个键盘@805-874
+016 button||关闭 → revealed 3 controls · restore: in place · 6.3s
+tapped 13 controls; disabled: 
+page time 298s

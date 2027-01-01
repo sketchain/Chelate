@@ -1,0 +1,9 @@
+# backup-uncovered (dark, full tour)
+002 button|uncovered-101|win11-desktop、101 · 虚拟机 → opened "win11-desktop" · restore: back · 4.9s
+003 button|uncovered-201|build-runner、201 · 容器 → opened "build-runner" · restore: back · 4.8s
+004 button|uncovered-9000|tpl-debian-13、9000 · 虚拟机 → opened "tpl-debian-13" · restore: back · 4.9s
+005 button|uncovered-9001|tpl-alpine、9001 · 容器 → opened "tpl-alpine" · restore: back · 5.0s
+006 cell|| → no change · restore: in place · 2.3s
+007 search||名称或 VMID → keyboard · restore: keyboard,keyboard,neutral tap,neutral tap,neutral tap,relaunch · 77.0s
+tapped 6 controls; disabled: 
+page time 143s

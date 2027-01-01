@@ -1,0 +1,143 @@
+Application, 0x1149e1b80, pid: 21702, label: 'Chelate' <App element pid: 21702>
+  Window (Main), 0x1149e0640, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4397991936.4>
+    Other, 0x1149e03c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409119744.5>
+      Other, 0x1149e3980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4410098944.6>
+        Other, 0x1149e3e80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4397990912.7>
+          Other, 0x113fce800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4408516032.8>
+            Other, 0x113fbf340, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409112128.9>
+              Other, 0x113faabc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409112576.10>
+                Other, 0x113faad00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4410105984.12>
+                  Other, 0x113faa580, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4399248064.14>
+                    NavigationBar, 0x113faa6c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Cloud-Init' <AX element pid: 21702, elementOrHash.elementID: 4411065856.94>
+                      Button, 0x113faa800, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'debian-web' <AX element pid: 21702, elementOrHash.elementID: 4979172800.95>
+                      StaticText, 0x113faaa80, {{161.0, 73.7}, {79.7, 20.7}}, label: 'Cloud-Init' <AX element pid: 21702, elementOrHash.elementID: 4987673600.611>
+                    Other, 0x113faa940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4399249856.15>
+                      Other, 0x113fa9900, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4399334720.17>
+                        Other, 0x113fa9b80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4987669120.612>
+                          Other, 0x113fa9cc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4408968960.613>
+                            CollectionView, 0x113fa9e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 5000839168.614>
+                              Other, 0x113faa300, {{-16.0, -1632.0}, {434.0, 1948.7}} <AX element pid: 21702, elementOrHash.elementID: 4995248128.615>
+                              Other, 0x113fa9f40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409076224.616>
+                              Other, 0x113faa080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409075776.617>
+                              Cell, 0x1142fb5c0, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002093312.618>
+                                Other, 0x1142fbd40, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002083328.638>
+                                Other, 0x1142fbe80, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002739712.639>
+                                  Other, 0x113dbe6c0, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5000376320.663>
+                                    Other, 0x113dbebc0, {{16.0, 116.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 4408968064.682>
+                                      StaticText, 0x113dbe580, {{16.0, 116.0}, {370.0, 40.3}}, label: '用户' <AX element pid: 21702, elementOrHash.elementID: 4408968512.694>
+                              Cell, 0x1149d6940, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4993496832.619>
+                                Other, 0x1149d4140, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4978658816.640>
+                                  Other, 0x1149d5f40, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408571904.664>
+                                Other, 0x113e7db80, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408529280.641>
+                                  Other, 0x113e7e940, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5000364032.665>
+                                    Other, 0x113e7dcc0, {{16.0, 156.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408981952.683>
+                                      Button, 0x113e7f200, {{16.0, 156.3}, {370.0, 71.3}}, identifier: 'cloudinit-user', label: '用户、重启后生效、admin' <AX element pid: 21702, elementOrHash.elementID: 4408982400.695>
+                                        StaticText, 0x113e7ca00, {{32.0, 171.3}, {34.0, 20.3}}, label: '用户' <AX element pid: 21702, elementOrHash.elementID: 4408967616.696>
+                                        StaticText, 0x113e7c500, {{72.0, 173.0}, {67.0, 17.0}}, identifier: 'pending-badge', label: '重启后生效' <AX element pid: 21702, elementOrHash.elementID: 5029196480.1181>
+                                        StaticText, 0x113e7f0c0, {{32.0, 194.7}, {42.0, 18.0}}, label: 'admin' <AX element pid: 21702, elementOrHash.elementID: 4408967168.697>
+                                        Image, 0x113e7c8c0, {{362.7, 186.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 4408982848.698>
+                              Cell, 0x1142e0000, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002084352.620>
+                                Other, 0x1142e0140, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002068992.642>
+                                  Other, 0x1142e0280, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408571008.666>
+                                Other, 0x1142e03c0, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408571456.643>
+                                  Other, 0x1142e0500, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5000365568.667>
+                                    Other, 0x1142e0640, {{16.0, 227.7}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5005039296.1697>
+                                      Button, 0x1142e0780, {{16.0, 227.7}, {370.0, 71.3}}, identifier: 'cloudinit-password', label: '密码、重启后生效、无' <AX element pid: 21702, elementOrHash.elementID: 5005043776.1698>
+                                        StaticText, 0x1142e08c0, {{32.0, 242.7}, {34.0, 20.3}}, label: '密码' <AX element pid: 21702, elementOrHash.elementID: 5005046016.1699>
+                                        StaticText, 0x1142e0a00, {{72.0, 244.3}, {67.0, 17.0}}, identifier: 'pending-badge', label: '重启后生效' <AX element pid: 21702, elementOrHash.elementID: 5005042432.1700>
+                                        StaticText, 0x1142e0b40, {{32.0, 266.0}, {15.0, 18.0}}, label: '无' <AX element pid: 21702, elementOrHash.elementID: 5005035264.1701>
+                                        Image, 0x1142e0c80, {{362.7, 257.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 5005047360.1702>
+                              Other, 0x1142e0dc0, {{32.0, 226.7}, {338.0, 1.0}} <AX element pid: 21702, elementOrHash.elementID: 5003253248.621>
+                              Other, 0x1142e0f00, {{-16.0, 316.7}, {434.0, 200.7}} <AX element pid: 21702, elementOrHash.elementID: 5003253760.622>
+                              Cell, 0x1142e1040, {{16.0, 316.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002094592.623>
+                                Other, 0x1142e1180, {{16.0, 316.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5003248128.644>
+                                Other, 0x1142e12c0, {{16.0, 316.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002741952.645>
+                                  Other, 0x1142e1400, {{16.0, 316.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5000377856.668>
+                                    Other, 0x1142e1540, {{16.0, 316.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 4408880960.685>
+                                      StaticText, 0x1142e1680, {{16.0, 316.7}, {370.0, 40.3}}, label: 'DNS' <AX element pid: 21702, elementOrHash.elementID: 4408954368.700>
+                              Cell, 0x1142e17c0, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002085632.624>
+                                Other, 0x1142e1900, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002071040.646>
+                                  Other, 0x1142e1a40, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408557568.669>
+                                Other, 0x1142e1b80, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408570560.647>
+                                  Other, 0x1142e1cc0, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5000367104.670>
+                                    Other, 0x1142e1e00, {{16.0, 357.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5001057088.686>
+                                      Button, 0x1142e1f40, {{16.0, 357.0}, {370.0, 71.3}}, identifier: 'cloudinit-dns-domain', label: 'DNS 域、使用主机设置' <AX element pid: 21702, elementOrHash.elementID: 4408880512.701>
+                                        StaticText, 0x1142e2080, {{32.0, 372.0}, {56.0, 20.3}}, label: 'DNS 域' <AX element pid: 21702, elementOrHash.elementID: 4408879168.712>
+                                        StaticText, 0x1142e21c0, {{32.0, 395.3}, {89.3, 18.0}}, label: '使用主机设置' <AX element pid: 21702, elementOrHash.elementID: 4408879616.713>
+                                        Image, 0x1142e2300, {{362.7, 387.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 4408880064.714>
+                              Cell, 0x1142e2440, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002086912.625>
+                                Other, 0x1142e2580, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002073088.648>
+                                  Other, 0x1142e26c0, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408841024.671>
+                                Other, 0x1142e2800, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4408840576.649>
+                                  Other, 0x1142e2940, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5000368640.672>
+                                    Other, 0x1142e2a80, {{16.0, 428.3}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5001057984.687>
+                                      Button, 0x1142e2bc0, {{16.0, 428.3}, {370.0, 71.3}}, identifier: 'cloudinit-dns-server', label: 'DNS 服务器、使用主机设置' <AX element pid: 21702, elementOrHash.elementID: 5001057536.702>
+                                        StaticText, 0x1142e2d00, {{32.0, 443.3}, {89.7, 20.3}}, label: 'DNS 服务器' <AX element pid: 21702, elementOrHash.elementID: 5001054400.715>
+                                        StaticText, 0x1142e2e40, {{32.0, 466.7}, {89.3, 18.0}}, label: '使用主机设置' <AX element pid: 21702, elementOrHash.elementID: 5001053952.716>
+                                        Image, 0x1142e2f80, {{362.7, 458.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 5001059328.717>
+                              Other, 0x1142e30c0, {{32.0, 427.3}, {338.0, 1.0}} <AX element pid: 21702, elementOrHash.elementID: 5003254272.626>
+                              Other, 0x1142e3200, {{-16.0, 517.0}, {434.0, 201.7}} <AX element pid: 21702, elementOrHash.elementID: 5003254784.627>
+                              Cell, 0x1142e3340, {{16.0, 517.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002095872.628>
+                                Other, 0x1142e3480, {{16.0, 517.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5003249664.650>
+                                Other, 0x1142e35c0, {{16.0, 517.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002743296.651>
+                                  Other, 0x1142e3700, {{16.0, 517.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5003296768.673>
+                                    Other, 0x1142e3840, {{16.0, 517.0}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5001058432.688>
+                                      StaticText, 0x1142e3980, {{16.0, 517.0}, {370.0, 40.3}}, label: '登录与软件包' <AX element pid: 21702, elementOrHash.elementID: 5001064256.703>
+                              Cell, 0x1142e3ac0, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 5002088192.629>
+                                Other, 0x1142e3c00, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 5002075136.652>
+                                  Other, 0x1142e3d40, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 4399315392.674>
+                                Other, 0x1142e3e80, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 4408842816.653>
+                                  Other, 0x1142ec000, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 5000370176.675>
+                                    Other, 0x1142ec140, {{16.0, 557.3}, {370.0, 91.3}} <AX element pid: 21702, elementOrHash.elementID: 4409068608.689>
+                                      Button, 0x1142ec280, {{16.0, 557.3}, {370.0, 91.3}}, identifier: 'cloudinit-sshkeys', label: 'SSH 公钥、admin@macbook
+iphone' <AX element pid: 21702, elementOrHash.elementID: 4409079808.704>
+                                        StaticText, 0x1142ec3c0, {{32.0, 572.3}, {71.3, 20.3}}, label: 'SSH 公钥' <AX element pid: 21702, elementOrHash.elementID: 5001058880.718>
+                                        StaticText, 0x1142ec500, {{32.0, 595.7}, {118.7, 38.0}}, label: 'admin@macbook
+iphone' <AX element pid: 21702, elementOrHash.elementID: 5001054848.719>
+                                        Image, 0x1142ec640, {{362.7, 597.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 5001055296.720>
+                              Cell, 0x1142ec780, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 5002089472.630>
+                                Other, 0x1142ec8c0, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 5002076672.654>
+                                  Other, 0x1142eca00, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 4408958400.676>
+                                Other, 0x1142ecb40, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 4408957952.655>
+                                  Other, 0x1142ecc80, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 5000371712.677>
+                                    Other, 0x1142ecdc0, {{16.0, 648.7}, {370.0, 52.3}} <AX element pid: 21702, elementOrHash.elementID: 4409073984.690>
+                                      Switch, 0x1142ecf00, {{16.0, 648.7}, {370.0, 52.3}}, identifier: 'cloudinit-toggle-ciupgrade', label: '首次启动时升级软件包', value: 1 <AX element pid: 21702, elementOrHash.elementID: 4409074432.705>
+                                        StaticText, 0x1142ed040, {{32.0, 664.7}, {168.7, 20.3}}, label: '首次启动时升级软件包' <AX element pid: 21702, elementOrHash.elementID: 4409067712.721>
+                                        Switch, 0x1142ed180, {{309.0, 661.0}, {63.0, 28.0}}, value: 1 <AX element pid: 21702, elementOrHash.elementID: 4421507968.722>
+                              Other, 0x1142ed2c0, {{32.0, 647.7}, {338.0, 1.0}} <AX element pid: 21702, elementOrHash.elementID: 5003255296.631>
+                              Other, 0x1142ed400, {{-16.0, 718.7}, {434.0, 141.3}} <AX element pid: 21702, elementOrHash.elementID: 5003255808.632>
+                              Cell, 0x1142ed540, {{16.0, 718.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002097152.633>
+                                Other, 0x1142ed680, {{16.0, 718.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5003251200.656>
+                                Other, 0x1142ed7c0, {{16.0, 718.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5002743744.657>
+                                  Other, 0x1142ed900, {{16.0, 718.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 5003298304.678>
+                                    Other, 0x1142eda40, {{16.0, 718.7}, {370.0, 40.3}} <AX element pid: 21702, elementOrHash.elementID: 4409073088.691>
+                                      StaticText, 0x1142edb80, {{16.0, 718.7}, {370.0, 40.3}}, label: 'IP 配置' <AX element pid: 21702, elementOrHash.elementID: 4409073536.706>
+                              Cell, 0x1142edcc0, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002090752.634>
+                                Other, 0x1142ede00, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002078208.658>
+                                  Other, 0x1142edf40, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002744640.679>
+                                Other, 0x1142ee080, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5002741504.659>
+                                  Other, 0x1142ee1c0, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 5000373248.680>
+                                    Other, 0x1142ee300, {{16.0, 759.0}, {370.0, 71.3}} <AX element pid: 21702, elementOrHash.elementID: 4409070400.692>
+                                      Button, 0x1142ee440, {{16.0, 759.0}, {370.0, 71.3}}, identifier: 'cloudinit-ipconfig0', label: 'ipconfig0（net0）、重启后生效、IPv4 DHCP · 2001:db8::20/64' <AX element pid: 21702, elementOrHash.elementID: 4409071296.707>
+                                        StaticText, 0x1142ee580, {{32.0, 774.0}, {127.3, 20.3}}, label: 'ipconfig0（net0）' <AX element pid: 21702, elementOrHash.elementID: 4409072640.723>
+                                        StaticText, 0x1142ee6c0, {{165.3, 775.7}, {67.0, 17.0}}, identifier: 'pending-badge', label: '重启后生效' <AX element pid: 21702, elementOrHash.elementID: 5002752256.1590>
+                                        StaticText, 0x1142ee800, {{32.0, 797.3}, {206.0, 18.0}}, label: 'IPv4 DHCP · 2001:db8::20/64' <AX element pid: 21702, elementOrHash.elementID: 4409072192.724>
+                                        Image, 0x1142ee940, {{362.7, 789.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: '前进' <AX element pid: 21702, elementOrHash.elementID: 4409071744.725>
+                              Cell, 0x1142eea80, {{16.0, 830.3}, {370.0, 29.7}} <AX element pid: 21702, elementOrHash.elementID: 5002098432.635>
+                                Other, 0x1142eebc0, {{16.0, 830.3}, {370.0, 29.7}} <AX element pid: 21702, elementOrHash.elementID: 5003252736.660>
+                                Other, 0x1142eed00, {{16.0, 830.3}, {370.0, 29.7}} <AX element pid: 21702, elementOrHash.elementID: 5002744192.661>
+                                  Other, 0x1142eee40, {{16.0, 830.3}, {370.0, 29.7}} <AX element pid: 21702, elementOrHash.elementID: 5003299840.681>
+                                    Other, 0x1142eef80, {{16.0, 830.3}, {370.0, 29.7}} <AX element pid: 21702, elementOrHash.elementID: 4409069504.693>
+                                      StaticText, 0x1142ef0c0, {{16.0, 830.3}, {370.0, 29.7}}, label: '每块网卡一项。不设置时 Cloud-Init 不配置这块网卡。' <AX element pid: 21702, elementOrHash.elementID: 4409069952.708>
+                              Other, 0x1142ef200, {{-16.0, 860.0}, {434.0, 1863.7}} <AX element pid: 21702, elementOrHash.elementID: 5003256320.636>
+                              Other, 0x1142ef340, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 21702, elementOrHash.elementID: 4995245056.637>
+                                Other, 0x1142ef480, {{396.0, 119.0}, {3.0, 597.3}} <AX element pid: 21702, elementOrHash.elementID: 5001055744.662>
+                              Other, 0x1142ef5c0, {{369.0, 116.0}, {30.0, 696.0}}, label: '垂直滚动条, 2页', value: 0% <AX element pid: 21702, elementOrHash.elementID: 4995245056.637>
+                                Other, 0x1142ef700, {{396.0, 119.0}, {3.0, 597.3}} <AX element pid: 21702, elementOrHash.elementID: 5001055744.662>
+                    Other, 0x1142ef840, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4421463040.16>
+                      Other, 0x1142ef980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4421465088.18>
+              Other, 0x1142efac0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409113024.11>
+                Other, 0x1142efc00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 4409113472.13>
+  Window, 0x1142efd40, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 5014110208.1111>
+    Other, 0x1142efe80, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 5013264512.1113>
+      Other, 0x1149c0000, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 21702, elementOrHash.elementID: 5013266304.1115>

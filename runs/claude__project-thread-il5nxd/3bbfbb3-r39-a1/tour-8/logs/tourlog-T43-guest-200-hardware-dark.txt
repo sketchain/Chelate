@@ -1,0 +1,20 @@
+# guest-200-hardware (dark, full tour)
+  opt button|resource-add-mount|挂载点
+  opt button|resource-add-net|网络设备
+004 button|resource-add|添加 → menu [挂载点 | 网络设备] · restore: back · 27.6s
+005 cell|| → no change · restore: in place · 2.6s
+006 button|resource-memory|内存、512 MiB → opened "内存" · restore: close:取消 · 8.0s
+007 button|resource-swap|Swap、512 MiB → opened "内存" · restore: close:取消 · 9.4s
+008 button|resource-cpu|核心、1 → opened "CPU" · restore: close:取消 · 15.0s
+009 cell||#1 → no change · restore: in place · 2.5s
+  opt button|resource-edit|编辑
+  opt button|resource-resize|扩容
+012 button|| → menu [编辑 | 扩容] · restore: close:取消 · 25.5s
+  opt button|resource-remove|分离
+014 button||#1 → menu [编辑 | 扩容 | 分离] · restore: alert:取消 · 9.0s
+015 cell||#2 → no change · restore: in place · 2.1s
+016 cell||#3 → no change · restore: in place · 2.0s
+  opt button|resource-remove|移除
+018 button||#2 → menu [编辑 | 移除] · restore: alert:取消 · 9.5s
+tapped 11 controls; disabled: 
+page time 151s
